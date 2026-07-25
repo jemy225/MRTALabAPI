@@ -21,7 +21,7 @@ jobs:
       
       - name: Publish to NuGet.org
         run: |
-          dotnet nuget push *.nupkg \
+          dotnet nuget push MRTALabAPI.1.0.1.nupkg \
             --api-key ${{ secrets.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
