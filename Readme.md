@@ -7,5 +7,5 @@
 
 <h3 align="center">长江大学.磁共振技术与应用实验室</h3>
 
-# 官方地址：
-### www.nmrlog.com
+<h3 align="center">官方地址</h3>
+<p align="center"><a href="http://www.nmrlog.com">www.nmrlog.com</a></p>
