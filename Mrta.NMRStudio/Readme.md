@@ -91,15 +91,11 @@ Mrta.NMRStudio/
    ```
 
 2. 在 NuGet 中搜索 **MRTALabAPI**，确认闭源包可见（公共源无需额外配置）。
-3. 设置文件操作密钥与样例目录，推荐通过环境变量提供，避免写入源码或配置文件：
+3. 设置文件操作密钥，推荐通过环境变量提供，避免写入源码或配置文件：
 
    ```powershell
    $env:MRTA_API_PASSWORD = "your-password"
-   $env:MRTA_DLIS_SAMPLE_DIR = "C:\YourSamples\DLIS"
-   $env:MRTA_LAS_SAMPLE_DIR = "C:\YourSamples\LAS\2.0"
    ```
-
-   测试窗口的密钥输入框默认留空，可手动填写；不设置上述环境变量时，相关测试无法读取本地样例文件。
 
 4. 还原并生成：
 

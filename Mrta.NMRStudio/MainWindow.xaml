@@ -5,16 +5,132 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Mrta.NMRStudio"
         mc:Ignorable="d"
-        Title="MainWindow" Height="560" Width="800">
+        Title="MRT&amp;Lab 测试中心" Height="640" Width="880"
+        MinHeight="560" MinWidth="720"
+        FontFamily="Microsoft YaHei, Segoe UI"
+        Background="#F3F9F8"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!-- 清新卡片按钮：圆角、浅色描边、悬停高亮 -->
+        <Style x:Key="CardButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="98"/>
+            <Setter Property="Margin" Value="9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#264653"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CardBorder" Background="#FFFFFF"
+                                BorderBrush="#DCEBE7" BorderThickness="1" CornerRadius="14">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#A9CEC7" BlurRadius="14" ShadowDepth="2" Opacity="0.28"/>
+                            </Border.Effect>
+                            <Grid Margin="16,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="54"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="IconBorder" Width="48" Height="48"
+                                        CornerRadius="12" Background="#E6F5F1"
+                                        HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <TextBlock x:Name="IconText" Text="{TemplateBinding Tag}"
+                                               FontSize="20" FontWeight="Bold" Foreground="#2E9E8F"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{TemplateBinding Content}" FontSize="15"
+                                               FontWeight="SemiBold" Foreground="#264653"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{TemplateBinding ToolTip}" FontSize="12"
+                                               Foreground="#78928D" Margin="0,5,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CardBorder" Property="Background" Value="#F0FAF7"/>
+                                <Setter TargetName="CardBorder" Property="BorderBrush" Value="#2E9E8F"/>
+                                <Setter TargetName="IconBorder" Property="Background" Value="#D2EDE6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="CardBorder" Property="Background" Value="#E4F4EF"/>
+                                <Setter TargetName="CardBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="CardBorder" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid>
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Height="48" Width="220" Margin="0,0,0,12" Click="Button_Click">测试</Button>
-            <Button Height="48" Width="220" Margin="0,0,0,12" Click="Button_PropertySyncTest_Click">BaseIO 交互测试</Button>
-            <Button Height="48" Width="220" Margin="0,0,0,12"  Click="Button_CurveUtilVisual_Click">CurveUtil 可视化测试</Button>
-            <Button Height="48" Width="220" Margin="0,0,0,12" Click="Button_WISOperatorTest_Click">WISOperator 全功能测试</Button>
-            <Button Height="48" Width="220" Margin="0,0,0,12"  Click="Button_Las20OperatorTest_Click">LAS 2.0 读写器全功能测试</Button>
-            <Button Height="48" Width="220" Margin="0,0,0,12" Click="Button_DLISOperatorTest_Click">DLIS 读写器全功能测试</Button>
-            <Button x:Name="BtnFormatConvert" Height="48" Width="220" Margin="0,0,0,12" Click="Button_FormatConvert_Click">格式互转 DLIS / WIS / LAS</Button>
-        </StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部品牌区 -->
+        <Border Background="#FFFFFF" BorderBrush="#E1EFEB" BorderThickness="0,0,0,1" Padding="28,22">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="46" Height="46" CornerRadius="12" Background="#2E9E8F">
+                    <TextBlock Text="M" FontSize="22" FontWeight="Bold" Foreground="White"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Margin="14,0,0,0">
+                    <TextBlock Text="MRT&amp;Lab 测试中心" FontSize="20" FontWeight="Bold" Foreground="#264653"/>
+                    <TextBlock Text="低场核磁共振数据处理与分析平台 · 模块测试"
+                               FontSize="12" Foreground="#78928D" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 功能卡片区 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="18,18,18,10" VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
+                        Tag="◈" Content="PEA 文件打开" ToolTip="选择 PEA 数据进行读取测试"
+                        Click="Button_Click"/>
+                <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
+                        Tag="⚙" Content="BaseIO 交互验证" ToolTip="功能测试与属性双向同步"
+                        Click="Button_PropertySyncTest_Click"/>
+                <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
+                        Tag="⌁" Content="CurveUtil 可视化" ToolTip="截取 / 重采样 / 深度插值"
+                        Click="Button_CurveUtilVisual_Click"/>
+                <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
+                        Tag="W" Content="WIS 读写测试" ToolTip="WIS 格式全功能可视化"
+                        Click="Button_WISOperatorTest_Click"/>
+                <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
+                        Tag="L" Content="LAS 2.0 读写测试" ToolTip="LAS 2.0 读写与契约自检"
+                        Click="Button_Las20OperatorTest_Click"/>
+                <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
+                        Tag="D" Content="DLIS 读写测试" ToolTip="真实样例只读与写入测试"
+                        Click="Button_DLISOperatorTest_Click"/>
+                <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource CardButtonStyle}"
+                        Tag="⇄" Content="格式互转（DLIS / WIS / LAS）" ToolTip="跨格式数据转换与结果校验"
+                        Click="Button_FormatConvert_Click"/>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- 页脚 -->
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E1EFEB" BorderThickness="0,1,0,0" Padding="0,10">
+            <TextBlock Text="MRT&amp;A Lab 磁共振技术与应用实验室 · 长江大学"
+                       FontSize="11" Foreground="#90A7A2" HorizontalAlignment="Center"/>
+        </Border>
     </Grid>
 </Window>

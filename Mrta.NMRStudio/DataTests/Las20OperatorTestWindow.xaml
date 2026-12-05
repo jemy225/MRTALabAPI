@@ -23,11 +23,11 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="LAS 文件：" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <TextBox x:Name="InputPathBox" Grid.Column="1" Height="26" VerticalContentAlignment="Center"
-                         Text=""/>
+                         Text="F:\AIWorkspace\临时文件存储\LAS测试样例数据\2.0\sample_2.0.las"/>
                 <Button Grid.Column="2" Content="浏览..." Width="64" Height="26" Margin="6,0,10,0" Click="BrowseInput_Click"/>
                 <TextBlock Grid.Column="3" Text="密钥：" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0"/>
                 <TextBox x:Name="PasswordBox" Grid.Column="4" Width="120" Height="26" VerticalContentAlignment="Center"
-                         Text=""/>
+                         Text="mrtalab2020"/>
                 <Button Grid.Column="5" Content="打开文件" Width="82" Height="26" Margin="10,0,6,0" Click="Open_Click"/>
                 <Button Grid.Column="6" Content="关闭文件" Width="82" Height="26" Margin="0,0,6,0" Click="Close_Click"/>
             </Grid>

@@ -69,7 +69,7 @@
                 </DockPanel>
                 <WrapPanel Margin="0,4,0,0">
                     <TextBlock Text="密钥" Style="{StaticResource LabelStyle}" />
-                    <TextBox x:Name="PasswordTextBox" Text="" Style="{StaticResource WideInputStyle}" />
+                    <TextBox x:Name="PasswordTextBox" Text="mrtalab2020" Style="{StaticResource WideInputStyle}" />
                     <Button x:Name="BtnRefreshAll" Content="刷新全部信息" Style="{StaticResource ButtonStyle}" Click="BtnRefreshAll_Click" />
                     <TextBlock x:Name="StatusTextBlock" Style="{StaticResource StatusStyle}" Foreground="#FF2F6E3A"
                                Text="尚未打开文件 / No file opened" />

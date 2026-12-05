@@ -98,8 +98,7 @@ namespace Mrta.NMRStudio
     /// </remarks>
     internal sealed class FormatConversionEngine : IDisposable
     {
-        /// <summary>文件访问密钥 / File access password（从环境变量 MRTA_API_PASSWORD 读取）</summary>
-        internal static string AccessPassword => Environment.GetEnvironmentVariable("MRTA_API_PASSWORD") ?? string.Empty;
+        internal const string AccessPassword = "mrtalab2020";
 
         /// <summary>支持的三种目标格式 / Supported target formats</summary>
         public static readonly string[] Formats = { "DLIS", "WIS", "LAS" };

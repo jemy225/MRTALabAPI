@@ -18,8 +18,7 @@ namespace Mrta.NMRStudio
     /// </summary>
     public partial class Las20OperatorTestWindow : Window
     {
-        /// <summary>样例目录 / Sample folder（从环境变量 MRTA_LAS_SAMPLE_DIR 读取）</summary>
-        private static string SampleFolder => System.Environment.GetEnvironmentVariable("MRTA_LAS_SAMPLE_DIR") ?? string.Empty;
+        private const string SampleFolder = @"F:\AIWorkspace\临时文件存储\LAS测试样例数据\2.0";
 
         private static readonly OxyColor[] Palette =
         {

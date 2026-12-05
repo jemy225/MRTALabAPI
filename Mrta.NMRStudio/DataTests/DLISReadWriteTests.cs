@@ -25,14 +25,14 @@ namespace Mrta.NMRStudio
     /// </remarks>
     internal static class DLISReadWriteTests
     {
-        /// <summary>测试用密钥 / Test password（从环境变量 MRTA_API_PASSWORD 读取）</summary>
-        public static string Password => Environment.GetEnvironmentVariable("MRTA_API_PASSWORD") ?? string.Empty;
+        /// <summary>测试用密钥 / Test password</summary>
+        public const string Password = "mrtalab2020";
 
         /// <summary>测井数据空值 / Missing-value sentinel for logging data</summary>
         public const float NullValue = -9999.9f;
 
-        /// <summary>真实样例数据目录 / Real sample data directory（从环境变量 MRTA_DLIS_SAMPLE_DIR 读取）</summary>
-        public static string SampleDirectory => Environment.GetEnvironmentVariable("MRTA_DLIS_SAMPLE_DIR") ?? string.Empty;
+        /// <summary>真实样例数据目录 / Real sample data directory</summary>
+        public const string SampleDirectory = @"F:\AIWorkspace\临时文件存储\DLIS测试样例数据";
 
         /// <summary>写测试文件名 / Write-test file name</summary>
         public const string WriteTestFileName = "写测试.dlis";
