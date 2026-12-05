@@ -33,4 +33,5 @@
 ## 许可概览
 
 `Mrta.NMRStudio` 源码采用 Apache License 2.0；底层程序集（`BaseCommon`、`BaseAL`、`BaseIO`、`BasePar`）以闭源 NuGet 包 `MRTALabAPI` 分发，另有许可条款。
-详情见 [Mrta.NMRStudio 使用说明](./Mrta.NMRStudio/Readme.md#10-许可与边界)。
+
+详情见 [Mrta.NMRStudio 使用说明](./Mrta.NMRStudio/Readme.md#10-许可与边界)，许可申请请转至： <a href="http://www.nmrlog.com">www.nmrlog.com</a> 。

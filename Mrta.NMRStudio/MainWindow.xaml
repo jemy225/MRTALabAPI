@@ -5,13 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Mrta.NMRStudio"
         mc:Ignorable="d"
-        Title="MRT&amp;Lab 测试中心" Height="640" Width="880"
+        Title="MRT&amp;Lab 测试中心" Height="640" Width="880" 
         MinHeight="560" MinWidth="720"
         FontFamily="Microsoft YaHei, Segoe UI"
         Background="#F3F9F8"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
-        <!-- 清新卡片按钮：圆角、浅色描边、悬停高亮 -->
+        <!-- 清新卡片按钮：圆角、浅色描边、悬停高亮  -->
         <Style x:Key="CardButtonStyle" TargetType="Button">
             <Setter Property="Height" Value="104"/>
             <Setter Property="Margin" Value="9"/>
