@@ -24,7 +24,8 @@ namespace Mrta.NMRStudio
         }
 
         /// <summary>
-        /// 绘制一组曲线。Draw a set of series.
+        /// 绘制一组曲线。
+        /// Draw a set of series.
         /// </summary>
         /// <param name="series">曲线系列 / Series to draw.</param>
         /// <param name="showMarkers">是否显示 marker 点 / Whether to show marker points.</param>
