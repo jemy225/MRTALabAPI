@@ -2,7 +2,7 @@
 
 ## BaseIO 基础数据读写层
 
-文档版本：2026.12.05（源码核对重建版）
+文档版本：2026.12.05
 
 日期：2026-12-05
 
@@ -14,10 +14,10 @@
 | 文档对应工程 | `BaseIO.csproj` |
 | 根命名空间 | `Mrta.BaseIO` |
 | 目标框架 | `net10.0-windows8.0` |
-| 文档性质 | 闭源项目内部技术说明 |
+| 文档性质 | 项目说明 |
 | 源码范围 | 32 个源文件 / 5 个命名空间 / 44 个类型 |
 
-本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。无法从源码确认的内容一律标注【待确认】。
+本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。
 
 <div style="page-break-after: always;"></div>
 
@@ -41,7 +41,7 @@
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">42</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#更新日志" style="color: inherit; text-decoration: none;">更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">43</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#5-更新日志" style="color: inherit; text-decoration: none;">5-更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">43</td></tr>
 </table>
 <!-- TOC_END -->
 
@@ -60,7 +60,7 @@
 | `BaseAL` | `net10.0-windows8.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
 | `BasePar` | `net10.0-windows8.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
 
-`BaseIO.csproj` 通过 `ProjectReference` 引用 `BaseCommon`。`BaseIO.csproj` 未声明 NuGet 包引用。
+`BaseIO.csproj` 通过 `ProjectReference` 引用 `BaseCommon`。
 
 ## 1.2 调用关系图
 
@@ -171,7 +171,7 @@ graph LR
 | `CurveUtil` | `GetCurveDes` 配置加载 | 注释标注 TODO，返回输入名 |
 | `WISOperator` | 解释表 `title` 字段 | 写死为枚举名，【待确认】 |
 | `DLISOperator` | 原生 RP66 表对象读写 | 表数据经内部 Flow 元数据按表名聚合，不生成 RP66 Table 对象 |
-| 其他未明确告知项 | 【待确认】 | 源码未提供结论 |
+
 
 <div style="page-break-after: always;"></div>
 

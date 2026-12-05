@@ -363,10 +363,8 @@ DLM. COMMA : Comma delimited data
 
 ## 七、参考资料
 
-> 原 CWLS 官方域名 `cwls.org` 已失效（现指向无关站点），以下规范文本改用开源项目 `lasio` 在 GitHub 保存的官方规范副本。
-
-- LAS 1.2 规范文本（LAS12_Standards.txt）：https://raw.githubusercontent.com/kinverarity1/lasio/main/standards/LAS12_Standards.txt
+- CWLS 官方 LAS 页面：https://www.cwls.org/las/
+- LAS 1.2 规范文本（LAS12_Standards.txt）：https://www.cwls.org/wp-content/uploads/2014/09/LAS12_Standards.txt
 - LAS 2.0 更新版（2017-02）：https://kcpetrophysics.mynucleus.ca/LAS_2_Documentation_Feb2017.pdf （CWLS 官网同名文档 Las2_Update_Feb2017.pdf）
-- LAS 2.0 更新版（2014-01，稳定镜像）：https://raw.githubusercontent.com/kinverarity1/lasio/main/standards/LAS_20_Update_Jan2014.pdf
-- LAS 3.0 文件结构规范（Release 3.00）：https://raw.githubusercontent.com/kinverarity1/lasio/main/standards/LAS_3_File_Structure.pdf
+- LAS 3.0 文件结构规范（Release 3.00）：https://www.cwls.org/wp-content/uploads/2014/09/LAS_3_File_Structure.pdf
 - USGS LAS 格式介绍：https://www.usgs.gov/programs/national-geological-and-geophysical-data-preservation-program/las-format

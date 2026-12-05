@@ -14,10 +14,9 @@
 | 文档对应工程 | `BaseCommon.csproj` |
 | 根命名空间 | `Mrta.BaseCommon` |
 | 目标框架 | `net10.0-windows8.0` |
-| 文档性质 | 闭源程序集 API 使用说明 |
+| 文档性质 | 程序集 API 使用说明 |
 | 源码范围 | 1 个源文件 / 1 个命名空间 / 1 个类型 |
 
-本文档只描述 `BaseCommon` 工程源码中可确认的类型与成员。
 
 <div style="page-break-after: always;"></div>
 

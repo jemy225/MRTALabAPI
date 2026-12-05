@@ -1,33 +1,29 @@
 ﻿# Mrta.NMRStudio —— MRT&A Lab 低场核磁共振数据处理与分析平台
 
 **许可**：Apache License 2.0
-**作者**：MRT&A Lab 磁共振技术与应用实验室（长江大学地球物理与石油资源学院）
+
+**作者**：MRT&A Lab 磁共振技术与应用实验室
+
 **适用平台**：Windows / WPF
+
 **目标框架**：`net10.0-windows8.0`
 
 ---
 
 ## 1. 项目简介
 
-MRT&A Lab 低场核磁共振数据处理与分析平台包含四个项目：
-
-- `Mrta.NMRStudio`：平台开源测试代码（本仓库公开源码）
-- `Mrta.LabDataPro`：实验室低场核磁共振数据处理分析程序
-- `Mrta.WellloggingDataPro`：核磁共振测井处理分析程序
-- `Mrta.WellSiteDataPro`：井场（全直径岩心、井壁取心、岩屑）核磁共振扫描数据处理分析程序
-
-Mrta.NMRStudio 作为平台的**开源测试代码**，当前阶段性成果集中在**数据层**，即测井数据格式的读写与转换。
+Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相关工作的**开源测试与示例程序**。项目定位覆盖核磁测井数据处理分析、核磁实验数据处理分析，以及所有与低场核磁共振相关的工作；当前的阶段性成果集中在**数据层**，即测井数据格式的读写与转换。
 
 现阶段提供一组可交互的 WPF 窗口，用于演示和验证 DLIS、WIS、LAS 2.0 三种测井数据格式的读取、写入、曲线处理与相互转换。
 
-测试代码覆盖范围：
+项目范围：
 
 1. **数据层**（已实现）：测井数据格式读写与转换，当前支持 DLIS、WIS、LAS 2.0。
-2. **核磁测井数据处理分析**（规划中）：【待确认：具体模块与发布时间】
-3. **核磁实验数据处理分析**（规划中）：【待确认：具体模块与发布时间】
-4. **其他低场核磁共振相关工作**（规划中）：【待确认】
+2. **核磁测井数据处理分析**（规划中）：
+3. **核磁实验数据处理分析**（规划中）：
+4. **其他低场核磁共振相关工作**（规划中）：
 
-本项目公开 Mrta.NMRStudio 的源码。底层实现（`BaseCommon`、`BaseAL`、`BaseIO`、`BasePar`）以**闭源程序集**形式通过 NuGet 统一分发，不包含在本仓库中，其使用受许可条款约束。
+本仓库只公开 Mrta.NMRStudio 的源码。底层实现（`BaseCommon`、`BaseAL`、`BaseIO`、`BasePar`）以通过 NuGet 分发，不包含在本仓库中，其使用受各自许可条款约束。
 
 > 本仓库不包含任何真实测井样例数据。请自行准备合法授权的 `.dlis` / `.wis` / `.las` 文件。
 
@@ -59,7 +55,7 @@ Mrta.NMRStudio/
 ├── AlgorithmTests/    算法测试：CurveUtil 曲线处理可视化
 ├── PlotTests/         绘图支持：基于 OxyPlot 的曲线与热力图绘制
 ├── MainWindow.xaml    主窗口与功能入口
-└── Mrta.NMRStudio.Test.csproj     项目文件
+└── Mrta.NMRStudio.csproj     项目文件
 ```
 
 ---
@@ -75,35 +71,29 @@ Mrta.NMRStudio/
 | 依赖 | 类型 | 说明 |
 | --- | --- | --- |
 | OxyPlot.Wpf 2.2.0 | 开源 NuGet 包 | 曲线绘制与二维热力图 |
-| MRTALabAPI 1.1.5 | 闭源 NuGet 包 | 内含 `BaseCommon`、`BaseAL`、`BaseIO`、`BasePar` 四个程序集：`ObservableObject` 等通用类型、算法实现、数据契约与 DLIS / WIS / LAS 读写器、参数与模型类型 |
+| BaseCommon | 闭源 NuGet 包 | 通用基础类型与 `ObservableObject` |
+| BaseAL | 闭源 NuGet 包 | 算法实现 |
+| BaseIO | 闭源 NuGet 包 | 数据契约与 DLIS / WIS / LAS 读写器 |
+| BasePar | 闭源 NuGet 包 | 参数与模型类型 |
 
-> 闭源程序集以**单一聚合包** `MRTALabAPI` 发布，在 NuGet 包管理器中搜索 **MRTALabAPI** 即可找到。在 `Mrta.NMRStudio.Test.csproj` 中以 `PackageReference` 引用，不要使用本地 DLL 路径或 `ProjectReference`。若使用内部 NuGet 镜像，按镜像地址配置即可，**不要把访问令牌提交进仓库**。
->
-> 1.1.5 起已移除程序集的反调试保护，附加调试器时不会再触发模块类型初始化异常（TypeInitializationException），可直接在本项目上做源码级调试；代码混淆与 NecroBit 保护仍然保留。
+> 四个闭源包已发布到 NuGet，在 NuGet 包管理器中搜索 **MRTALabAPI** 即可找到。在 `Mrta.NMRStudio.csproj` 中以 `PackageReference` 引用对应包，不要使用本地 DLL 路径或 `ProjectReference`。
 
 ---
 
 ## 6. 快速开始
 
-1. 克隆本仓库到本地，进入项目目录：
-
-   ```bash
-   cd MRTALabAPI/Mrta.NMRStudio
-   ```
-
-2. 在 NuGet 中搜索 **MRTALabAPI**，确认闭源包可见（公共源无需额外配置）。
-3. 测试程序中已内置文件操作密钥 `mrtalab2020`（见 `DataTests/DLISReadWriteTests.cs`），用于读取本地样例文件。若使用自有授权数据，请按实际情况修改该常量与各测试窗口中的样例目录。此密钥仅用于测试程序演示，与 NuGet 访问凭据无关。
+1. 克隆本仓库到本地。
+2. 在 NuGet 中搜索 **MRTALabAPI**，确认四个闭源包可见（公共源无需额外配置）。
+3. 测试程序中已内置文件操作密钥 `mrtalab2020`（见 `DataTests/DLISReadWriteTests.cs`），用于读取本地样例文件。若使用自有授权数据，请按实际情况修改该常量与各测试窗口中的样例目录。 
 
 4. 还原并生成：
 
    ```bash
-   dotnet restore Mrta.NMRStudio.Test.csproj
-   dotnet build Mrta.NMRStudio.Test.csproj -c Release
+   dotnet restore Mrta.NMRStudio.csproj
+   dotnet build Mrta.NMRStudio.csproj -c Release
    ```
 
 5. 运行程序，在主窗口选择功能入口，再在对应窗口中打开本地样例文件。
-
-> **许可证提示**：闭源程序集试用期 3 个月，长期使用需申请绑定硬件的正式许可证，申请方式见 [www.nmrlog.com](http://www.nmrlog.com)。
 
 ---
 
@@ -143,15 +133,14 @@ Mrta.NMRStudio 源码采用 **Apache License 2.0**，可自由使用、修改与
 
 闭源程序集不属于本许可范围：
 
-- 仅可通过官方 NuGet 源获取（`MRTALabAPI` 聚合包）；
+- 仅可通过官方 NuGet 源获取；
 - 禁止反编译、逆向工程或再分发；
 - 试用期 3 个月，长期使用需申请绑定硬件的正式许可证；
 - 商业使用需另行获得 MRT&A Lab 授权。
 
-第三方依赖的许可信息见各依赖官方文档；`OxyPlot.Wpf` 采用 MIT 许可。
+第三方依赖的许可信息见各依赖官方文档；如`OxyPlot.Wpf` 采用 MIT 许可。
 
 ---
-
 [返回仓库首页](../Readme.md)
 
 **MRT&A Lab 磁共振技术与应用实验室**
