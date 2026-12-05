@@ -20,8 +20,22 @@ namespace Mrta.NMRStudio
     public partial class CurveUtilVisualTestWindow : Window
     {
         private const float NullValue = -9999f;
-        private static readonly MethodInfo? GetDepthDataMethod = typeof(CurveUtil).GetMethod(
-            "GetDepthData", BindingFlags.NonPublic | BindingFlags.Static);
+
+        // NuGet 包经 .NET Reactor 混淆后私有方法 GetDepthData 会改名为随机串，
+        // 因此按方法签名（float 返回、float[] + 4×float 参数）定位，兼容混淆包与本地未混淆项目。
+        private static readonly MethodInfo? GetDepthDataMethod = Array.Find(
+            typeof(CurveUtil).GetMethods(BindingFlags.NonPublic | BindingFlags.Static),
+            IsGetDepthDataSignature);
+
+        private static bool IsGetDepthDataSignature(MethodInfo method)
+        {
+            if (method.ReturnType != typeof(float)) return false;
+            ParameterInfo[] ps = method.GetParameters();
+            if (ps.Length != 5 || ps[0].ParameterType != typeof(float[])) return false;
+            for (int i = 1; i < 5; i++)
+                if (ps[i].ParameterType != typeof(float)) return false;
+            return true;
+        }
 
         private BaseCurve? _source;
         private CurveChart _segmentChart;

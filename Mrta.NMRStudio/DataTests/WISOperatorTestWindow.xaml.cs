@@ -67,9 +67,12 @@ namespace Mrta.NMRStudio
             _arrayHeatChart = new CurveChart(ArrayPlot);
             _arrayWaveChart = new CurveChart(ArrayWaveformPlot);
 
-            object header = typeof(WISOperator)
-                .GetField("wisHead", BindingFlags.NonPublic | BindingFlags.Instance)!
-                .GetValue(_operator)!;
+            // NuGet 包经 .NET Reactor 混淆后私有字段 wisHead 会改名为随机串，
+            // 因此按字段类型定位 WisHeader，兼容混淆包与本地未混淆项目。
+            FieldInfo headerField = typeof(WISOperator)
+                .GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
+                .First(f => f.FieldType == typeof(WisHeader));
+            object header = headerField.GetValue(_operator)!;
             WisHeaderBinding headerBinding = new WisHeaderBinding(header);
             headerBinding.PropertyChanged += OnHeaderPropertyChanged;
             _viewModel.SetHeader(headerBinding);

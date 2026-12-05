@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Mrta.LabDataPro/Mrta.LabDataPro.csproj" />
+  <Project Path="Mrta.NMRStudio/Mrta.NMRStudio.Test.csproj" />
+  <Project Path="Mrta.WellloggingDataPro/Mrta.WellloggingDataPro.csproj" />
+  <Project Path="Mrta.WellSiteDataPro/Mrta.WellSiteDataPro.csproj" />
+</Solution>
