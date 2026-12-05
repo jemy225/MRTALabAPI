@@ -13,8 +13,8 @@
 | 版权 | MRT&A Lab 磁共振技术与应用实验室 |
 | 文档对应工程 | `BaseIO.csproj` |
 | 根命名空间 | `Mrta.BaseIO` |
-| 目标框架 | `net10.0-windows8.0` |
-| 文档性质 | 闭源程序集 API 使用说明 |
+| 目标框架 | `net10.0` |
+| 文档性质 | 闭源项目内部技术说明 |
 | 源码范围 | 32 个源文件 / 5 个命名空间 / 44 个类型 |
 
 本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。无法从源码确认的内容一律标注【待确认】。
@@ -55,10 +55,10 @@
 
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
-| `BaseCommon` | `net10.0-windows8.0` | 提供 `ObservableObject` 基类 |
-| `BaseIO` | `net10.0-windows8.0` | 测井数据契约、工具与格式读写 |
-| `BaseAL` | `net10.0-windows8.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
-| `BasePar` | `net10.0-windows8.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
+| `BaseCommon` | `net10.0` | 提供 `ObservableObject` 基类 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与格式读写 |
+| `BaseAL` | `net10.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
+| `BasePar` | `net10.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
 
 `BaseIO.csproj` 通过 `ProjectReference` 引用 `BaseCommon`。`BaseIO.csproj` 未声明 NuGet 包引用。
 
@@ -420,7 +420,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
-LoggingDataOperationResult opened = op.OpenFile("demo.wis", password);
+LoggingDataOperationResult opened = op.OpenFile("demo.wis", "mrtalab2020");
 if (opened.IsSuccess)
 {
     float[]? values = op.ReadCurveValue("GR");
@@ -627,7 +627,7 @@ graph LR
 
 **`WISOperator`（类，public）**
 
-实现 `ILoggingDataBaseOperator`。文件操作密钥由调用方传入，示例通过环境变量 `MRTA_API_PASSWORD` 获取；文本读写使用 UTF-8。
+实现 `ILoggingDataBaseOperator`。文件操作密钥为源码常量 `mrtalab2020`，文本读写使用 UTF-8。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -699,7 +699,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
-LoggingDataOperationResult opened = op.OpenFile("demo.wis", password);
+LoggingDataOperationResult opened = op.OpenFile("demo.wis", "mrtalab2020");
 if (opened.IsSuccess)
 {
     List<string> names = op.GetCurveNames();
@@ -713,7 +713,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
-LoggingDataOperationResult created = op.CreateFile("new.wis", password);
+LoggingDataOperationResult created = op.CreateFile("new.wis", "mrtalab2020");
 if (created.IsSuccess)
 {
     float[] values = { 10f, 20f, -9999f };
@@ -890,7 +890,7 @@ graph LR
 
 **`Las20Operator`（类，public）**
 
-实现 `ILoggingDataBaseOperator`。文件操作密钥由调用方传入，示例通过环境变量 `MRTA_API_PASSWORD` 获取。写路径由 `VersionInfo`、`WellInfo`、`CurveInfo`、`LasCurve` 生成文本，输出为 UTF-8 无 BOM、4 位小数。
+实现 `ILoggingDataBaseOperator`。文件操作密钥为源码常量 `mrtalab2020`。写路径由 `VersionInfo`、`WellInfo`、`CurveInfo`、`LasCurve` 生成文本，输出为 UTF-8 无 BOM、4 位小数。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -941,7 +941,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_LAS;
 
 using ILoggingDataBaseOperator op = new Las20Operator();
-LoggingDataOperationResult opened = op.OpenFile("demo.las", password);
+LoggingDataOperationResult opened = op.OpenFile("demo.las", "mrtalab2020");
 if (opened.IsSuccess)
 {
     List<string> names = op.GetCurveNames();
@@ -956,7 +956,7 @@ if (opened.IsSuccess)
 using Mrta.BaseIO.Format_LAS;
 
 Las20Operator op = new Las20Operator();
-LoggingDataOperationResult created = op.CreateFile("new.las", password);
+LoggingDataOperationResult created = op.CreateFile("new.las", "mrtalab2020");
 if (created.IsSuccess)
 {
     op.SetWellSection("M", 100f, 100.2f, 0.1f, -9999f,
@@ -1239,7 +1239,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_DLIS;
 
 using ILoggingDataBaseOperator op = new DLISOperator();
-if (op.OpenFile("sample.dlis", password).IsSuccess)
+if (op.OpenFile("sample.dlis", "mrtalab2020").IsSuccess)
 {
     Dictionary<string, LoggingDataType> all = op.GetAllCurvesInfo();
     float[]? gr = op.ReadCurveValue("GR");
@@ -1455,20 +1455,7 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 
 ## 3.1 安装与引用
 
-`BaseIO` 通过 NuGet 聚合包 `MRTALabAPI` 分发，包内同时包含 `BaseCommon`。在消费工程中以 `PackageReference` 引用：
-
-```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.5" />
-```
-
-本文档示例中出现的 `password` 为文件操作密钥，由调用方提供。公开示例统一通过环境变量获取，避免密钥硬编码：
-
-```csharp
-using System;
-
-string password = Environment.GetEnvironmentVariable("MRTA_API_PASSWORD")
-    ?? throw new InvalidOperationException("请先设置 MRTA_API_PASSWORD 环境变量");
-```
+在消费工程中引用 `BaseIO.csproj`。`BaseIO` 自身引用 `BaseCommon`，调用方通过传递引用可获得 `ObservableObject`。
 
 ## 3.2 典型工作流
 
@@ -1483,7 +1470,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
-LoggingDataOperationResult opened = op.OpenFile("demo.wis", password);
+LoggingDataOperationResult opened = op.OpenFile("demo.wis", "mrtalab2020");
 if (opened.IsSuccess)
 {
     foreach (string name in op.GetCurveNames())
