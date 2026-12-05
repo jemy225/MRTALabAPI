@@ -1,0 +1,15 @@
+# Build results
+bin/
+obj/
+[Bb]uild/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet packages
+*.nupkg

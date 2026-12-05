@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window x:Class="Mrta.NMRStudio.BaseIOInteractiveTestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="BaseIO 交互测试 / BaseIO Interactive Test"
+        Height="720" Width="1120" MinHeight="560" MinWidth="940"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style x:Key="PropLabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,3,12,3" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="PropHeaderStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,3,12,8" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="PropInputStyle" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,3,8,3" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="PropMirrorStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="8,3,0,3" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Margin="0,0,0,10" TextWrapping="Wrap" LineHeight="20">
+            ① 编辑区通过 TwoWay 绑定写回同一个 BaseCurve 实例；② 只读镜像绑定同一实例，只有 INotifyPropertyChanged（ObservableObject.SetField）生效时才会同步刷新；③ 点「代码修改属性」直接从后台代码改对象，验证「对象 → 界面」的反向同步；右侧日志逐条记录通知，一致性校验随属性变化实时刷新。
+            Editor writes back to the same BaseCurve through TwoWay binding; the mirror updates only when PropertyChanged works; "Change in code" checks source-to-UI synchronization.
+        </TextBlock>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="属性同步验证 / Property sync">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox Grid.Column="0" Header="BaseCurve 属性：编辑 ↔ 镜像 / Editor ↔ Read-only mirror" Padding="8">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource PropHeaderStyle}" Text="① 编辑（TwoWay）/ Editor" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource PropHeaderStyle}" Text="② 绑定镜像（OneWay）/ Mirror" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="Name" />
+                                <TextBox x:Name="NameEditorTextBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource PropInputStyle}"
+                                         Text="{Binding Curve.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock x:Name="NameMirrorTextBlock" Grid.Row="1" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.Name, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="Unit" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource PropInputStyle}"
+                                         Text="{Binding Curve.Unit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.Unit, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="DataType" />
+                                <ComboBox Grid.Row="3" Grid.Column="1" Margin="0,3,8,3" Padding="4,2" VerticalContentAlignment="Center"
+                                          ItemsSource="{Binding DataTypes}" SelectedItem="{Binding Curve.DataType, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="3" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.DataType, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="No" />
+                                <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.No, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="4" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.No, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="5" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="TopDepth" />
+                                <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.TopDepth, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="5" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.TopDepth, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="6" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="BottomDepth" />
+                                <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.BottomDepth, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="6" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.BottomDepth, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="7" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="DepthSpacing" />
+                                <TextBox Grid.Row="7" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.DepthSpacing, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="7" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.DepthSpacing, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="8" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="DepthSampleCount" />
+                                <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.DepthSampleCount, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="8" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.DepthSampleCount, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="9" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="TimeSampleCount" />
+                                <TextBox Grid.Row="9" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.TimeSampleCount, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="9" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.TimeSampleCount, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="10" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="TimeSpacing (ms)" />
+                                <TextBox Grid.Row="10" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.TimeSpacing, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="10" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.TimeSpacing, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="11" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="TimeBegin (ms)" />
+                                <TextBox Grid.Row="11" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.TimeBegin, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="11" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.TimeBegin, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="12" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="ArrayCount" />
+                                <TextBox Grid.Row="12" Grid.Column="1" Style="{StaticResource PropInputStyle}" Text="{Binding Curve.ArrayCount, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="12" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.ArrayCount, Mode=OneWay}" />
+
+                                <TextBlock Grid.Row="13" Grid.Column="0" Style="{StaticResource PropLabelStyle}" Text="IsSelected" />
+                                <CheckBox Grid.Row="13" Grid.Column="1" Margin="4,3,8,3" VerticalAlignment="Center"
+                                          IsChecked="{Binding Curve.IsSelected, Mode=TwoWay}" />
+                                <TextBlock Grid.Row="13" Grid.Column="2" Style="{StaticResource PropMirrorStyle}" Text="{Binding Curve.IsSelected, Mode=OneWay}" />
+                            </Grid>
+                        </ScrollViewer>
+                    </GroupBox>
+
+                    <GroupBox Grid.Column="1" Header="③ 通知与校验 / Notifications &amp; validation" Margin="8,0,0,0" Padding="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <WrapPanel Grid.Row="0" Margin="0,0,0,6">
+                                <Button Content="代码修改属性 / Change in code" Padding="10,4" Margin="0,3,6,3" Click="Button_CodeUpdate_Click" />
+                                <Button Content="重置曲线 / Reset" Padding="10,4" Margin="0,3,6,3" Click="Button_ResetCurve_Click" />
+                                <Button Content="清空日志 / Clear log" Padding="10,4" Margin="0,3,0,3" Click="Button_ClearLog_Click" />
+                            </WrapPanel>
+
+                            <TextBlock Grid.Row="1" Margin="0,2,0,8" FontWeight="Bold"
+                                       Text="{Binding NotificationCount, StringFormat=PropertyChanged 触发次数 / Notifications: {0}}" />
+
+                            <TextBlock Grid.Row="2" Margin="0,2,0,4" FontWeight="Bold" Text="ValidateConsistency() 实时结果 / Live result" />
+                            <TextBox Grid.Row="3" Margin="0,0,0,8" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                     Text="{Binding ValidationText, Mode=OneWay}" />
+
+                            <TextBlock Grid.Row="4" Margin="0,2,0,4" FontWeight="Bold" Text="通知日志（最新在上）/ Notification log" />
+                            <ListBox Grid.Row="5" ItemsSource="{Binding EventLog}" FontFamily="Consolas" FontSize="12"
+                                     HorizontalContentAlignment="Stretch" />
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="功能测试 / Feature tests">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="运行 12 项测试 / Run 12 tests" Padding="14,5" Click="Button_RunTests_Click" />
+                        <TextBlock Margin="14,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Text="{Binding TestSummary}" />
+                    </StackPanel>
+                    <TextBox Grid.Row="1" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                             FontFamily="Consolas" FontSize="13"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             Text="{Binding FeatureReport, Mode=OneWay}" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar Grid.Row="2" Margin="0,8,0,0">
+            <StatusBarItem>
+                <TextBlock Text="数值框按 Tab / 点击别处写回（LostFocus），字符串实时写回；非法数值显示红框且不写回。Numeric boxes write back on focus loss." />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
