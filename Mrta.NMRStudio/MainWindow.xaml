@@ -95,33 +95,29 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
-                        Tag="◈" Content="PEA 文件打开" ToolTip="选择 PEA 数据进行读取测试"
-                        Click="Button_Click"/>
-                <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
                         Tag="⚙" Content="BaseIO 交互验证" ToolTip="功能测试与属性双向同步"
                         Click="Button_PropertySyncTest_Click"/>
-                <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
+                <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
                         Tag="⌁" Content="CurveUtil 可视化" ToolTip="截取 / 重采样 / 深度插值"
                         Click="Button_CurveUtilVisual_Click"/>
-                <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
+                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource CardButtonStyle}"
                         Tag="W" Content="WIS 读写测试" ToolTip="WIS 格式全功能可视化"
                         Click="Button_WISOperatorTest_Click"/>
-                <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
+                <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource CardButtonStyle}"
                         Tag="L" Content="LAS 2.0 读写测试" ToolTip="LAS 2.0 读写与契约自检"
                         Click="Button_Las20OperatorTest_Click"/>
-                <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
+                <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource CardButtonStyle}"
                         Tag="D" Content="DLIS 读写测试" ToolTip="真实样例只读与写入测试"
                         Click="Button_DLISOperatorTest_Click"/>
-                <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource CardButtonStyle}"
+                <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource CardButtonStyle}"
                         Tag="⇄" Content="格式互转（DLIS / WIS / LAS）" ToolTip="跨格式数据转换与结果校验"
                         Click="Button_FormatConvert_Click"/>
             </Grid>

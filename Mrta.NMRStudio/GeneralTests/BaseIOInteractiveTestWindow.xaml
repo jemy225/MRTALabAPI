@@ -7,6 +7,7 @@
         mc:Ignorable="d"
         Title="BaseIO 交互测试 / BaseIO Interactive Test"
         Height="720" Width="1120" MinHeight="560" MinWidth="940"
+        Background="#F3F9F8"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <Style x:Key="PropLabelStyle" TargetType="TextBlock">

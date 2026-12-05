@@ -1,5 +1,4 @@
-﻿using Microsoft.Win32;
-using System.Windows;
+﻿using System.Windows;
 
 namespace Mrta.NMRStudio
 {
@@ -13,19 +12,6 @@ namespace Mrta.NMRStudio
         public MainWindow()
         {
             InitializeComponent();
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "PEA|*.pea";
-            if (ofd.ShowDialog() == true)
-            {
-                string filePath = ofd.FileName;
-
-                //Mrta.NMRPars.EchoPars labdata = Geoilog.LabDataIO.NiumagPeaReader.ReadPea_CPMG(filePath);
-                //MessageBox.Show(labdata.EchoAmp.First().ToString());
-            }
         }
 
         /// <summary>

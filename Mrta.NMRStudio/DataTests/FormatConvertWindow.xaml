@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="格式互转 / Format Conversion - DLIS / WIS / LAS"
-        Height="780" Width="1260" MinHeight="620" MinWidth="1020">
+        Height="780" Width="1260" MinHeight="620" MinWidth="1020"
+        Background="#F3F9F8">
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

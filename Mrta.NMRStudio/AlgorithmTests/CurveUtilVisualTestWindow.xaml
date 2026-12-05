@@ -8,6 +8,7 @@
         mc:Ignorable="d"
         Title="CurveUtil 可视化测试 / CurveUtil Visual Test"
         Height="860" Width="1280" MinHeight="640" MinWidth="1000"
+        Background="#F3F9F8"
         WindowStartupLocation="CenterOwner"
         Loaded="Window_Loaded">
     <Window.Resources>
@@ -26,9 +27,12 @@
             <Setter Property="Margin" Value="14,2,4,2" />
             <Setter Property="Padding" Value="16,4" />
             <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#9CCFC5" />
+            <Setter Property="Foreground" Value="#264653" />
         </Style>
         <Style x:Key="PlotBorderStyle" TargetType="Border">
-            <Setter Property="BorderBrush" Value="#FF9BA3AD" />
+            <Setter Property="BorderBrush" Value="#BFD8D3" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Background" Value="White" />
             <Setter Property="Margin" Value="0,6,0,4" />

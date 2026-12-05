@@ -8,43 +8,55 @@
         mc:Ignorable="d"
         Title="WISOperator 全功能可视化测试 / WISOperator Visual Test"
         Height="920" Width="1380" MinHeight="720" MinWidth="1120"
+        Background="#F3F9F8"
         WindowStartupLocation="CenterOwner"
         Loaded="Window_Loaded" Closing="Window_Closing">
     <Window.Resources>
+        <!-- 标签固定宽度右对齐，保证 WrapPanel 中输入框起点一致 -->
         <Style x:Key="LabelStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="8,2,4,2" />
+            <Setter Property="Width" Value="112" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="Margin" Value="0,2,8,2" />
             <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#264653" />
         </Style>
         <Style x:Key="InputStyle" TargetType="TextBox">
             <Setter Property="Width" Value="96" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
+            <Setter Property="BorderBrush" Value="#BFD8D3" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="WideInputStyle" TargetType="TextBox">
             <Setter Property="Width" Value="180" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
+            <Setter Property="BorderBrush" Value="#BFD8D3" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="ButtonStyle" TargetType="Button">
             <Setter Property="Margin" Value="4,2" />
             <Setter Property="Padding" Value="10,4" />
             <Setter Property="MinWidth" Value="72" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#9CCFC5" />
+            <Setter Property="Foreground" Value="#264653" />
         </Style>
         <Style x:Key="StatusStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Consolas" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="8,2,4,2" />
+            <Setter Property="Margin" Value="4,2,4,2" />
+            <Setter Property="Foreground" Value="#2E9E8F" />
         </Style>
         <Style x:Key="MonoStyle" TargetType="TextBox">
             <Setter Property="FontFamily" Value="Consolas" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="AcceptsReturn" Value="True" />
             <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="BorderBrush" Value="#DCEBE7" />
             <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
             <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         </Style>
