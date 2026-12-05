@@ -1,4 +1,4 @@
-# Mrta.NMRStudio —— MRT&A Lab 低场核磁共振数据处理与分析平台
+﻿# Mrta.NMRStudio —— MRT&A Lab 低场核磁共振数据处理与分析平台
 
 **许可**：Apache License 2.0
 **作者**：MRT&A Lab 磁共振技术与应用实验室（长江大学地球物理与石油资源学院）
