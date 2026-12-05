@@ -14,10 +14,10 @@
 | 文档对应工程 | `BaseCommon.csproj` |
 | 根命名空间 | `Mrta.BaseCommon` |
 | 目标框架 | `net10.0-windows8.0` |
-| 文档性质 | 闭源程序集 API 使用说明（公开副本） |
+| 文档性质 | 闭源程序集 API 使用说明 |
 | 源码范围 | 1 个源文件 / 1 个命名空间 / 1 个类型 |
 
-本文档只描述 `BaseCommon` 工程源码中可确认的类型与成员。无法从源码确认的内容一律标注【待确认】。
+本文档只描述 `BaseCommon` 工程源码中可确认的类型与成员。
 
 <div style="page-break-after: always;"></div>
 
@@ -48,7 +48,7 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0-windows8.0` | 通用 `INotifyPropertyChanged` 基类 |
-| `BaseIO` | `net10.0-windows8.0` | 测井数据契约、工具与格式读写 |
+| `BaseIO` | `net10.0-windows8.0` | 测井数据接口 |
 | `BaseAL` | `net10.0-windows8.0` | 当前为占位工程 |
 | `BasePar` | `net10.0-windows8.0` | 当前为占位工程 |
 

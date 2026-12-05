@@ -48,7 +48,7 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0-windows8.0` | 通用 `INotifyPropertyChanged` 基类 |
-| `BaseIO` | `net10.0-windows8.0` | 测井数据契约、工具与格式读写 |
+| `BaseIO` | `net10.0-windows8.0` | 测井数据接口、工具与格式读写 |
 | `BaseAL` | `net10.0-windows8.0` | 当前为占位工程 |
 | `BasePar` | `net10.0-windows8.0` | 当前为占位工程 |
 
