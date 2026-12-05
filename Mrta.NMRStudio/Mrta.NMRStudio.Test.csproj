@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MRTALabAPI" Version="1.1.4" />
+    <PackageReference Include="MRTALabAPI" Version="1.1.5" />
     <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
   </ItemGroup>
 

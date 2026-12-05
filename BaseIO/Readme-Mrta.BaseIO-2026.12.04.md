@@ -1143,7 +1143,7 @@ curve.Unit = "GAPI";
 | `DlisCurve` | 曲线模型，继承 `BaseCurve` | 6 |
 | `DlisTable` | 列式数值表，实现 `ITable` | 4 |
 | `DlisChannelInfo` | CHANNEL 对象元数据与采样值 | 12 |
-| `DlisFrameInfo` | FRAME 对象、通道顺序与深度轴元数据 | 13 |
+| `DlisFrameInfo` | FRAME 对象、通道顺序与深度轴元数据 | 14 |
 | `DlisRepresentationCode` | RP66 v1 Appendix B 的 27 种表示码 | 27 |
 | `DlisObjectName` | OBNAME：来源号 / 拷贝号 / 标识符 | 6 |
 | `DlisAttribute` | EFLR 属性：标签 / 表示码 / 值列表 | 5 |
@@ -1227,8 +1227,10 @@ DLIS 文件读写总类。打开时按 SUL → VR → LRSH → EFLR / FFLR 顺�
 调用规则：
 
 - 批量写入大量曲线前须把 `AutoFlush` 设为 `false`，否则每次 `Write*` 都会全量重写文件（O(n²)）；写完后调用 `CloseFile()` 一次性落盘。
-- 写出的每个 FRAME 都带一个名为 `__DLIS_INDEX__` 的索引占位 CHANNEL，其 `UNITS` 标注深度单位；解析时会过滤该占位通道，避免与文件中真实存在的 `DEPTH` 通道冲突。
-- 帧号使用 `0xFFFF` 前缀的新格式编码，可容纳超过 255 个 FRAME。
+- 写出端按标准 RP66 v1 编码：CHANNEL / FRAME 各合并进一条 EFLR（记录类型 `3` = CHANNL、`4` = FRAME），IFLR 采用 OBNAME 引用 + UVARI 帧号 + 按帧通道顺序的采样值，帧号从 1 逐帧递增；SUL 最大记录长度声明为 `8192`。
+- 写出的 FRAME 以「深度曲线」作为索引通道：若群组内存在采样值即深度序列的曲线（如 `TDEP`），直接用其名作索引；否则合成 `__DLIS_INDEX__` 占位通道承载深度单位，解析时过滤该占位通道。
+- 读取端把不同 FRAME 中的同名曲线作为独立通道读入，并对重复出现的名称追加所属帧号后缀（`NAME`、`NAME_<帧号>`），保证对外接口（`GetCurveNames` / `ReadCurve` / `GetAllCurvesInfo`）返回唯一名，上层互转与 WIS 写出不会重名冲突。
+- 读取端对采样值统一做空值规范化：外部文件常见的 `-999.25`（RP66 / LAS 标准空值）与 `≤ -9999` 均映射为库空值 `-9999.9`，避免下游绘图 / 统计把极端负值当有效数据。
 - 同名 CHANNEL 对象按属性级合并：带 `DIMENSION` 的标准对象优先，厂商扩展 SET 只补齐空字段；`DIMENSION` 乘积为每个深度点的数值个数。
 - 深度读出统一换算为米，`DepthUnit = "m"`，并用 `SourceDepthUnit` / `DepthUnitFactor` 保留原始单位信息；写入以米写入并标注 `"m"`。
 
@@ -1312,6 +1314,7 @@ FRAME 对象与深度轴元数据，与 `DlisChannelInfo` 同文件定义。
 | `SourceDepthUnit` | `string` get/set | public | 文件原始深度单位 | 无 | `string` | 无 |
 | `DepthUnitFactor` | `float` get/set | public | 原始单位到米的系数 | 无 | `float` | 无 |
 | `ChannelNames` | `IList<string>` get | public | 通道顺序（首个为索引通道） | 无 | 列表 | 无 |
+| `ChannelRefs` | `IList<DlisObjectName>` get | public | 与 `ChannelNames` 对齐的完整 OBNAME 引用，用于区分不同 FRAME 的同名通道 | 无 | 列表 | 无 |
 | `DepthValues` | `IList<float>` get | public | 索引通道采样值 | 无 | 列表 | 无 |
 
 **`DlisRepresentationCode`（枚举，public）**
@@ -1424,9 +1427,9 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `VisibleHeaderSize` | `const int` | public | VR 头长度 | 无 | `int` | 无 |
 | `SegmentHeaderSize` | `const int` | public | LRSH 长度 | 无 | `int` | 无 |
-| `EflrBit` / `PredecessorBit` / `SuccessorBit` | `const byte` | public | 属性位掩码 | 无 | `byte` | 无 |
+| `EflrBit` / `PredecessorBit` / `SuccessorBit` / `PaddingBit` | `const byte` | public | 属性位掩码 | 无 | `byte` | 无 |
 | `ReadAll` | `(Stream, out SUL)` | public | 读取整个文件的逻辑记录序列 | 流 | `List<DlisLogicalRecord>` | 无 |
-| `WriteAll` | `(Stream, SUL, IList)` | public | 先写 SUL 再按 VR 分帧写出 | 流、SUL、记录 | `void` | 无 |
+| `WriteAll` | `(Stream, SUL, IList)` | public | 先写 SUL 再按 VR 分帧写出；补齐偶数段长（不足 16 字节扩到 16）并按位声明填充，落盘后截断残留尾部 | 流、SUL、记录 | `void` | 无 |
 | `ParseEflr` | `(DlisLogicalRecord)` | public | 解析 EFLR（标准 Template 与简化格式分流） | 记录 | `List<DlisEflrObject>` | 无 |
 | `BuildEflr` | `(byte, string, IList)` | public | 生成 EFLR 记录 | 类型、SET 名、对象 | `DlisLogicalRecord` | 无 |
 | `BuildFileHeader` | `(string)` | public | 生成 FILE-HEADER EFLR | 标识 | `DlisLogicalRecord` | 无 |
@@ -1455,7 +1458,7 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 `BaseIO` 通过 NuGet 聚合包 `MRTALabAPI` 分发，包内同时包含 `BaseCommon`。在消费工程中以 `PackageReference` 引用：
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.3" />
+<PackageReference Include="MRTALabAPI" Version="1.1.5" />
 ```
 
 本文档示例中出现的 `password` 为文件操作密钥，由调用方提供。公开示例统一通过环境变量获取，避免密钥硬编码：
@@ -1541,3 +1544,4 @@ if (opened.IsSuccess)
 | 2026-12-05 | 1.2 / 2.1 / 2.2 / 3.3 | `DepthUnitConverter` 由 `Mrta.BaseIO.Base` 迁入 `Mrta.BaseIO.Tools`（与 `CurveUtil` 同属工具层），6 处引用补 `using Mrta.BaseIO.Tools;`；2.2.3 表格补可见性列 | `Tools/DepthUnitConverter.cs`、`Base/BaseCurve.cs`、`Format_WIS/WISOperator.cs`、`Format_LAS/Las20Operator.cs`、`Format_DLIS/DLISOperator.cs`、`APITest/DLISReadWriteTests.cs`、`APITest/DLISOperatorTestWindow.xaml.cs` |
 | 2026-12-05 | 3.3 / 4 | 修复 DLIS 同名 CHANNEL 对象按名整体覆盖导致 `DIMENSION` / `UNITS` / `REPRESENTATION-CODE` 丢失、波形被误判为一维曲线；改为属性级合并（标准对象优先），修正波形 `DepthSampleCount`，框架查询覆盖无 FRAME 的元数据通道；自动化测试增波形断言与可配置写测试目标 | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisCurve.cs`、`APITest/DLISReadWriteTests.cs` |
 | 2026-12-05 | 全部 | 以当前源码为准全面重建说明文档：新增 2.5 `Mrta.BaseIO.Format_DLIS` 章节、为全部属性 / 方法表格补「可见性」列、同步目录 / 项目清单 / 调用关系图 / 调用链 / 核心规范 / 测试记录；重建 PDF 生成链使 md 与 PDF 同源 | `Readme-Mrta.BaseIO-2026.12.04.md`、`Readme-Mrta.BaseIO-2026.12.04.pdf`、`DocGen/*` |
+| 2026-12-05 | 1.3 / 2.5 | DLIS 写出端全面改为标准 RP66 v1 编码（CHANNEL=3 / FRAME=4、OBNAME 引用、帧号从 1 递增、偶数段长填充、SUL 最大记录长度 8192）；读取端支持多帧同名曲线（复合键 `origin/copy/name` 分离 + 重名追加 `_帧号` 后缀）、跳过帧号 < 1 的残缺行、采样值空值统一 `-9999.9` | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisChannelInfo.cs`、`Format_DLIS/DlisLogicalRecord.cs` |
