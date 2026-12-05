@@ -26,7 +26,7 @@
 | 程序集 | 说明文档 |
 | --- | --- |
 | BaseCommon | [使用说明](./BaseCommon/Readme-Mrta.BaseCommon-2026.12.05.md) |
-| BaseIO | [使用说明](./BaseIO/Readme-Mrta.BaseIO-2026.12.04.md) |
+| BaseIO | [使用说明](./BaseIO/Readme-Mrta.BaseIO-2026.12.05.md) |
 | BaseAL | [使用说明](./BaseAL/Readme-Mrta.BaseAL-2026.12.05.md) |
 | BasePar | [使用说明](./BasePar/Readme-Mrta.BasePar-2026.12.05.md) |
 

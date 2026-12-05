@@ -75,11 +75,11 @@ Mrta.NMRStudio/
 | 依赖 | 类型 | 说明 |
 | --- | --- | --- |
 | OxyPlot.Wpf 2.2.0 | 开源 NuGet 包 | 曲线绘制与二维热力图 |
-| MRTALabAPI 1.1.4 | 闭源 NuGet 包 | 内含 `BaseCommon`、`BaseAL`、`BaseIO`、`BasePar` 四个程序集：`ObservableObject` 等通用类型、算法实现、数据契约与 DLIS / WIS / LAS 读写器、参数与模型类型 |
+| MRTALabAPI 1.1.5 | 闭源 NuGet 包 | 内含 `BaseCommon`、`BaseAL`、`BaseIO`、`BasePar` 四个程序集：`ObservableObject` 等通用类型、算法实现、数据契约与 DLIS / WIS / LAS 读写器、参数与模型类型 |
 
 > 闭源程序集以**单一聚合包** `MRTALabAPI` 发布，在 NuGet 包管理器中搜索 **MRTALabAPI** 即可找到。在 `Mrta.NMRStudio.Test.csproj` 中以 `PackageReference` 引用，不要使用本地 DLL 路径或 `ProjectReference`。若使用内部 NuGet 镜像，按镜像地址配置即可，**不要把访问令牌提交进仓库**。
 >
-> 1.1.4 起已移除程序集的反调试保护，附加调试器时不会再触发模块类型初始化异常（TypeInitializationException），可直接在本项目上做源码级调试；代码混淆与 NecroBit 保护仍然保留。
+> 1.1.5 起已移除程序集的反调试保护，附加调试器时不会再触发模块类型初始化异常（TypeInitializationException），可直接在本项目上做源码级调试；代码混淆与 NecroBit 保护仍然保留。
 
 ---
 
