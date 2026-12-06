@@ -121,7 +121,7 @@ var placeholder = new Class1();
 `BaseAL` 通过 NuGet 聚合包 `MRTALabAPI` 分发。在消费工程中以 `PackageReference` 引用：
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.5" />
+<PackageReference Include="MRTALabAPI" Version="1.1.6" />
 ```
 
 包内同时包含 `BaseCommon`、`BaseIO`、`BasePar`，无需单独引用。
