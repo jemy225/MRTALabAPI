@@ -1,4 +1,4 @@
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_WIS;
 using OxyPlot;
@@ -13,8 +13,9 @@ using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using Mrta.NMRStudio.PlotTests;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.DataTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
@@ -306,6 +307,35 @@ namespace Mrta.NMRStudio
                 SetStatus("CloseFile 完成 / Closed");
                 RefreshAllCore();
             });
+        }
+
+        private void BtnConvertToMrta_Click(object sender, RoutedEventArgs e)
+        {
+            string source = FilePathTextBox.Text?.Trim() ?? string.Empty;
+            if (!HasOpenFile() || !File.Exists(source))
+            {
+                SetStatus("请先打开 WIS 文件 / Open a WIS file first");
+                return;
+            }
+            SaveFileDialog dialog = new SaveFileDialog
+            {
+                Filter = "MRTA 文件|*.mrta|所有文件|*.*",
+                DefaultExt = ".mrta",
+                OverwritePrompt = true,
+                FileName = Path.GetFileNameWithoutExtension(source) + ".mrta"
+            };
+            if (dialog.ShowDialog() != true) return;
+            ConversionResult result = ConvertToMrtaForTest(dialog.FileName, true);
+            SetStatus(result.Success
+                ? "转换完成 / MRTA written: " + result.WrittenCurves + " 条曲线、" + result.WrittenFlows + " 项参数"
+                : "转换异常 / Conversion failed: " + result.Message);
+        }
+
+        /// <summary>把当前窗口已打开的 WIS 数据转换为 MRTA；供自动化冒烟测试调用。</summary>
+        internal ConversionResult ConvertToMrtaForTest(string targetPath, bool verify)
+        {
+            string source = FilePathTextBox.Text?.Trim() ?? string.Empty;
+            return FormatConversionEngine.ConvertToMrta(_operator, "WIS", source, targetPath, verify, SetStatus);
         }
 
         private void BtnRefreshAll_Click(object sender, RoutedEventArgs e)

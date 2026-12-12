@@ -1,4 +1,5 @@
-﻿<Window x:Class="Mrta.NMRStudio.Las20OperatorTestWindow"
+﻿<Window x:Class="Mrta.NMRStudio.DataTests.Las20OperatorTestWindow"
+        Icon="/Mrta.NMRStudio;component/Logo.png"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:oxy="http://oxyplot.org/wpf"
@@ -35,6 +36,7 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="LAS 文件：" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <TextBox x:Name="InputPathBox" Grid.Column="1" Height="26" VerticalContentAlignment="Center"
@@ -45,6 +47,7 @@
                          Text="mrtalab2020"/>
                 <Button Grid.Column="5" Content="打开文件" Width="82" Height="26" Margin="10,0,6,0" Click="Open_Click"/>
                 <Button Grid.Column="6" Content="关闭文件" Width="82" Height="26" Margin="0,0,6,0" Click="Close_Click"/>
+                <Button Grid.Column="7" x:Name="BtnConvertToMrta" Content="转成 MRTA..." Width="112" Height="26" Margin="0,0,6,0" Click="BtnConvertToMrta_Click"/>
             </Grid>
         </GroupBox>
 

@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Mrta.BaseIO.Base;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.GeneralTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
@@ -155,6 +155,10 @@ namespace Mrta.NMRStudio
                     "DLIS 扩展名错误 / Wrong DLIS extension");
                 Check(LoggingDataFormatExtensions.ParseExtension(".LAS") == LoggingDataFormat.LAS,
                     "带点号大写扩展名解析错误 / Failed to parse .LAS");
+                Check(LoggingDataFormat.MRTA.GetExtension() == "mrta",
+                    "MRTA 扩展名错误 / Wrong MRTA extension");
+                Check(LoggingDataFormatExtensions.ParseExtension(".MRTA") == LoggingDataFormat.MRTA,
+                    "带点号大写 MRTA 扩展名解析错误 / Failed to parse .MRTA");
                 Check(LoggingDataFormatExtensions.ParseExtension("unknown") == LoggingDataFormat.None,
                     "未知扩展名应返回 None / Unknown extension should map to None");
                 Check(LoggingDataFormat.None.GetExtension() == string.Empty,

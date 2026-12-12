@@ -1,4 +1,4 @@
-using OxyPlot;
+﻿using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Legends;
 using OxyPlot.Series;
@@ -6,7 +6,7 @@ using OxyPlot.Wpf;
 using System;
 using System.Collections.Generic;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.PlotTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室

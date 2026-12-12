@@ -1,5 +1,6 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<Window x:Class="Mrta.NMRStudio.WISOperatorTestWindow"
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Window x:Class="Mrta.NMRStudio.DataTests.WISOperatorTestWindow"
+        Icon="/Mrta.NMRStudio;component/Logo.png"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -83,6 +84,7 @@
                     <TextBlock Text="密钥" Style="{StaticResource LabelStyle}" />
                     <TextBox x:Name="PasswordTextBox" Text="mrtalab2020" Style="{StaticResource WideInputStyle}" />
                     <Button x:Name="BtnRefreshAll" Content="刷新全部信息" Style="{StaticResource ButtonStyle}" Click="BtnRefreshAll_Click" />
+                    <Button x:Name="BtnConvertToMrta" Content="转成 MRTA..." Style="{StaticResource ButtonStyle}" Click="BtnConvertToMrta_Click" />
                     <TextBlock x:Name="StatusTextBlock" Style="{StaticResource StatusStyle}" Foreground="#FF2F6E3A"
                                Text="尚未打开文件 / No file opened" />
                 </WrapPanel>

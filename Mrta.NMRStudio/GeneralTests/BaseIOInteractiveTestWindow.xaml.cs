@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
@@ -7,7 +7,7 @@ using System.Windows;
 using Mrta.BaseCommon;
 using Mrta.BaseIO.Base;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.GeneralTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室

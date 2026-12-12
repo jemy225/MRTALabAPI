@@ -1,4 +1,8 @@
 ﻿using System.Windows;
+using Mrta.NMRStudio.AlgorithmTests;
+using Mrta.NMRStudio.ApplyModules;
+using Mrta.NMRStudio.DataTests;
+using Mrta.NMRStudio.GeneralTests;
 
 namespace Mrta.NMRStudio
 {
@@ -85,12 +89,54 @@ namespace Mrta.NMRStudio
         }
 
         /// <summary>
+        /// 打开 ADI 只读可视化测试窗口（曲线列表与波形预览）。
+        /// Opens the ADI read-only visual test window (curve list and waveform preview).
+        /// </summary>
+        private void Button_ADIOperatorTest_Click(object sender, RoutedEventArgs e)
+        {
+            ADIOperatorTestWindow window = new ADIOperatorTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 MRTA 格式全功能测试窗口（读写、绘图与跨格式转换）。
+        /// Opens the MRTA full-feature test window (I/O, plotting and format conversion).
+        /// </summary>
+        private void Button_MRTAOperatorTest_Click(object sender, RoutedEventArgs e)
+        {
+            MRTAOperatorTestWindow window = new MRTAOperatorTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
         /// 打开 DLIS / WIS / LAS 格式互转窗口。
         /// Opens the DLIS / WIS / LAS cross-format conversion window.
         /// </summary>
         private void Button_FormatConvert_Click(object sender, RoutedEventArgs e)
         {
             FormatConvertWindow window = new FormatConvertWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 SLB 回波表单（应用模块示例）。
+        /// Opens the SLB echo form from the ApplyModules category.
+        /// </summary>
+        private void Button_SlbEchoForm_Click(object sender, RoutedEventArgs e)
+        {
+            SLB_EchoForm window = new SLB_EchoForm
             {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

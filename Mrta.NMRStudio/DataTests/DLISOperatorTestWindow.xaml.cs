@@ -16,8 +16,9 @@ using Mrta.BaseIO.Tools;
 using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;
+using Mrta.NMRStudio.PlotTests;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.DataTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
@@ -617,6 +618,38 @@ namespace Mrta.NMRStudio
                 StatusTextBlock.Text = "文件已关闭 / File closed";
                 Log("CloseFile：只读流已释放，源文件未被写入 / read-only stream released, source untouched");
             });
+        }
+
+        private void BtnConvertToMrta_Click(object sender, RoutedEventArgs e)
+        {
+            string source = CurrentSourcePath;
+            if (_Source == null || !File.Exists(source))
+            {
+                Log("请先打开 DLIS 源文件 / Open a DLIS source file first");
+                StatusTextBlock.Text = "尚未打开源文件 / No source file opened";
+                return;
+            }
+            SaveFileDialog dialog = new SaveFileDialog
+            {
+                Filter = "MRTA 文件|*.mrta|所有文件|*.*",
+                DefaultExt = ".mrta",
+                OverwritePrompt = true,
+                FileName = Path.GetFileNameWithoutExtension(source) + ".mrta"
+            };
+            if (dialog.ShowDialog() != true) return;
+            ConversionResult result = ConvertToMrtaForTest(dialog.FileName, true);
+            StatusTextBlock.Text = result.Success
+                ? "已转换为 MRTA / MRTA written: " + result.WrittenCurves + " 条曲线"
+                : "转换失败 / Conversion failed: " + result.Message;
+        }
+
+        /// <summary>把当前窗口已打开的 DLIS 数据转换为 MRTA；供自动化冒烟测试调用。</summary>
+        internal ConversionResult ConvertToMrtaForTest(string targetPath, bool verify)
+        {
+            string source = CurrentSourcePath;
+            if (_Source == null)
+                return new ConversionResult { Message = "未打开 DLIS 源文件 / No DLIS source is open" };
+            return FormatConversionEngine.ConvertToMrta(_Source, "DLIS", source, targetPath, verify, Log);
         }
 
         private void BtnRefreshAll_Click(object sender, RoutedEventArgs e)

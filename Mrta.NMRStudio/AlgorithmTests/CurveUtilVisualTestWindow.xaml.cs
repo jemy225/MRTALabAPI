@@ -1,4 +1,4 @@
-using Mrta.BaseIO.Base;
+﻿using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Tools;
 using OxyPlot;
 using System;
@@ -7,8 +7,9 @@ using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using Mrta.NMRStudio.PlotTests;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.AlgorithmTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室

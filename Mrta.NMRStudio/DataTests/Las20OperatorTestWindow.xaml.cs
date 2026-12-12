@@ -7,8 +7,9 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using Mrta.NMRStudio.PlotTests;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.DataTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
@@ -157,6 +158,37 @@ namespace Mrta.NMRStudio
                 ValueBox.Clear();
                 Log("已关闭；读取状态已清空。");
             });
+        }
+
+        private void BtnConvertToMrta_Click(object sender, RoutedEventArgs e)
+        {
+            string source = InputPathBox.Text?.Trim() ?? string.Empty;
+            if (!_FileOpened || !File.Exists(source))
+            {
+                Log("请先打开 LAS 文件 / Open a LAS file first");
+                return;
+            }
+            SaveFileDialog dialog = new SaveFileDialog
+            {
+                Filter = "MRTA 文件|*.mrta|所有文件|*.*",
+                DefaultExt = ".mrta",
+                OverwritePrompt = true,
+                FileName = Path.GetFileNameWithoutExtension(source) + ".mrta"
+            };
+            if (dialog.ShowDialog() != true) return;
+            ConversionResult result = ConvertToMrtaForTest(dialog.FileName, true);
+            Log(result.Success
+                ? "转换完成 / MRTA written: " + result.WrittenCurves + " 条曲线"
+                : "转换失败 / Conversion failed: " + result.Message);
+        }
+
+        /// <summary>把当前窗口已打开的 LAS 数据转换为 MRTA；供自动化冒烟测试调用。</summary>
+        internal ConversionResult ConvertToMrtaForTest(string targetPath, bool verify)
+        {
+            string source = InputPathBox.Text?.Trim() ?? string.Empty;
+            if (!_FileOpened)
+                return new ConversionResult { Message = "未打开 LAS 文件 / No LAS file is open" };
+            return FormatConversionEngine.ConvertToMrta(_Operator, "LAS", source, targetPath, verify, Log);
         }
 
         #endregion

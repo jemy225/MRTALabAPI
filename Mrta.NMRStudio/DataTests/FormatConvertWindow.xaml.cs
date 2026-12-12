@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.DataTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室

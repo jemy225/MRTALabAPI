@@ -1,15 +1,17 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Mrta.BaseIO.Base;
+using Mrta.BaseIO.Format_ADI;
 using Mrta.BaseIO.Format_DLIS;
 using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Format_MRTA;
 using Mrta.BaseIO.Format_WIS;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.DataTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
@@ -101,9 +103,10 @@ namespace Mrta.NMRStudio
         internal const string AccessPassword = "mrtalab2020";
 
         /// <summary>支持的三种目标格式 / Supported target formats</summary>
-        public static readonly string[] Formats = { "DLIS", "WIS", "LAS" };
+        public static readonly string[] Formats = { "DLIS", "WIS", "LAS", "MRTA" };
 
         private ILoggingDataBaseOperator? _Source;
+        private bool _OwnsSource;
         private string _WorkCopy = string.Empty;
 
         public string SourcePath { get; private set; } = string.Empty;
@@ -120,6 +123,8 @@ namespace Mrta.NMRStudio
             if (ext == ".dlis") return "DLIS";
             if (ext == ".wis") return "WIS";
             if (ext == ".las") return "LAS";
+            if (ext == ".mrta") return "MRTA";
+            if (ext == ".adi") return "ADI";
             return string.Empty;
         }
 
@@ -131,6 +136,8 @@ namespace Mrta.NMRStudio
                 case "DLIS": return new DLISOperator();
                 case "WIS": return new WISOperator();
                 case "LAS": return new Las20Operator();
+                case "MRTA": return new MRTAOperator();
+                case "ADI": return new ADIOperator();
                 default: throw new ArgumentException("不支持的格式 / Unsupported format: " + format);
             }
         }
@@ -153,6 +160,9 @@ namespace Mrta.NMRStudio
                     return type == LoggingDataType.Curve || type == LoggingDataType.Wave;
                 case "LAS":
                     return type == LoggingDataType.Curve;
+                case "MRTA":
+                    return type == LoggingDataType.Curve || type == LoggingDataType.Wave
+                        || type == LoggingDataType.Array;
                 default:
                     return false;
             }
@@ -162,7 +172,7 @@ namespace Mrta.NMRStudio
         public static bool SupportsFlow(string targetFormat)
         {
             string f = targetFormat.ToUpperInvariant();
-            return f == "DLIS" || f == "WIS";
+            return f == "DLIS" || f == "WIS" || f == "MRTA";
         }
 
         /// <summary>目标格式能力说明 / Human-readable capability note for the target</summary>
@@ -176,6 +186,8 @@ namespace Mrta.NMRStudio
                     return "WIS：支持一维曲线、二维波形与 Flow 参数；不支持阵列曲线与数值表。";
                 case "LAS":
                     return "LAS 2.0：仅支持一维曲线，且整个文件共用一条等间距深度轴（以首条曲线为准）；不支持波形、阵列与 Flow 参数。";
+                case "MRTA":
+                    return "MRTA：支持一维曲线、二维波形、阵列曲线与 Flow 参数；场景标记与显式深度由格式原生保存。";
                 default:
                     return string.Empty;
             }
@@ -188,7 +200,7 @@ namespace Mrta.NMRStudio
             if (!File.Exists(path)) throw new FileNotFoundException("源文件不存在 / Source file not found", path);
             string format = DetectFormat(path);
             if (format.Length == 0)
-                throw new ArgumentException("无法识别源文件格式（仅支持 .dlis / .wis / .las）");
+                throw new ArgumentException("无法识别源文件格式（支持 .dlis / .wis / .las / .mrta / .adi）");
 
             string copy = Path.Combine(Path.GetTempPath(),
                 "MRTALabAPI_Convert_" + Guid.NewGuid().ToString("N") + Path.GetExtension(path));
@@ -215,10 +227,40 @@ namespace Mrta.NMRStudio
             }
 
             _Source = op;
+            _OwnsSource = true;
             SourcePath = path;
             SourceFormat = format;
             log("源文件格式：" + format + "；已创建只读工作副本（原文件不会被修改）：" + copy);
             Scan(log);
+        }
+
+        /// <summary>
+        /// 使用调用方已打开的读写器作为转换源，避免重复打开被独占的源文件（如 WIS 的 FileShare.None）。
+        /// Uses a caller-owned open operator as the source so exclusively locked files need not be reopened.
+        /// </summary>
+        public void Load(ILoggingDataBaseOperator source, string sourceFormat, string sourcePath, Action<string> log)
+        {
+            Dispose();
+            if (source == null) throw new ArgumentNullException(nameof(source));
+            _Source = source;
+            _OwnsSource = false;
+            SourcePath = sourcePath ?? string.Empty;
+            SourceFormat = sourceFormat.ToUpperInvariant();
+            log("源文件格式：" + SourceFormat + "；使用当前测试窗口已打开的数据作为转换源。");
+            Scan(log);
+        }
+
+        /// <summary>
+        /// 便捷入口：把任意已打开的格式数据转换为 MRTA，并可选回读校验。
+        /// Convenience entry that converts an already-open source into MRTA with optional verification.
+        /// </summary>
+        public static ConversionResult ConvertToMrta(ILoggingDataBaseOperator source, string sourceFormat,
+            string sourcePath, string targetPath, bool verify, Action<string> log)
+        {
+            using FormatConversionEngine engine = new FormatConversionEngine();
+            engine.Load(source, sourceFormat, sourcePath, log);
+            engine.RefreshSupport("MRTA");
+            return engine.Convert("MRTA", targetPath, verify, log);
         }
 
         private void Scan(Action<string> log)
@@ -691,9 +733,10 @@ namespace Mrta.NMRStudio
         {
             if (_Source != null)
             {
-                SafeClose(_Source);
+                if (_OwnsSource) SafeClose(_Source);
                 _Source = null;
             }
+            _OwnsSource = false;
             CleanupCopy();
             Curves.Clear();
             Flows.Clear();

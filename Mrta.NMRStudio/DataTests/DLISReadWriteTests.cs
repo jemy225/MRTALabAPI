@@ -8,7 +8,7 @@ using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_DLIS;
 using Mrta.BaseIO.Tools;
 
-namespace Mrta.NMRStudio
+namespace Mrta.NMRStudio.DataTests
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
