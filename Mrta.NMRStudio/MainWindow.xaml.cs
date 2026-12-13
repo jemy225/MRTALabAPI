@@ -1,6 +1,8 @@
 ﻿using System.Windows;
 using Mrta.NMRStudio.AlgorithmTests;
 using Mrta.NMRStudio.ApplyModules;
+using Mrta.NMRStudio.ApplyModules.LogCommon;
+using Mrta.NMRStudio.ApplyModules.SLB;
 using Mrta.NMRStudio.DataTests;
 using Mrta.NMRStudio.GeneralTests;
 
@@ -131,12 +133,51 @@ namespace Mrta.NMRStudio
         }
 
         /// <summary>
-        /// 打开 SLB 回波表单（应用模块示例）。
-        /// Opens the SLB echo form from the ApplyModules category.
+        /// 打开 SLB-原始数据解析窗口（DLIS 扫描、勾选转储与参数配置）。
+        /// Opens the SLB raw-data parse window from the ApplyModules category.
         /// </summary>
-        private void Button_SlbEchoForm_Click(object sender, RoutedEventArgs e)
+        private void Button_SlbDlisParse_Click(object sender, RoutedEventArgs e)
         {
-            SLB_EchoForm window = new SLB_EchoForm
+            SLB_DlisParseWindow window = new SLB_DlisParseWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 SLB-回波预处理窗口（CMR Echo Form：设置回波生成参数）。
+        /// </summary>
+        private void Button_SlbEchoPro_Click(object sender, RoutedEventArgs e)
+        {
+            SLB_EchoProWindow window = new SLB_EchoProWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开核磁测井一维 T2 谱反演窗口（单点测试调参与整井反演）。
+        /// </summary>
+        private void Button_T2Inversion_Click(object sender, RoutedEventArgs e)
+        {
+            T2InversionWindow window = new T2InversionWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 T2 谱分析窗口（孔隙度 / 束缚水饱和度 / 渗透率）。
+        /// </summary>
+        private void Button_T2SpectrumAnalysis_Click(object sender, RoutedEventArgs e)
+        {
+            T2AnalysisWindow window = new T2AnalysisWindow
             {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

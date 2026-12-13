@@ -187,8 +187,17 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <WrapPanel Margin="8,12,8,8">
                         <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="S" Content="SLB 回波表单" ToolTip="应用模块示例表单"
-                                Click="Button_SlbEchoForm_Click"/>
+                                Tag="S" Content="SLB-原始数据解析" ToolTip="DLIS 原始数据扫描、勾选转储与参数配置（CMR 系列）"
+                                Click="Button_SlbDlisParse_Click"/>
+                        <Button Style="{StaticResource CardButtonStyle}"
+                                Tag="S" Content="SLB-回波预处理" ToolTip="CMR Echo Form：加载工区、设置回波生成参数"
+                                Click="Button_SlbEchoPro_Click"/>
+                        <Button Style="{StaticResource CardButtonStyle}"
+                                Tag="T" Content="核磁测井一维T2谱反演" ToolTip="核磁测井一维 T2 谱反演：单点测试调参与整井反演"
+                                Click="Button_T2Inversion_Click"/>
+                        <Button Style="{StaticResource CardButtonStyle}"
+                                Tag="P" Content="T2谱分析（孔隙度/渗透率）" ToolTip="由 T2 谱计算孔隙度、束缚水与渗透率"
+                                Click="Button_T2SpectrumAnalysis_Click"/>
                     </WrapPanel>
                 </ScrollViewer>
             </TabItem>

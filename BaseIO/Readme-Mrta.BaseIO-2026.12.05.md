@@ -13,11 +13,11 @@
 | 版权 | MRT&A Lab 磁共振技术与应用实验室 |
 | 文档对应工程 | `BaseIO.csproj` |
 | 根命名空间 | `Mrta.BaseIO` |
-| 目标框架 | `net10.0-windows8.0` |
+| 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 32 个源文件 / 5 个命名空间 / 44 个类型 |
+| 源码范围 | 40 个源文件 / 7 个命名空间 |
 
-本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。
+本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。新增的 `Format_ADI`（ADI 只读格式）与 `Format_MRTA`（MRTA 自有格式）分别有独立说明：`ADI_完成说明.md` 与 `Format_MRTA/Readme-Mrta.BaseIO.Format_MRTA-2026.12.11.md`。
 
 <div style="page-break-after: always;"></div>
 
@@ -30,18 +30,18 @@
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#14-尚未实现的功能" style="color: inherit; text-decoration: none;">1.4 尚未实现的功能</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">6</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseiobase" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseIO.Base</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">6</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseiotools" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseIO.Tools</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">14</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseioformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseioformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">22</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseioformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">29</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">42</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#5-更新日志" style="color: inherit; text-decoration: none;">5-更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">43</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">7</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseiobase" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseIO.Base</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">7</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseiotools" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseIO.Tools</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseioformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">16</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseioformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseioformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">43</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#更新日志" style="color: inherit; text-decoration: none;">更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">44</td></tr>
 </table>
 <!-- TOC_END -->
 
@@ -55,12 +55,12 @@
 
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
-| `BaseCommon` | `net10.0-windows8.0` | 提供 `ObservableObject` 基类 |
-| `BaseIO` | `net10.0-windows8.0` | 测井数据契约、工具与格式读写 |
-| `BaseAL` | `net10.0-windows8.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
-| `BasePar` | `net10.0-windows8.0` | 解决方案内占位工程（当前仅 `Class1.cs`） |
+| `BaseCommon` | `net10.0` | 提供 `ObservableObject` 基类 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA 格式读写 |
+| `BaseAL` | `net10.0` | 一维谱反演求解器与 SLB 回波处理 / 模式识别算法 |
+| `BasePar` | `net10.0` | 回波 / 反演参数模型与 SLB 模块可序列化配置模型 |
 
-`BaseIO.csproj` 通过 `ProjectReference` 引用 `BaseCommon`。
+`BaseIO.csproj` 通过 `ProjectReference` 引用 `BaseCommon` 与 `BasePar`。
 
 ## 1.2 调用关系图
 
@@ -110,6 +110,20 @@ graph LR
         DlisLogicalRecords["DlisLogicalRecords"]
     end
 
+    subgraph ADI["Mrta.BaseIO.Format_ADI"]
+        ADIOperator["ADIOperator"]
+        AdiReader["AdiReader"]
+        AdiHeader["AdiHeader"]
+        AdiDataset["AdiDataset"]
+    end
+
+    subgraph MRTA["Mrta.BaseIO.Format_MRTA"]
+        MRTAOperator["MRTAOperator"]
+        MrtaModels["MrtaModels"]
+        MrtaFileFormat["MrtaFileFormat"]
+        MrtaCrc32["MrtaCrc32"]
+    end
+
     IWave --> ICurve
     IArray --> IWave
     BaseCurve --> ICurve
@@ -146,11 +160,19 @@ graph LR
     DLISOperator --> DlisLogicalRecords
     DlisCurve --> BaseCurve
     DlisChannelInfo --> DlisFrameInfo
+    ADIOperator --> IOperator
+    ADIOperator --> AdiReader
+    AdiReader --> AdiHeader
+    AdiReader --> AdiDataset
+    MRTAOperator --> IOperator
+    MRTAOperator --> MrtaModels
+    MRTAOperator --> MrtaFileFormat
+    MrtaFileFormat --> MrtaCrc32
 ```
 
 图 1：BaseIO 内部调用关系图
 
-图中只绘制 `BaseIO` 工程内的类型，不展示测试工程与外部工程。
+图中只绘制 `BaseIO` 工程内的类型，不展示测试工程与外部工程。`Format_ADI` 为只读格式（所有 `Write*` 返回失败结果）；`Format_MRTA` 为本实验室自有可读写格式，二者成员明细见各自独立说明文档。
 
 ## 1.3 内部调用链
 
@@ -161,6 +183,8 @@ graph LR
 - LAS 写文件：`SetWellSection` → `AddOneCurve` → `SaveLas20` → `GetCurveInfo` → `GetDataValueInfo`。
 - DLIS 打开：`OpenFile` → `DlisLogicalRecords.ReadAll` → `ParseEflr` → `ParseChannel` / `ParseFrame` → 按 `DIMENSION` 展开 FFLR 采样值。
 - DLIS 写文件：`WriteCurve` 等 → 内存模型 → `CloseFile` → `WriteCurrentFile` → `BuildEflr` / FFLR 组装 → `DlisLogicalRecords.WriteAll`。
+- ADI 读文件：`OpenFile` → `AdiReader.ScanFileHeader` → `ScanObjectHeaders` → `ParseDataset` / `ParseItem1` / `ParseItem2` / `ParseItem3` → DataCode=7 二维数组读取（内置 DeflateStream 解压）。
+- MRTA 写文件：`OpenFile` → 顺序追加 payload → `CloseFile` → 追加尾部索引 → 回写文件头索引偏移 / 长度 / 记录数 / CRC；读取时先读文件头与索引，按需 seek 到记录读取 payload。
 
 ## 1.4 尚未实现的功能
 
@@ -1514,6 +1538,9 @@ if (opened.IsSuccess)
 | 2026-12-05 | 深度单位溯源字段回归 | 通过 | 真实 DLIS 保留 `0.1 in` / `0.00254`；写测试.dlis 为 `m` / `1`；LAS 英尺样例与 WIS 样例溯源字段实测一致 |
 | 2026-12-05 | DLIS 同名 CHANNEL 合并与波形恢复 | 通过 | 3 个 SWOGC 真实样例由「381 条全 Curve」恢复为「363 Curve + 18 Wave」；IFLR 记录长度与 `DIMENSION` 展开字节数精确吻合；Main pass 读出 28,123,601 个采样点（约 107 MB）；自动化测试 187 项全通过、0 错误编译 |
 | 2026-12-05 | 说明文档全面重建与同源 PDF | 通过 | 按源码核对 32 个源文件 / 44 个类型；补齐 2.5 DLIS 章节与成员表格可见性列；md 与 PDF 由同一份 md 生成；全量 Rebuild 0 错误 / 43 警告 |
+| 2026-12-11 | ADI 格式只读解析 | 通过 | 4/4 真实样例两轮读取一致；异常输入受控；0 错误编译 |
+| 2026-12-11 | MRTA 自有格式读写 | 通过 | 五类场景写入回读一致；CRC / 截断 / 损坏受控；0 错误编译 |
+| 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 40 个源文件 / 7 个命名空间更新封面、项目清单、调用图与调用链；框架与依赖按 csproj 更新 |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -1532,3 +1559,6 @@ if (opened.IsSuccess)
 | 2026-12-05 | 3.3 / 4 | 修复 DLIS 同名 CHANNEL 对象按名整体覆盖导致 `DIMENSION` / `UNITS` / `REPRESENTATION-CODE` 丢失、波形被误判为一维曲线；改为属性级合并（标准对象优先），修正波形 `DepthSampleCount`，框架查询覆盖无 FRAME 的元数据通道；自动化测试增波形断言与可配置写测试目标 | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisCurve.cs`、`APITest/DLISReadWriteTests.cs` |
 | 2026-12-05 | 全部 | 以当前源码为准全面重建说明文档：新增 2.5 `Mrta.BaseIO.Format_DLIS` 章节、为全部属性 / 方法表格补「可见性」列、同步目录 / 项目清单 / 调用关系图 / 调用链 / 核心规范 / 测试记录；重建 PDF 生成链使 md 与 PDF 同源（文档更名为 `Readme-Mrta.BaseIO-2026.12.05.md`） | `Readme-Mrta.BaseIO-2026.12.05.md`、`Readme-Mrta.BaseIO-2026.12.05.pdf`、`DocGen/*` |
 | 2026-12-05 | 1.3 / 2.5 | DLIS 写出端全面改为标准 RP66 v1 编码（CHANNEL=3 / FRAME=4、OBNAME 引用、帧号从 1 递增、偶数段长填充、SUL 最大记录长度 8192）；读取端支持多帧同名曲线（复合键 `origin/copy/name` 分离 + 重名追加 `_帧号` 后缀）、跳过帧号 < 1 的残缺行、采样值空值统一 `-9999.9` | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisChannelInfo.cs`、`Format_DLIS/DlisLogicalRecord.cs` |
+| 2026-12-11 | 封面 / 1.1 / 1.2 / 1.3 / 4 | 新增 `Format_ADI` 与 `Format_MRTA` 命名空间说明（调用图节点、调用链与测试记录）；框架由 `net10.0-windows8.0` 更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `BasePar` | `Format_ADI/*.cs`、`Format_MRTA/*.cs`、`BaseIO.csproj` |
+| 2026-12-13 | 封面 / 1.1 | 源码范围按当前 csproj 与目录更新为 40 个源文件 / 7 个命名空间，并指向 ADI、MRTA 独立说明文档 | `BaseIO.csproj` |
+| 2026-12-13 | 目录 / 更新日志 | 按新正文重新生成 PDF 并实测回填目录页码（更新日志条目由 `#5-更新日志` 修正为 `#更新日志`）；PDF 共 45 页 | `Readme-Mrta.BaseIO-2026.12.05.md` |

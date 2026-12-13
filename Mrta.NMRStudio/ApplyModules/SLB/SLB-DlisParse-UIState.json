@@ -1,0 +1,18 @@
+{
+  "SourceFile": "F:\\D9TWE2.m.cls",
+  "WorkspaceFile": "F:\\D9TWE2.m.wis",
+  "InstrumentMode": "CMR",
+  "OutputFormat": "mrta",
+  "Curves": [
+    "TDEP",
+    "GRP",
+    "RAMP",
+    "RPHA"
+  ],
+  "Parameters": [
+    "TW",
+    "TE",
+    "GAIN",
+    "PWCO"
+  ]
+}

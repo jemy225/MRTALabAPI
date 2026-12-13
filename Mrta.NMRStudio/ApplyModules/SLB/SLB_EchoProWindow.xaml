@@ -1,0 +1,242 @@
+﻿<Window x:Class="Mrta.NMRStudio.ApplyModules.SLB.SLB_EchoProWindow"
+        Icon="/Mrta.NMRStudio;component/Logo.png"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        xmlns:slb="clr-namespace:Mrta.NMRStudio.ApplyModules.SLB"
+        Title="SLB-回波预处理（CMR Echo Form）" Height="760" Width="1180"
+        MinHeight="640" MinWidth="1020" WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" x:Name="MainTabControl">
+            <!-- ============ Tab 1：处理参数设置 ============ -->
+            <TabItem Header="处理参数设置">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="12,10">
+                        <GroupBox Header="工区文件（上游 SLB-原始数据解析生成）">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="工区文件" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBox Grid.Column="1" x:Name="WorkspaceFileTextBox" Margin="4,3"
+                                         IsReadOnly="True" ToolTip="MRTA 工区文件，需含 SLB_DlisParse 配置流"
+                                         Text="{Binding WorkspaceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Grid.Column="2" x:Name="BrowseWorkspaceButton" Content="加载工区..."
+                                        Margin="4,3" Click="BrowseWorkspaceButton_Click"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="输入曲线（只读，点重定向按钮从工区曲线中选择）" Margin="0,14,0,0">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="同相分量 R" VerticalAlignment="Center"
+                                           Foreground="#3F5F5A" ToolTip="同相回波分量曲线，默认 ECHO_AMP_R"/>
+                                <TextBox Grid.Row="0" Grid.Column="1" x:Name="InputEchoRTextBox" Margin="4,3"
+                                         IsReadOnly="True" Background="#FAFCFB"
+                                         Text="{Binding InputEchoR, Mode=OneWay}"/>
+                                <Button Grid.Row="0" Grid.Column="2" x:Name="RedirectEchoRButton" Content="重定向..."
+                                        Margin="4,3" Click="RedirectCurveButton_Click" Tag="EchoR"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="正交分量 X" VerticalAlignment="Center"
+                                           Foreground="#3F5F5A" ToolTip="正交回波分量曲线，默认 ECHO_AMP_X"/>
+                                <TextBox Grid.Row="1" Grid.Column="1" x:Name="InputEchoXTextBox" Margin="4,3"
+                                         IsReadOnly="True" Background="#FAFCFB"
+                                         Text="{Binding InputEchoX, Mode=OneWay}"/>
+                                <Button Grid.Row="1" Grid.Column="2" x:Name="RedirectEchoXButton" Content="重定向..."
+                                        Margin="4,3" Click="RedirectCurveButton_Click" Tag="EchoX"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="孔隙度刻度" VerticalAlignment="Center"
+                                           Foreground="#3F5F5A" ToolTip="孔隙度刻度曲线，默认 CMR_PHI_CONV"/>
+                                <TextBox Grid.Row="2" Grid.Column="1" x:Name="InputPhiConvTextBox" Margin="4,3"
+                                         IsReadOnly="True" Background="#FAFCFB"
+                                         Text="{Binding InputPhiConv, Mode=OneWay}"/>
+                                <Button Grid.Row="2" Grid.Column="2" x:Name="RedirectPhiConvButton" Content="重定向..."
+                                        Margin="4,3" Click="RedirectCurveButton_Click" Tag="PhiConv"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="处理与输出设置" Margin="0,14,0,0">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="相位角模式" VerticalAlignment="Center"
+                                           Foreground="#3F5F5A" ToolTip="一套=全组共用 PHAD；组间独立=每组 PHAD01、PHAD02…"/>
+                                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PhaseModeComboBox" Margin="4,3"
+                                          SelectedIndex="0" SelectionChanged="PhaseModeComboBox_SelectionChanged">
+                                    <ComboBoxItem Content="一套相位角（PHAD）"/>
+                                    <ComboBoxItem Content="组间相互独立（PHAD01…）"/>
+                                </ComboBox>
+                                <TextBlock Grid.Column="2" Margin="8,3" VerticalAlignment="Center" Foreground="#9BB7B1"
+                                           Text="默认一套：同一深度全组共用一套相位角"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="输出回波" VerticalAlignment="Center"
+                                           Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="EchoOutputHintTextBlock" Margin="4,3"
+                                           VerticalAlignment="Center" Foreground="#6B8A85" TextWrapping="Wrap"
+                                           Text="每组一条 ECHO01、ECHO02…；A/B/C/D/P 按编组生成，A+B 派生 ECHOF"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="输出相位角" VerticalAlignment="Center"
+                                           Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" x:Name="PhaseOutputHintTextBlock"
+                                           Margin="4,3" VerticalAlignment="Center" Foreground="#6B8A85" TextWrapping="Wrap"
+                                           Text="PHAD"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="从数据获取的采集参数（请确认每组回波信息）" Margin="0,14,0,0">
+                            <Grid Margin="6,4">
+                                <DataGrid x:Name="AcqParamDataGrid" AutoGenerateColumns="False"
+                                          IsReadOnly="False" HeadersVisibility="Column"
+                                          CanUserAddRows="False" CanUserDeleteRows="False" MaxHeight="260">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="测量" Binding="{Binding SubIndex}" Width="58" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="组号" Binding="{Binding GroupIndex}" Width="55" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="子组" Binding="{Binding SubGroupIndex}" Width="50" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Te(ms)" Binding="{Binding TeText}" Width="88" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="NoE" Binding="{Binding NoE, StringFormat=F0}" Width="70" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Tw(ms)" Binding="{Binding TwText}" Width="98" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="主采集" Binding="{Binding IsMainText}" Width="62" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="拆分偏移" Binding="{Binding SplitOffset}" Width="82" IsReadOnly="True"/>
+                                        <DataGridTemplateColumn Header="编组" Width="88">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding RoleText}" VerticalAlignment="Center" Margin="4,0"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                            <DataGridTemplateColumn.CellEditingTemplate>
+                                                <DataTemplate>
+                                                    <ComboBox ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=RoleOptions}"
+                                                              DisplayMemberPath="Text" SelectedValuePath="Value"
+                                                              SelectedValue="{Binding Role, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellEditingTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="回波附加刻度系数" Margin="0,14,0,0" Foreground="#3F5F5A">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="刻度因子 Conv" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBox Grid.Column="1" x:Name="ConvTextBox" Margin="4,3"
+                                         ToolTip="回波到孔隙度的刻度因子，默认 100（小数转百分）"
+                                         Text="{Binding EchoFactor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Grid.Column="2" Margin="8,3" VerticalAlignment="Center"
+                                           Foreground="#9BB7B1" Text="默认 100：把小数刻度转为百分刻度"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="用于计算相位角的回波参数" Margin="0,14,0,0">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="起始回波号" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBox Grid.Row="0" Grid.Column="1" x:Name="StartEchoTextBox" Margin="4,3"
+                                         Text="{Binding StartEcho, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="终止回波号" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBox Grid.Row="1" Grid.Column="1" x:Name="EndEchoTextBox" Margin="4,3"
+                                         Text="{Binding EndEcho, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="回波叠加程度选择" Margin="0,14,0,0">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="相位角叠加" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PhaseLevelComboBox" Margin="4,3"
+                                          SelectedValuePath="Tag"
+                                          SelectedValue="{Binding PhaseLevel, Mode=TwoWay}">
+                                    <ComboBoxItem Content="低" Tag="1"/>
+                                    <ComboBoxItem Content="中" Tag="2"/>
+                                    <ComboBoxItem Content="高" Tag="3"/>
+                                    <ComboBoxItem Content="超高" Tag="4"/>
+                                </ComboBox>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="回波叠加" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="EchoLevelComboBox" Margin="4,3"
+                                          SelectedValuePath="Tag"
+                                          SelectedValue="{Binding EchoLevel, Mode=TwoWay}">
+                                    <ComboBoxItem Content="低" Tag="1"/>
+                                    <ComboBoxItem Content="中" Tag="2"/>
+                                    <ComboBoxItem Content="高" Tag="3"/>
+                                    <ComboBoxItem Content="超高" Tag="4"/>
+                                </ComboBox>
+                            </Grid>
+                        </GroupBox>
+
+                        <TextBlock x:Name="StatusTextBlock" Margin="4,14,4,0" TextWrapping="Wrap"
+                                   Foreground="#B05A5A" Text="尚未加载工区。"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ============ Tab 2：曲线与参数（公共控件） ============ -->
+            <TabItem Header="曲线与参数">
+                <slb:SlbCurveParamView x:Name="CurveParamView"/>
+            </TabItem>
+
+            <!-- ============ Tab 3：原理与帮助（公共控件） ============ -->
+            <TabItem Header="原理与帮助">
+                <slb:SlbHelpView x:Name="HelpView" DemoHint="后期在此播放回波生成流程动画"/>
+            </TabItem>
+        </TabControl>
+
+        <!-- ============ 底部：状态 + 按钮 ============ -->
+        <Grid Grid.Row="1" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" x:Name="BottomStatusTextBlock" Margin="4,0" VerticalAlignment="Center"
+                       Foreground="#6B8A85" TextWrapping="Wrap" Text="加载工区后自动解析采集参数（NWT/NECH_V/PT_V/TCP_V）。"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="ExecuteButton" Content="执行" Width="92" Click="ExecuteButton_Click"
+                        ToolTip="解析采集参数并保存界面参数到工区"/>
+                <Button x:Name="ResetButton" Content="恢复默认" Width="92" Margin="8,0,0,0" Click="ResetButton_Click"/>
+                <Button x:Name="CloseButton" Content="关闭" Width="92" Margin="8,0,0,0" Click="CloseButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

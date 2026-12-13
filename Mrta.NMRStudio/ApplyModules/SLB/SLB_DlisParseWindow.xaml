@@ -1,0 +1,112 @@
+﻿<Window x:Class="Mrta.NMRStudio.ApplyModules.SLB.SLB_DlisParseWindow"
+        Icon="/Mrta.NMRStudio;component/Logo.png"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        xmlns:slb="clr-namespace:Mrta.NMRStudio.ApplyModules.SLB"
+        Title="SLB-原始数据解析" Height="800" Width="1320"
+        MinHeight="640" MinWidth="1040" WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" x:Name="MainTabControl">
+            <!-- ============ Tab 1：文件与模式 ============ -->
+            <TabItem Header="文件与模式">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="12,10">
+                        <GroupBox Header="文件路径与输出">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="原始数据文件"
+                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBox Grid.Row="0" Grid.Column="1" x:Name="SourceFileTextBox"
+                                         Margin="4,3" ToolTip="DLIS / CLS 原始数据文件"
+                                         Text="{Binding SourceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Grid.Row="0" Grid.Column="2" x:Name="BrowseSourceButton"
+                                        Content="选择文件..." Margin="4,3" Click="BrowseSourceButton_Click"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="输出格式"
+                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="OutputFormatComboBox"
+                                          Margin="4,3" SelectedValuePath="Content"
+                                          SelectedValue="{Binding OutputFormat, Mode=TwoWay}"
+                                          SelectionChanged="OutputFormatComboBox_SelectionChanged">
+                                    <ComboBoxItem Content="mrta"/>
+                                    <ComboBoxItem Content="dlis"/>
+                                    <ComboBoxItem Content="wis"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="工区文件位置"
+                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBox Grid.Row="2" Grid.Column="1" x:Name="WorkspaceFileTextBox"
+                                         Margin="4,3" IsReadOnly="True"
+                                         ToolTip="由原始数据文件名按输出格式自动推导；也可点右侧按钮加载已有工区"
+                                         Text="{Binding WorkspaceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Grid.Row="2" Grid.Column="2" x:Name="LoadWorkspaceButton"
+                                        Content="加载工区..." Margin="4,3" Click="LoadWorkspaceButton_Click"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="测量模式">
+                            <Grid Margin="6,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="仪器类型确认"
+                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <ComboBox Grid.Column="1" x:Name="InstrumentModeComboBox"
+                                          Margin="4,3" SelectedValuePath="Content"
+                                          SelectedValue="{Binding InstrumentMode, Mode=TwoWay}">
+                                    <ComboBoxItem Content="CMR"/>
+                                    <ComboBoxItem Content="CMR-Plus"/>
+                                    <ComboBoxItem Content="CMR-NG"/>
+                                    <ComboBoxItem Content="CMR-NG2"/>
+                                </ComboBox>
+                                <TextBlock Grid.Column="2" x:Name="DetectModeResultTextBlock"
+                                           Margin="8,3" VerticalAlignment="Center"
+                                           Foreground="#6B8A85" TextWrapping="Wrap"
+                                           Text="识别结果：待加载数据后判定"/>
+                            </Grid>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ============ Tab 2：曲线与参数（公共控件） ============ -->
+            <TabItem Header="曲线与参数">
+                <slb:SlbCurveParamView x:Name="CurveParamView"/>
+            </TabItem>
+
+            <!-- ============ Tab 3：原理与帮助（公共控件） ============ -->
+            <TabItem Header="原理与帮助">
+                <slb:SlbHelpView x:Name="HelpView"/>
+            </TabItem>
+        </TabControl>
+
+        <!-- ============ 底部：操作按钮 ============ -->
+        <Grid Grid.Row="1" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="ExecuteButton" Content="执行" Width="92" Click="ExecuteButton_Click"
+                        ToolTip="把勾选的曲线数据与参数、配置写入工区文件"/>
+                <Button x:Name="CloseButton" Content="关闭" Width="92" Margin="8,0,0,0" Click="CloseButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
