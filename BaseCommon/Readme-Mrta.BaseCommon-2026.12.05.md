@@ -195,7 +195,7 @@ public sealed class Sample : ObservableObject
 在消费工程中引用 `BaseCommon.csproj`，或通过 NuGet 聚合包 `MRTALabAPI` 引用。本工程无外部依赖，可独立使用。
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.6" />
+<PackageReference Include="MRTALabAPI" Version="1.1.8" />
 ```
 
 ## 3.2 典型工作流

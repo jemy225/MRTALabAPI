@@ -15,9 +15,9 @@
 | 根命名空间 | `Mrta.BaseIO` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 40 个源文件 / 7 个命名空间 |
+| 源码范围 | 45 个源文件 / 8 个命名空间 |
 
-本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。新增的 `Format_ADI`（ADI 只读格式）与 `Format_MRTA`（MRTA 自有格式）分别有独立说明：`ADI_完成说明.md` 与 `Format_MRTA/Readme-Mrta.BaseIO.Format_MRTA-2026.12.11.md`。
+本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。新增的 `Format_ADI`（ADI 只读格式）与 `Format_MRTA`（MRTA 自有格式）分别有独立说明：`ADI_完成说明.md` 与 `Format_MRTA/Readme-Mrta.BaseIO.Format_MRTA-2026.12.11.md`。`Format_CFF`（中海油服 CFF 只读格式）在本文 2.6 节说明。
 
 <div style="page-break-after: always;"></div>
 
@@ -36,6 +36,7 @@
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseioformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">16</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseioformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseioformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseioformat_cff" style="color: inherit; text-decoration: none;">2.6 Mrta.BaseIO.Format_CFF</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">38</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
@@ -56,7 +57,7 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0` | 提供 `ObservableObject` 基类 |
-| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA 格式读写 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF 格式读写 |
 | `BaseAL` | `net10.0` | 一维谱反演求解器与 SLB 回波处理 / 模式识别算法 |
 | `BasePar` | `net10.0` | 回波 / 反演参数模型与 SLB 模块可序列化配置模型 |
 
@@ -124,6 +125,14 @@ graph LR
         MrtaCrc32["MrtaCrc32"]
     end
 
+    subgraph CFF["Mrta.BaseIO.Format_CFF"]
+        CFFOperator["CFFOperator"]
+        CffReader["CffReader"]
+        CffCurve["CffCurve"]
+        CffHeader["CffHeader"]
+        CffEchoInfo["CffEchoInfo"]
+    end
+
     IWave --> ICurve
     IArray --> IWave
     BaseCurve --> ICurve
@@ -168,11 +177,17 @@ graph LR
     MRTAOperator --> MrtaModels
     MRTAOperator --> MrtaFileFormat
     MrtaFileFormat --> MrtaCrc32
+    CFFOperator --> IOperator
+    CFFOperator --> CffReader
+    CffReader --> CffCurve
+    CffReader --> CffHeader
+    CffReader --> CffEchoInfo
+    CFFOperator --> IWave
 ```
 
 图 1：BaseIO 内部调用关系图
 
-图中只绘制 `BaseIO` 工程内的类型，不展示测试工程与外部工程。`Format_ADI` 为只读格式（所有 `Write*` 返回失败结果）；`Format_MRTA` 为本实验室自有可读写格式，二者成员明细见各自独立说明文档。
+图中只绘制 `BaseIO` 工程内的类型，不展示测试工程与外部工程。`Format_ADI`、`Format_CFF` 为只读格式（所有 `Write*` 返回失败结果）；`Format_MRTA` 为本实验室自有可读写格式。ADI、MRTA 成员明细见各自独立说明文档，CFF 见本文 2.6 节。
 
 ## 1.3 内部调用链
 
@@ -185,6 +200,7 @@ graph LR
 - DLIS 写文件：`WriteCurve` 等 → 内存模型 → `CloseFile` → `WriteCurrentFile` → `BuildEflr` / FFLR 组装 → `DlisLogicalRecords.WriteAll`。
 - ADI 读文件：`OpenFile` → `AdiReader.ScanFileHeader` → `ScanObjectHeaders` → `ParseDataset` / `ParseItem1` / `ParseItem2` / `ParseItem3` → DataCode=7 二维数组读取（内置 DeflateStream 解压）。
 - MRTA 写文件：`OpenFile` → 顺序追加 payload → `CloseFile` → 追加尾部索引 → 回写文件头索引偏移 / 长度 / 记录数 / CRC；读取时先读文件头与索引，按需 seek 到记录读取 payload。
+- CFF 读文件：`OpenFile` → `CffReader.Open` 读固定偏移（4288 曲线数 / 8192 数据块起点）→ 逐曲线读 1024 字节头 → 按「头 + 数据」交错布局 seek 读值 → `ExtractEchoGroups` 从 ECHOX 曲线与 TE/TW/FREQ 提取回波组。
 
 ## 1.4 尚未实现的功能
 
@@ -1473,6 +1489,143 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 | `Units` | `string` 字段 | public（所在类 private） | 列单位 | 无 | `string` | 无 |
 | `Values` | `List<object>?` 字段 | public（所在类 private） | 列默认值 | 无 | 列表 | 无 |
 
+## 2.6 Mrta.BaseIO.Format_CFF
+
+本命名空间实现中海油服（COSL）CFF 核磁测井原始文件的**只读**解析。CFF 以固定偏移（曲线数 @4288、数据块起点 @8192）记录全局信息，每条曲线由 1024 字节头与 `NumLev × Dimension × NumPoint` 个 float 数据块组成，头与数据交错存放。字符串字段为 GBK(936) 编码，深度按中断模式换算（0=英尺 ×0.3048、1=米、2=时间）。回波组从 ECHOX 系列曲线及 TE / TW / FREQ 参数曲线提取。所有 `Write*` 方法返回失败结果，本层不改变采样值（空值保持文件原样，下游可归一化为 -9999.9）。
+
+### 2.6.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `CffHeader` | 固定偏移常量、全局信息与解析日志 | 8 |
+| `CffCurve` | 曲线头模型与深度换算结果 | 24 |
+| `CffEchoInfo` | 从 ECHOX 曲线提取的回波组信息（含历史别名） | 11 |
+| `CffReader` | 底层只读解析：打开文件、扫描曲线、读值、提取回波组 | 11 |
+| `CFFOperator` | 实现 `ILoggingDataBaseOperator` 的只读格式操作器 | 31 |
+
+成员数按源码声明统计，含常量与只读派生属性。`CffEchoInfo` 保留 `NameNo` / `EchoName` / `EchoCount` / `Suffix` 等历史别名以兼容下游。
+
+### 2.6.2 类之间的调用关系
+
+```mermaid
+graph LR
+    Op["CFFOperator"] --> Reader["CffReader"]
+    Op --> Echo["CffEchoInfo"]
+    Op --> IOperator["Mrta.BaseIO.Base.ILoggingDataBaseOperator"]
+    Reader --> Header["CffHeader"]
+    Reader --> Curve["CffCurve"]
+    Reader --> Echo
+    Curve --> BaseCurve["Mrta.BaseIO.Base.BaseCurve"]
+```
+
+图：Format_CFF 命名空间类型关系图
+
+`CffReader` 是纯解析层，不依赖 `CFFOperator`；`CFFOperator` 在其上封装为统一的 `ILoggingDataBaseOperator` 契约，并把回波组作为名为 `CFF_EchoGroups` 的 Flow 暴露。
+
+### 2.6.3 各类使用说明
+
+**`CffHeader`（类，public）**
+
+保存固定偏移常量与扫描汇总。`CurveCountOffset`、`DataBlockOffsetAddress`、`CurveHeaderSize`、`MaxEchoGroupCount` 四个常量供解析定位使用。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CurveCountOffset` | `const int` | public | 曲线数固定偏移 4288 | 无 | `int` | 无 |
+| `DataBlockOffsetAddress` | `const int` | public | 数据块起点固定偏移 8192 | 无 | `int` | 无 |
+| `CurveHeaderSize` | `const int` | public | 每条曲线头长度 1024 | 无 | `int` | 无 |
+| `MaxEchoGroupCount` | `const int` | public | 历史最大回波组数 30 | 无 | `int` | 无 |
+| `CurveCount` | `int` get/set | public | 文件曲线总数 | 无 | `int` | 无 |
+| `DataBlockOffset` | `int` get/set | public | 数据块起始字节偏移 | 无 | `int` | 无 |
+| `FileLength` | `long` get/set | public | 文件总字节数 | 无 | `long` | 无 |
+| `Warnings` | `List<string>` get | public | 扫描解析日志 | 无 | `List<string>` | 无 |
+
+**`CffCurve`（类，public）**
+
+一条曲线的 1024 字节头解析结果与换算后的深度信息。`IsWave` 与 `IsTimeDomain` 为只读派生属性。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Name` / `NameAlias` | `string` get/set | public | 名称 / 别名（各 16 字节） | 无 | `string` | 无 |
+| `Unit` / `ToolID` | `string` get/set | public | 单位 / 仪器标识 | 无 | `string` | 无 |
+| `Type` / `Dimension` / `NumPoint` | `int` get/set | public | 类型码 / 维数 / 每分量采样数 | 无 | `int` | 无 |
+| `LevelSpacing` | `float` get/set | public | 原始采样间距 | 无 | `float` | 无 |
+| `DepthStart` / `DepthEnd` | `float` get/set | public | 原始起止深度 | 无 | `float` | 无 |
+| `MeasurePoint` | `float` get/set | public | 测量点 | 无 | `float` | 无 |
+| `TimeStart` / `TimeEnd` | `int` get/set | public | 起止时间 | 无 | `int` | 无 |
+| `InterruptMode` / `NumLev` | `int` get/set | public | 中断模式 / 深度采样点数 | 无 | `int` | 无 |
+| `NumOfDataPoint` / `DataOffset` | `int` get/set | public | float 总数 / 数据块字节偏移 | 无 | `int` | 无 |
+| `TopDepth` / `BottomDepth` / `DepthSpacing` | `float` get/set | public | 换算为米后的深度与间距 | 无 | `float` | 无 |
+| `SourceDepthUnit` / `DepthUnitFactor` | `string` / `float` get/set | public | 原始深度单位与到米系数 | 无 | 字符串 / 浮点 | 无 |
+| `IsTimeDomain` | `bool` get | public | 中断模式为 2 时为 `true` | 无 | `bool` | 无 |
+| `IsWave` | `bool` get | public | 维数或每点采样数大于 1 时为 `true` | 无 | `bool` | 无 |
+
+**`CffEchoInfo`（类，public）**
+
+一组回波采集参数，字段口径沿用历史 CffIO；`Suffix` / `EchoName` / `EchoCount` 为兼容别名。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `GroupNo` | `int` get/set | public | 组号（从 1 开始） | 无 | `int` | 无 |
+| `NameNo` / `Suffix` | `string` get/set | public | 两位组号文本及别名 | 无 | `string` | 无 |
+| `Name` / `EchoName` | `string` get/set | public | 回波曲线名及别名 | 无 | `string` | 无 |
+| `NoE` / `EchoCount` | `int` get/set | public | 回波个数及别名 | 无 | `int` | 无 |
+| `Te` / `Tw` / `Frequency` | `float` get/set | public | TE / TW / 频率 | 无 | `float` | 无 |
+| `EchoCurveIndex` | `int` get/set | public | 原始曲线在 `CffReader.Curves` 中的下标 | 无 | `int` | 无 |
+
+**`CffReader`（类，public，实现 `IDisposable`）**
+
+底层只读解析。`Open` 后通过 `Curves` 与 `EchoGroups` 访问扫描结果，`ReadValues` 按曲线对象或名称读取采样值。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CurveCount` / `DataOffset` | `int` get/private set | public | 曲线数 / 数据块偏移 | 无 | `int` | 无 |
+| `Curves` | `List<CffCurve>` get | public | 已扫描曲线集合 | 无 | 列表 | 无 |
+| `EchoGroups` | `List<CffEchoInfo>` get | public | 已提取回波组集合 | 无 | 列表 | 无 |
+| `Log` | `List<string>` get | public | 解析日志 | 无 | 列表 | 无 |
+| `IsOpen` | `bool` get | public | 是否已打开 | 无 | `bool` | 无 |
+| `Open` | `(string)` | public | 打开 CFF 文件并扫描曲线与回波组 | 路径 | `void` | 文件 / 格式异常 |
+| `Close` / `Dispose` | `()` | public | 关闭文件、释放流 | 无 | `void` | 无 |
+| `ReadValues` | `(CffCurve)` | public | 按曲线对象读取采样值 | 曲线 | `float[]` | 参数异常 |
+| `ReadValues` | `(string)` | public | 按曲线名读取采样值 | 名称 | `float[]` | 参数异常 |
+
+**`CFFOperator`（类，public，实现 `ILoggingDataBaseOperator`）**
+
+只读格式操作器，把 CFF 封装为统一数据访问契约。`OpenFile` 成功后可用 `ReadCurve` / `ReadWave` / `ReadFlow`；所有 `Write*` 与 `CreateFile` 返回失败结果。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `EchoGroupsFlowName` | `const string` | public | 回波组 Flow 名 `CFF_EchoGroups` | 无 | `string` | 无 |
+| `Log` / `EchoGroups` | `IReadOnlyList<T>` get | public | 解析日志 / 回波组 | 无 | 只读列表 | 无 |
+| `GetCffCurve` | `(string)` | public | 按名取 `CffCurve` | 名称 | `CffCurve?` | 无 |
+| `ReadValuesPublic` | `(CffCurve)` | public | 读取曲线采样值 | 曲线 | `float[]` | 无 |
+| `OpenFile` | `(string, string)` / `(Stream, string)` | public | 打开 CFF（路径或流） | 目标、口令 | `LoggingDataOperationResult` | 无 |
+| `CreateFile` | `(string, string)` / `(Stream, string)` | public | 不支持，返回失败 | 目标、口令 | `LoggingDataOperationResult` | 无 |
+| `CloseFile` / `Dispose` | `()` | public | 关闭并释放 | 无 | `void` | 无 |
+| `GetFileName` | `()` | public | 当前文件路径 | 无 | `string` | 无 |
+| `ReadCurve` / `ReadCurveValue` | `(string)` | public | 读一维曲线对象 / 采样值 | 名称 | `ICurve?` / `float[]?` | 无 |
+| `ReadWave` / `ReadWaveValue` | `(string)` | public | 读二维波形对象 / 采样值 | 名称 | `IWave?` / `float[]?` | 无 |
+| `ReadArray` / `ReadTable` 系列 | `(string)` | public | 不支持，返回 `null` | 名称 | `null` | 无 |
+| `GetCurveNames` | `()` | public | 曲线名列表 | 无 | `List<string>` | 无 |
+| `GetAllCurvesInfo` 系列 | `()` | public | 曲线元数据与空值框架 | 无 | 字典 / 列表 | 无 |
+| `ReadFlow` | `(string)` | public | 读取回波组 Flow（JSON） | Flow 名 | `string?` | 无 |
+| `GetFlowNameList` | `()` | public | Flow 名列表（含 `CFF_EchoGroups`） | 无 | `List<string>` | 无 |
+| `WriteCurve` / `WriteWave` / `WriteFlow` 系列 | 多重载 | public | 不支持，返回失败 | — | `LoggingDataOperationResult` | 无 |
+
+```csharp
+// CFF 只读解析并读取一维曲线值 / Read a CFF file and read a 1D curve
+using Mrta.BaseIO.Format_CFF;
+
+using var op = new CFFOperator();
+var opened = op.OpenFile(@"D:\data\raw.cff", "mrtalab2020");
+if (!opened.IsFailure)
+{
+    foreach (CffEchoInfo g in op.EchoGroups)
+        Console.WriteLine($"{g.GroupNo}:{g.Name} NoE={g.NoE} TE={g.Te}");
+    float[]? values = op.ReadCurveValue("CHT");
+    Console.WriteLine(values?.Length ?? 0);
+}
+```
+
 <div style="page-break-after: always;"></div>
 
 # 3. 使用规范和示例
@@ -1541,6 +1694,7 @@ if (opened.IsSuccess)
 | 2026-12-11 | ADI 格式只读解析 | 通过 | 4/4 真实样例两轮读取一致；异常输入受控；0 错误编译 |
 | 2026-12-11 | MRTA 自有格式读写 | 通过 | 五类场景写入回读一致；CRC / 截断 / 损坏受控；0 错误编译 |
 | 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 40 个源文件 / 7 个命名空间更新封面、项目清单、调用图与调用链；框架与依赖按 csproj 更新 |
+| 2026-12-13 | CFF 只读格式解析与转换 | 通过 | 真实样例 653 曲线 / 24 回波组，组号 1~24；CFF→MRTA 653 条曲线全部写入、回读一致 |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -1562,3 +1716,4 @@ if (opened.IsSuccess)
 | 2026-12-11 | 封面 / 1.1 / 1.2 / 1.3 / 4 | 新增 `Format_ADI` 与 `Format_MRTA` 命名空间说明（调用图节点、调用链与测试记录）；框架由 `net10.0-windows8.0` 更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `BasePar` | `Format_ADI/*.cs`、`Format_MRTA/*.cs`、`BaseIO.csproj` |
 | 2026-12-13 | 封面 / 1.1 | 源码范围按当前 csproj 与目录更新为 40 个源文件 / 7 个命名空间，并指向 ADI、MRTA 独立说明文档 | `BaseIO.csproj` |
 | 2026-12-13 | 目录 / 更新日志 | 按新正文重新生成 PDF 并实测回填目录页码（更新日志条目由 `#5-更新日志` 修正为 `#更新日志`）；PDF 共 45 页 | `Readme-Mrta.BaseIO-2026.12.05.md` |
+| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.6 / 4 | 新增 `Format_CFF` 只读格式说明：封面源码数更新为 45 文件 / 8 命名空间；项目清单、调用图、调用链补 CFF 节点；新增 2.6 章（5 类成员表 + 示例）；测试记录补 CFF 真实样例项 | `Format_CFF/*.cs`（`CffReader.cs`、`CFFOperator.cs`、`CffCurve.cs`、`CffHeader.cs`、`CffEchoInfo.cs`） |

@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using Mrta.NMRStudio.AlgorithmTests;
 using Mrta.NMRStudio.ApplyModules;
+using Mrta.NMRStudio.ApplyModules.COSL;
 using Mrta.NMRStudio.ApplyModules.LogCommon;
 using Mrta.NMRStudio.ApplyModules.SLB;
 using Mrta.NMRStudio.DataTests;
@@ -178,6 +179,32 @@ namespace Mrta.NMRStudio
         private void Button_T2SpectrumAnalysis_Click(object sender, RoutedEventArgs e)
         {
             T2AnalysisWindow window = new T2AnalysisWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 CFF 只读解析测试窗口（曲线 / 回波 / 转 MRTA）。
+        /// </summary>
+        private void Button_CFFOperatorTest_Click(object sender, RoutedEventArgs e)
+        {
+            CFFOperatorTestWindow window = new CFFOperatorTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 COSL-CFF 原始数据解析模块窗口。
+        /// </summary>
+        private void Button_COSL_CFFParse_Click(object sender, RoutedEventArgs e)
+        {
+            COSL_CFFParseWindow window = new COSL_CFFParseWindow
             {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

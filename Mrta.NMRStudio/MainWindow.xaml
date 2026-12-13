@@ -266,6 +266,9 @@
                             <Button Style="{StaticResource CardButtonStyle}"
                                     Tag="M" Content="MRTA 格式测试" ToolTip="MRTA 各类数据读写、绘图与转换为 DLIS / LAS / WIS"
                                     Click="Button_MRTAOperatorTest_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="C" Content="CFF 只读解析测试" ToolTip="COSL CFF 固定偏移解析、回波组参数与转 MRTA 校验"
+                                    Click="Button_CFFOperatorTest_Click" />
                         </WrapPanel>
                     </ScrollViewer>
                 </Grid>
@@ -283,7 +286,7 @@
                 <Grid Background="#EEF4F2">
                     <StackPanel Margin="32,28,32,0">
                         <TextBlock Text="测井数据处理模块测试" Style="{StaticResource PageTitleStyle}" />
-                        <TextBlock Text="SLB 核磁测井数据处理与解释全流程" Style="{StaticResource PageSubtitleStyle}" />
+                        <TextBlock Text="核磁测井数据处理与解释全流程（SLB / COSL）" Style="{StaticResource PageSubtitleStyle}" />
                         <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
                     </StackPanel>
                     <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -300,6 +303,9 @@
                             <Button Style="{StaticResource CardButtonStyle}"
                                     Tag="P" Content="T2谱分析（孔隙度/渗透率）" ToolTip="由 T2 谱计算孔隙度、束缚水与渗透率"
                                     Click="Button_T2SpectrumAnalysis_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="C" Content="COSL-原始数据解析（CFF）" ToolTip="中海油服 CFF 数据扫描、回波组参数与转储工区"
+                                    Click="Button_COSL_CFFParse_Click" />
                         </WrapPanel>
                     </ScrollViewer>
                 </Grid>

@@ -15,9 +15,9 @@
 | 根命名空间 | `Mrta.BaseAL` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 5 个源文件 / 2 个命名空间 / 13 个类型 |
+| 源码范围 | 8 个源文件 / 3 个命名空间 / 16 个类型 |
 
-本文档只描述 `BaseAL` 工程源码中可确认的类型与成员。工程包含一维谱反演求解链路与 SLB 回波预处理算法，全部算法以 `BasePar` 参数类为输入输出契约。
+本文档只描述 `BaseAL` 工程源码中可确认的类型与成员。工程包含一维谱反演求解链路、SLB 回波预处理算法与 T2 谱分析算法，全部算法以 `BasePar` 参数类为输入输出契约。
 
 <div style="page-break-after: always;"></div>
 
@@ -33,6 +33,7 @@
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabasealcommoninversion" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseAL.Common.Inversion</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabasealloggingslb" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseAL.Logging.SLB</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">9</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseallogging" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseAL.Logging</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
@@ -53,9 +54,9 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0` | 通用 `INotifyPropertyChanged` 基类 |
-| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA 格式读写 |
-| `BaseAL` | `net10.0` | 一维谱反演求解器与 SLB 回波处理 / 模式识别算法 |
-| `BasePar` | `net10.0` | 回波 / 反演参数模型与 SLB 模块可序列化配置模型 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF 格式读写 |
+| `BaseAL` | `net10.0` | 一维谱反演求解器、SLB 回波处理 / 模式识别与 T2 谱分析算法 |
+| `BasePar` | `net10.0` | 回波 / 反演 / T2 谱分析参数模型与 SLB / COSL 模块可序列化配置模型 |
 
 `BaseAL.csproj` 通过 `ProjectReference` 引用 `BaseCommon` 与 `BasePar`。算法直接消费 `EchoBase` 与 `UserPars_NMR1D_Invresion`，不定义独立结果类，也不接收独立噪声回波。
 
@@ -77,10 +78,17 @@ graph LR
         FP["FaceParams / AcquisitionParams 等"]
     end
 
+    subgraph LOG["Mrta.BaseAL.Logging"]
+        TAA["T2AnalysisAlgorithm"]
+        TAR["T2AnalysisResult"]
+        TCF["T2CutoffFinder (internal)"]
+    end
+
     subgraph PAR["Mrta.BasePar"]
         EP["EchoBase / EchoDE"]
         UP["UserPars_NMR1D_Invresion"]
         CFG["SLB_EchoPro 配置"]
+        TAP["T2AnalysisPars"]
     end
 
     IF --> FS
@@ -93,6 +101,10 @@ graph LR
     EA --> CFG
     MD --> CFG
     PR --> GS
+    TAA --> TAR
+    TAA --> TCF
+    TAA --> TAP
+    TAR --> TAP
 ```
 
 图 1：BaseAL 内部组成与对 BasePar 的依赖图
@@ -105,6 +117,7 @@ graph LR
 - 采集参数解析：`SLB_EchoProAlgorithm.TryResolveAcquisitionParameters` → `AcquisitionParams`（`NoG` / `NoE[]` / `Tw[]` / `Te[]`）。
 - 多组回波处理：`SLB_EchoProAlgorithm.ProcessGroups` → `EchoProcessResult` → `EchoGroupResult[]` → `EchoDifferenceResult`（F = A − B）。
 - 仪器模式识别：`SLB_DlisParseMode.Detect` → 测量模式标识（CMR / CMR-Plus / CMR-NG / CMR-NG2）。
+- T2 谱分析：`T2AnalysisAlgorithm.Process` → 按深度段解析 `T2AnalysisPars.Segments` → `T2CutoffFinder.Compute`（波谷方式）→ 孔隙度 / 饱和度 / T2LM / 三渗透率计算 → `T2AnalysisResult` → `BuildNamedOutputs`。
 
 ## 1.4 尚未实现的功能
 
@@ -381,6 +394,78 @@ var spec = new EchoGroupSpec
 int aIndex = new EchoProcessResult().IndexOfRole(1); // -1（空结果）
 ```
 
+## 2.3 Mrta.BaseAL.Logging
+
+本命名空间实现 T2 谱分析算法（孔隙度 / 渗透率 / 束缚水饱和度），把上游一维反演输出的 T2 谱（DIST*）逐深度换算为解释曲线。算法参考历史 `ParanAL.cs`，输入为展平谱数组与 `BasePar.Analysis.T2AnalysisPars`，结果为纯内存对象 `T2AnalysisResult`，不直接落盘。
+
+### 2.3.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `T2AnalysisAlgorithm` | T2 谱分析主算法，逐深度输出孔隙度 / 渗透率等曲线 | 1 |
+| `T2AnalysisResult` | 分析结果，含全部输出曲线与命名输出方法 | 19 |
+| `T2CutoffFinder` | internal，波谷搜索法求 T2 截止值 | 1 |
+
+### 2.3.2 类之间的调用关系
+
+```mermaid
+graph LR
+    AA["T2AnalysisAlgorithm"] --> AR["T2AnalysisResult"]
+    AA --> ACF["T2CutoffFinder (internal)"]
+    AA --> TAP["Mrta.BasePar.Analysis.T2AnalysisPars"]
+    AR --> TAP
+```
+
+图：Logging 命名空间类型关系图
+
+`T2CutoffFinder` 为 internal 实现细节，仅在 `T2AnalysisAlgorithm` 的波谷搜索截止方式（方式 1）中调用。
+
+### 2.3.3 各类使用说明
+
+**`T2AnalysisAlgorithm`（类，public sealed）**
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Process` | `(float[], int, T2AnalysisPars, float[]?)` | public | 执行整井 T2 谱分析 | 展平谱（depthCount × noC）、深度点数、参数、可选 T2C 输入曲线 | `T2AnalysisResult` | 无 |
+
+`Process` 的四项参数：`dist` 为行主序展平谱，无效谱填 `-9999`；`depthCount` 为深度点数；`pars` 提供分段表、T2C 方式、含氢校正、渗透率模型与输出名；`cutoffInput` 仅在 `T2CutoffMethod.InputCurve` 方式下必填（长度 ≥ depthCount），其它方式可传 `null`。结果中每个数组长度为 depthCount，失败深度统一 `-9999`。
+
+**`T2AnalysisResult`（类，public sealed）**
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Success` / `Message` / `DepthCount` | `bool` / `string` / `int` 字段 | public | 是否成功、说明、深度点数 | 无 | — | 无 |
+| `T2CV` | `float[]` 字段 | public | T2 截止值 | 无 | — | 无 |
+| `PMT` / `PME` / `PMF` / `PMB` | `float[]` 字段 | public | 总 / 有效 / 可动 / 束缚孔隙度 | 无 | — | 无 |
+| `PMCL` / `PMCC` | `float[]` 字段 | public | 粘土束缚 / 毛管束缚孔隙度 | 无 | — | 无 |
+| `SWB` / `SWBF` | `float[]` 字段 | public | 束缚水饱和度 / 频谱法束缚水饱和度 | 无 | — | 无 |
+| `T2LM` / `T2LMF` / `T2LMB` | `float[]` 字段 | public | 全谱 / 可动 / 束缚 T2 对数均值 | 无 | — | 无 |
+| `KSDR` / `KTIM` / `KSTC` | `float[]` 字段 | public | SDR / TIM / STC(Coates) 渗透率 | 无 | — | 无 |
+| `PMBn` / `PMFn` | `List<float[]>` 字段 | public | 多截止值束缚 / 可动孔隙度 PMB1~7 / PMF1~7 | 无 | — | 无 |
+| `BuildNamedOutputs` | `(T2AnalysisPars)` | public | 按自定义输出名生成「曲线名 → 值数组」列表 | 分析参数 | `List<KeyValuePair<string, float[]>>` | 无 |
+
+空名称或空数组的输出曲线会被 `BuildNamedOutputs` 跳过；多截止值曲线名由前缀加序号（从 1 起）生成。
+
+**`T2CutoffFinder`（类，internal sealed）**
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Compute` | `(float[], float[], int)` | public | 波谷搜索法求单个谱的 T2 截止值 | 谱、T2 轴、布点数 | `float` | 无 |
+
+```csharp
+// 对 2 个深度点、每点 30 布点的 T2 谱做分析 / Analyze a 2-depth, 30-bin T2 spectrum
+using Mrta.BaseAL.Logging;
+using Mrta.BasePar.Analysis;
+
+int noC = 30, depthCount = 2;
+float[] dist = new float[depthCount * noC];
+for (int i = 0; i < dist.Length; i++) dist[i] = 1f; // 示例数据
+var pars = new T2AnalysisPars { CutoffMethod = T2CutoffMethod.Constant };
+pars.Segments.Add(new T2SpectrumSegItem { TopDepth = -9999f, BotDepth = 10000f, T2C = 33f });
+T2AnalysisResult result = new T2AnalysisAlgorithm().Process(dist, depthCount, pars);
+Console.WriteLine(result.Success); // True
+```
+
 <div style="page-break-after: always;"></div>
 
 # 3. 使用规范和示例
@@ -390,7 +475,7 @@ int aIndex = new EchoProcessResult().IndexOfRole(1); // -1（空结果）
 在消费工程中引用 `BaseAL.csproj`，或通过 NuGet 聚合包 `MRTALabAPI` 引用。本工程依赖 `BaseCommon` 与 `BasePar`，包内已包含相应依赖。
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.6" />
+<PackageReference Include="MRTALabAPI" Version="1.1.8" />
 ```
 
 ## 3.2 典型工作流
@@ -420,6 +505,7 @@ int aIndex = new EchoProcessResult().IndexOfRole(1); // -1（空结果）
 | 2026-12-13 | FastSpect 合成谱反演探针 | 通过 | 合成 T2 谱峰约 9.87 ms；多组写回 DISTA / DISTB / FECHOA / FECHOB |
 | 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 5 个源文件 / 13 个类型重建 2.1 章节；框架与依赖按 csproj 更新 |
 | 2026-12-13 | 按 BaseIO 文档结构重写 | 通过 | 2 章按 Common.Inversion / Logging.SLB 两命名空间分组；成员表补齐参数 / 返回值 / 异常列 |
+| 2026-12-13 | T2 谱分析算法探针 | 通过 | 四方式全通过：PMT=PMB+PMF 守恒、三渗透率、7 组多截止值、29 条输出；全无效谱 Success=false |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -432,3 +518,4 @@ int aIndex = new EchoProcessResult().IndexOfRole(1); // -1（空结果）
 | 2026-12-05 | 全文 | 公开副本首次生成，依据 `Class1.cs` | `Class1.cs` |
 | 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.1 / 3 / 4 | 工程由占位改为实际实现：新增 Common.Inversion 与 Logging.SLB 两个命名空间的全部类型与成员说明；目标框架更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `BasePar`；测试记录追加反演探针项 | `Common/Inversion/*.cs`、`Logging/SLB/*.cs`、`BaseAL.csproj` |
 | 2026-12-13 | 目录 / 2.1 / 2.2 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格；2 章按两个命名空间分节，每节含类列表 / 调用关系图 / 使用说明；成员表统一为七列并逐类型配可独立运行示例 | `Readme-Mrta.BaseAL-2026.12.05.md` |
+| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.3 / 4 | 新增 Logging 命名空间的 T2 谱分析算法说明：封面源码数更新为 8 文件 / 3 命名空间 / 16 类型；项目清单、调用图、调用链补 T2 分析节点；新增 2.3 章（T2AnalysisAlgorithm / T2AnalysisResult / T2CutoffFinder）；测试记录补 T2 分析探针项 | `Logging/T2AnalysisAlgorithm.cs`、`Logging/T2AnalysisResult.cs`、`Logging/T2CutoffFinder.cs` |

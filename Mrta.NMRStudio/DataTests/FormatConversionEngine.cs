@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Mrta.BaseIO.Base;
 using Mrta.BaseIO.Format_ADI;
+using Mrta.BaseIO.Format_CFF;
 using Mrta.BaseIO.Format_DLIS;
 using Mrta.BaseIO.Format_LAS;
 using Mrta.BaseIO.Format_MRTA;
@@ -125,6 +126,7 @@ namespace Mrta.NMRStudio.DataTests
             if (ext == ".las") return "LAS";
             if (ext == ".mrta") return "MRTA";
             if (ext == ".adi") return "ADI";
+            if (ext == ".cff") return "CFF";
             return string.Empty;
         }
 
@@ -138,6 +140,7 @@ namespace Mrta.NMRStudio.DataTests
                 case "LAS": return new Las20Operator();
                 case "MRTA": return new MRTAOperator();
                 case "ADI": return new ADIOperator();
+                case "CFF": return new CFFOperator();
                 default: throw new ArgumentException("不支持的格式 / Unsupported format: " + format);
             }
         }
@@ -200,7 +203,7 @@ namespace Mrta.NMRStudio.DataTests
             if (!File.Exists(path)) throw new FileNotFoundException("源文件不存在 / Source file not found", path);
             string format = DetectFormat(path);
             if (format.Length == 0)
-                throw new ArgumentException("无法识别源文件格式（支持 .dlis / .wis / .las / .mrta / .adi）");
+                throw new ArgumentException("无法识别源文件格式（支持 .dlis / .wis / .las / .mrta / .adi / .cff）");
 
             string copy = Path.Combine(Path.GetTempPath(),
                 "MRTALabAPI_Convert_" + Guid.NewGuid().ToString("N") + Path.GetExtension(path));

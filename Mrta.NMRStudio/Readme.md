@@ -19,7 +19,7 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 项目范围：
 
 1. **数据层**（已实现）：测井数据格式读写与转换，支持 DLIS、WIS、LAS 2.0、ADI（只读）与 MRTA 自有格式。
-2. **核磁测井数据处理分析**（部分实现）：斯伦贝谢（SLB）CMR 数据解析、回波预处理与一维 T2 谱反演模块已落地。
+2. **核磁测井数据处理分析**（部分实现）：斯伦贝谢（SLB）CMR 数据解析、回波预处理、一维 T2 谱反演与 T2 谱参数分析模块已落地；中海油服（COSL）CFF 原始数据解析模块已落地。
 3. **核磁实验数据处理分析**（规划中）：
 4. **其他低场核磁共振相关工作**（规划中）：
 
@@ -42,10 +42,13 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 | DLIS 读写器全功能测试 | DLIS 文件信息、曲线信息、曲线读改写、Flow 参数、全量复制、自动测试 |
 | ADI 只读测试 | ADI 文件头、曲线列表（带过滤）、二维波形预览与解析日志 |
 | MRTA 自有格式测试 | MRTA 文件读写、曲线 / Flow / 场景元数据、热力图绘图与格式转换 |
+| CFF 只读解析测试 | 中海油服 CFF 原始文件的曲线 / 回波组只读解析、二维波形预览与转 MRTA |
 | 格式互转 DLIS / WIS / LAS | 选择曲线与参数，转换成目标格式并回读校验 |
 | SLB 数据解析 | 斯伦贝谢 CMR / Plus / NG / NG2 模式识别、原始数据解析并另存工区 |
 | SLB 回波预处理 | 相位角计算、回波深度叠加与旋转、孔隙度刻度、A/B/C/D/P/F 编组 |
 | 一维 T2 反演 | 参数设置、单点测试、多组批量反演，输出 T2 谱（DIST*）与拟合回波（FECHO*） |
+| T2 谱参数分析 | 孔隙度 / 渗透率 / 束缚水饱和度计算、T2C 四方式、分段标定、自定义输出名 |
+| COSL 原始数据解析（CFF） | 中海油服 CFF 数据解析并另存工区，回波分组信息写入配置流 |
 
 ---
 
@@ -56,12 +59,13 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 ```text
 Mrta.NMRStudio/
 ├── GeneralTests/      常规测试：基础功能自检与属性同步验证
-├── DataTests/         数据测试：DLIS / WIS / LAS / ADI / MRTA 读写器与格式互转引擎
+├── DataTests/         数据测试：DLIS / WIS / LAS / ADI / MRTA / CFF 读写器与格式互转引擎
 ├── AlgorithmTests/    算法测试：CurveUtil 曲线处理可视化
 ├── PlotTests/         绘图支持：基于 OxyPlot 的曲线与热力图绘制
 ├── ApplyModules/      应用模块
-│   ├── SLB/              SLB 数据解析、回波预处理窗口与曲线参数视图
-│   └── LogCommon/        一维 T2 反演窗口（参数设置 / 单点测试 / 结果 / 帮助）
+│   ├── SLB/              SLB 数据解析与回波预处理窗口
+│   ├── COSL/             COSL CFF 原始数据解析窗口
+│   └── LogCommon/        一维 T2 反演、T2 谱参数分析窗口与曲线参数 / 帮助公共视图
 ├── MainWindow.xaml    主窗口与功能入口
 └── Mrta.NMRStudio.csproj     项目文件
 ```

@@ -15,9 +15,9 @@
 | 根命名空间 | `Mrta.BasePar` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 13 个源文件 / 3 个命名空间 / 18 个类型 |
+| 源码范围 | 17 个源文件 / 6 个命名空间 / 27 个类型 |
 
-本文档只描述 `BasePar` 工程源码中可确认的类型与成员。工程承载回波采集参数、一维反演参数与 SLB 模块可序列化配置模型，全部类型按命名空间分节说明。
+本文档只描述 `BasePar` 工程源码中可确认的类型与成员。工程承载回波采集参数、一维反演参数、T2 谱分析参数，以及 SLB / COSL 模块可序列化配置模型，全部类型按命名空间分节说明。
 
 <div style="page-break-after: always;"></div>
 
@@ -34,6 +34,9 @@
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseparecho" style="color: inherit; text-decoration: none;">2.1 Mrta.BasePar.Echo</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseparinversion" style="color: inherit; text-decoration: none;">2.2 Mrta.BasePar.Inversion</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">11</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseparlogslb" style="color: inherit; text-decoration: none;">2.3 Mrta.BasePar.Log.SLB</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">17</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseparanalysis" style="color: inherit; text-decoration: none;">2.4 Mrta.BasePar.Analysis</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseparlog" style="color: inherit; text-decoration: none;">2.5 Mrta.BasePar.Log</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">25</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseparlogcosl" style="color: inherit; text-decoration: none;">2.6 Mrta.BasePar.Log.COSL</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">26</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
@@ -54,9 +57,9 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0` | 通用 `INotifyPropertyChanged` 基类 |
-| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA 格式读写 |
-| `BaseAL` | `net10.0` | 一维谱反演求解器与 SLB 回波处理 / 模式识别算法 |
-| `BasePar` | `net10.0` | 回波 / 反演参数模型与 SLB 模块可序列化配置模型 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF 格式读写 |
+| `BaseAL` | `net10.0` | 一维谱反演求解器、SLB 回波处理 / 模式识别与 T2 谱分析算法 |
+| `BasePar` | `net10.0` | 回波 / 反演 / T2 谱分析参数模型与 SLB / COSL 模块可序列化配置模型 |
 
 `BasePar.csproj` 通过 `ProjectReference` 引用 `BaseCommon`（参数类继承 `ObservableObject`），并通过 `PackageReference` 引用 `Newtonsoft.Json` 13.0.3（配置类序列化）。本工程不引用 `BaseIO`、`BaseAL`。
 
@@ -95,6 +98,25 @@ graph LR
         DP["SLB_DlisParse"]
     end
 
+    subgraph ANA["Mrta.BasePar.Analysis"]
+        TAP["T2AnalysisPars"]
+        TSSI["T2SpectrumSegItem"]
+        TCM["T2CutoffMethod"]
+        HCM["HydrogenCorrectionMode"]
+        PPM["PermeabilityPorosityMode"]
+    end
+
+    subgraph LOG["Mrta.BasePar.Log"]
+        TIP["T2InversionPro"]
+        T2AP["T2AnalysisPro"]
+        TPF["T2AnalysisParsFactory"]
+    end
+
+    subgraph COSL["Mrta.BasePar.Log.COSL"]
+        CP["COSL_CFFParse"]
+        CPEG["COSL_CFFParseEchoGroup"]
+    end
+
     OC --> EB
     OC --> UP
     OC --> EP
@@ -114,6 +136,21 @@ graph LR
     EAI --> EGI
     EGI --> ER
     EP --> PHM
+    OC --> TAP
+    OC --> TSSI
+    OC --> TIP
+    OC --> T2AP
+    OC --> CP
+    OC --> CPEG
+    TAP --> TCM
+    TAP --> HCM
+    TAP --> PPM
+    TAP --> TSSI
+    TIP --> UPLOG
+    T2AP --> TAP
+    T2AP --> TPF
+    TPF --> TSSI
+    CP --> CPEG
 ```
 
 图 1：BasePar 内部组成与继承关系图
@@ -127,6 +164,9 @@ graph LR
 - `SLB_EchoPro.Save` / `LoadFromJson` → `Newtonsoft.Json` ↔ MRTA Flow 文本。
 - `SLB_DlisParse.Save` / `Load` → `Newtonsoft.Json` ↔ JSON 文件 / 流。
 - `EchoFID` / `EchoCPMG` / `EchoIR` / `EchoDE` → `EchoBase` → `ObservableObject`。
+- `T2InversionPro.LoadFromJson` → `Newtonsoft.Json` ↔ MRTA Flow（`T2InversionPro`，兼容旧版顶层 `UserPars_NMR1D_Invresion_log` 格式）。
+- `T2AnalysisPro.LoadFromJson` → `Newtonsoft.Json` ↔ MRTA Flow（`T2AnalysisPro`，兼容旧版顶层 `T2AnalysisPars` 格式）。
+- `COSL_CFFParse.LoadFromJson` / `Save` → `Newtonsoft.Json` ↔ MRTA Flow（`COSL_CFFParse`，保存源文件、输出格式、曲线 / 参数选择与回波分组）。
 
 ## 1.4 尚未实现的功能
 
@@ -632,6 +672,226 @@ cfg.InstrumentMode = "CMR-NG2";
 cfg.Save(@"D:\data\config.json");
 ```
 
+## 2.4 Mrta.BasePar.Analysis
+
+本命名空间定义 T2 谱分析模块的计算参数与三个枚举，测井与实验场景共用。参数类按深度段匹配标定系数，支持四种 T2 截止值取值方式、含氢指数校正、三套渗透率模型与自定义输出曲线名；空值统一 `-9999`。本命名空间不引用 `BaseIO`、`BaseAL`。
+
+### 2.4.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `T2AnalysisPars` | T2 谱分析计算参数：分段表、截止方式、渗透率模型、输出名 | 35 |
+| `T2SpectrumSegItem` | 单个深度段的含氢指数、T2C 与三套渗透率模型系数 | 20 |
+| `T2CutoffMethod` | T2 截止值取值方式枚举（常数 / 波谷 / 经验式 / 输入曲线） | 4 |
+| `HydrogenCorrectionMode` | 含氢指数校正范围枚举 | 3 |
+| `PermeabilityPorosityMode` | 渗透率孔隙度口径枚举（有效 / 总） | 2 |
+
+### 2.4.2 类之间的调用关系
+
+```mermaid
+graph LR
+    TAP["T2AnalysisPars"] --> TSSI["T2SpectrumSegItem"]
+    TAP --> TCM["T2CutoffMethod"]
+    TAP --> HCM["HydrogenCorrectionMode"]
+    TAP --> PPM["PermeabilityPorosityMode"]
+    TAP --> OC["Mrta.BaseCommon.ObservableObject"]
+    TSSI --> OC
+```
+
+图：Analysis 命名空间类型关系图
+
+### 2.4.3 各类使用说明
+
+**`T2AnalysisPars`（类，public）**
+
+T2 谱分析参数对象，由 `T2AnalysisPro` 内嵌承载并序列化到 Flow，界面直接绑定到本对象。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `WorkFile` | `string` get/set | public | 工区 MRTA 文件路径 | 无 | `string` | 无 |
+| `SpectrumCurve` | `string` get/set | public | 输入 T2 谱曲线名，默认 `DISTA` | 无 | `string` | 无 |
+| `TopDepth` / `BottomDepth` / `DepthSpacing` | `float` get/set | public | 处理起止深度与采样间距 | 无 | `float` | 无 |
+| `NoC` | `int` get/set | public | T2 谱布点数，默认 30 | 无 | `int` | 无 |
+| `T2Min` / `T2Max` | `float` get/set | public | T2 布点最小 / 最大值（毫秒） | 无 | `float` | 无 |
+| `CutoffMethod` | `T2CutoffMethod` get/set | public | T2 截止值取值方式 | 无 | 枚举 | 无 |
+| `CutoffInputCurve` | `string` get/set | public | 方式 3 读取的 T2C 曲线名 | 无 | `string` | 无 |
+| `HydrogenCorrection` | `HydrogenCorrectionMode` get/set | public | 含氢指数校正范围 | 无 | 枚举 | 无 |
+| `PermeabilityPorosity` | `PermeabilityPorosityMode` get/set | public | 渗透率采用的孔隙度口径 | 无 | 枚举 | 无 |
+| `BFVMN` / `PorT2LMn` | `float` get/set | public | 孔隙度下限 / T2LM 阈值 | 无 | `float` | 无 |
+| `LevSmooth` | `int` get/set | public | 输出曲线深度平滑点数（1~15） | 无 | `int` | 无 |
+| `CutoffBins` | `List<float>` get/set | public | 多截止值 PMB1~7 / PMF1~7 的截止值 | 无 | 列表 | 无 |
+| `OutT2CV` / `OutPMT` / `OutPME` / `OutPMF` / `OutPMB` | `string` get/set | public | 截止值 / 总 / 有效 / 可动 / 束缚孔隙度输出名 | 无 | `string` | 无 |
+| `OutPMCL` / `OutPMCC` / `OutSWB` / `OutSWBF` | `string` get/set | public | 粘土 / 毛管束缚孔隙度、束缚水饱和度输出名 | 无 | `string` | 无 |
+| `OutT2LM` / `OutT2LMF` / `OutT2LMB` | `string` get/set | public | 全谱 / 可动 / 束缚 T2 对数均值输出名 | 无 | `string` | 无 |
+| `OutKSDR` / `OutKTIM` / `OutKSTC` | `string` get/set | public | 三套渗透率输出名 | 无 | `string` | 无 |
+| `OutPMBPrefix` / `OutPMFPrefix` | `string` get/set | public | 多截止值孔隙度输出名前缀 | 无 | `string` | 无 |
+| `Segments` | `List<T2SpectrumSegItem>` get/set | public | 分段标定表，按 `[TopDepth, BotDepth)` 匹配 | 无 | 列表 | 无 |
+
+**`T2SpectrumSegItem`（类，public）**
+
+单个深度段的标定参数。`HIndex` 赋值非正数时回退为 1。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TopDepth` / `BotDepth` | `float` get/set | public | 段起止深度（左闭右开） | 无 | `float` | 无 |
+| `HIndex` | `float` get/set | public | 含氢指数（`CONV = 1 / HI`） | 无 | `float` | 无 |
+| `T2C` / `T2CC` | `float` get/set | public | 常数 T2 截止值 / 粘土束缚截止值 | 无 | `float` | 无 |
+| `T2CMin` / `T2CMax` | `float` get/set | public | T2 截止值下限 / 上限 | 无 | `float` | 无 |
+| `SBVIFA` | `float` get/set | public | 频谱法束缚水权重系数 | 无 | `float` | 无 |
+| `SDRA` / `SDRB` / `SDRC` | `float` get/set | public | SDR 渗透率模型系数 | 无 | `float` | 无 |
+| `TIMA` / `TIMB` / `TIMC` | `float` get/set | public | TIM 渗透率模型系数 | 无 | `float` | 无 |
+| `STCA` / `STCB` / `STCC` / `STCD` | `float` get/set | public | STC(Coates) 渗透率模型系数 | 无 | `float` | 无 |
+
+**三个枚举（public）**
+
+| 枚举 | 成员 | 说明 |
+| :--- | :--- | :--- |
+| `T2CutoffMethod` | `Constant` / `ValleySearch` / `T2LMEmpirical` / `InputCurve` | 常数 / 波谷搜索 / T2LM 经验式 / 输入曲线 |
+| `HydrogenCorrectionMode` | `AllPorosity` / `EffectivePorosity` / `MovableOnly` | 全孔隙度 / 有效孔隙度 / 仅可动 |
+| `PermeabilityPorosityMode` | `Effective` / `Total` | 有效孔隙度 / 总孔隙度口径 |
+
+```csharp
+// 创建 T2 谱分析参数并加入一个深度段 / Create analysis params and add a depth segment
+using Mrta.BasePar.Analysis;
+
+var p = new T2AnalysisPars { CutoffMethod = T2CutoffMethod.Constant };
+p.Segments.Add(new T2SpectrumSegItem { TopDepth = 0f, BotDepth = 10000f, T2C = 33f });
+Console.WriteLine(p.Segments.Count); // 1
+```
+
+## 2.5 Mrta.BasePar.Log
+
+本命名空间定义核磁测井一维 T2 谱反演模块与 T2 谱分析模块的**模块参数包装类**，采用"薄封装 + 内嵌原对象"方式：本类只负责 Flow 标识与持久化，具体参数内嵌在 `Parameters` 中，界面与算法均绑定到内嵌对象。
+
+### 2.5.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `T2InversionPro` | 一维 T2 谱反演模块参数包装类（Flow `T2InversionPro`） | 5 |
+| `T2AnalysisPro` | T2 谱分析模块参数包装类（Flow `T2AnalysisPro`） | 5 |
+| `T2AnalysisParsFactory` | 生成含全井默认分段的 `T2AnalysisPars` | 1 |
+
+### 2.5.2 类之间的调用关系
+
+```mermaid
+graph LR
+    TIP["T2InversionPro"] --> UPLOG["Mrta.BasePar.Inversion.UserPars_NMR1D_Invresion_log"]
+    T2AP["T2AnalysisPro"] --> TAP["Mrta.BasePar.Analysis.T2AnalysisPars"]
+    T2AP --> TPF["T2AnalysisParsFactory"]
+    TPF --> TAP
+    TIP --> OC["Mrta.BaseCommon.ObservableObject"]
+    T2AP --> OC
+```
+
+图：Log 命名空间类型关系图
+
+### 2.5.3 各类使用说明
+
+**`T2InversionPro`（类，public）**
+
+一维 T2 谱反演模块参数包装类，Flow 名固定为 `T2InversionPro`。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FlowName` | `const string` | public | Flow 名 `T2InversionPro` | 无 | `string` | 无 |
+| `Parameters` | `UserPars_NMR1D_Invresion_log` get/set | public | 内嵌反演算法参数 | 无 | 参数对象 | 无 |
+| `CreateDefault` | `static ()` | public | 创建默认配置 | 无 | `T2InversionPro` | 无 |
+| `FromParameters` | `static (UserPars_NMR1D_Invresion_log)` | public | 由算法参数包装 | 算法参数 | `T2InversionPro` | 无 |
+| `LoadFromJson` | `static (string)` | public | 从 Flow JSON 恢复，兼容旧版顶层格式 | JSON 文本 | `T2InversionPro` | 无 |
+| `Save` | `()` | public | 序列化为 Flow JSON | 无 | `string` | 无 |
+
+**`T2AnalysisPro`（类，public）**
+
+T2 谱分析模块参数包装类，Flow 名固定为 `T2AnalysisPro`。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FlowName` | `const string` | public | Flow 名 `T2AnalysisPro` | 无 | `string` | 无 |
+| `Parameters` | `T2AnalysisPars` get/set | public | 内嵌分析计算参数 | 无 | 参数对象 | 无 |
+| `CreateDefault` | `static ()` | public | 创建默认配置（含全井分段） | 无 | `T2AnalysisPro` | 无 |
+| `FromParameters` | `static (T2AnalysisPars)` | public | 由分析参数包装 | 分析参数 | `T2AnalysisPro` | 无 |
+| `LoadFromJson` | `static (string)` | public | 从 Flow JSON 恢复，兼容旧版顶层格式 | JSON 文本 | `T2AnalysisPro` | 无 |
+| `Save` | `()` | public | 序列化为 Flow JSON | 无 | `string` | 无 |
+
+**`T2AnalysisParsFactory`（静态类，public）**
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CreateDefault` | `static ()` | public | 创建含一条 `[-9999, 10000)` 默认分段的参数对象 | 无 | `T2AnalysisPars` | 无 |
+
+```csharp
+// 包装模块参数并写入 Flow / Wrap module params and write to a Flow
+using Mrta.BasePar.Log;
+
+var pro = T2AnalysisPro.CreateDefault();
+string json = pro.Save();
+var restored = T2AnalysisPro.LoadFromJson(json);
+Console.WriteLine(T2AnalysisPro.FlowName); // T2AnalysisPro
+```
+
+## 2.6 Mrta.BasePar.Log.COSL
+
+本命名空间定义中海油服（COSL）CFF 数据解析模块的界面参数与配置模型，与 `SLB_DlisParse` 保持相同组织方式。当前界面无独立处理参数，模型保存源文件、输出格式、工区文件、曲线 / 参数选择与回波分组，后续可直接扩展解释参数而无需改配置流名称。本命名空间不引用 `BaseIO`，避免跨层依赖。
+
+### 2.6.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `COSL_CFFParse` | CFF 数据解析模块配置（Flow `COSL_CFFParse`） | 14 |
+| `COSL_CFFParseEchoGroup` | 回波分组信息，字段口径与 `CffEchoInfo` 一致 | 8 |
+
+### 2.6.2 类之间的调用关系
+
+```mermaid
+graph LR
+    CP["COSL_CFFParse"] --> CPEG["COSL_CFFParseEchoGroup"]
+    CP --> OC["Mrta.BaseCommon.ObservableObject"]
+    CPEG --> OC
+```
+
+图：Log.COSL 命名空间类型关系图
+
+### 2.6.3 各类使用说明
+
+**`COSL_CFFParse`（类，public）**
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FlowName` | `const string` | public | Flow 名 `COSL_CFFParse` | 无 | `string` | 无 |
+| `DefaultOutputFormat` | `const string` | public | 默认输出格式 `mrta` | 无 | `string` | 无 |
+| `SourceFile` | `string` get/set | public | 原始数据 CFF 文件路径 | 无 | `string` | 无 |
+| `WorkspaceFile` | `string` get/set | public | 另存工区目标文件 | 无 | `string` | 无 |
+| `OutputFormat` | `string` get/set | public | 另存格式（mrta / dlis / wis） | 无 | `string` | 无 |
+| `Curves` / `Parameters` | `ObservableCollection<string>` get/set | public | 已勾选写入的曲线 / 参数名 | 无 | 集合 | 无 |
+| `EchoGroups` | `ObservableCollection<COSL_CFFParseEchoGroup>` get/set | public | 扫描得到的回波分组 | 无 | 集合 | 无 |
+| `CreateDefault` | `static ()` | public | 创建默认配置 | 无 | `COSL_CFFParse` | 无 |
+| `Load` | `static (Stream)` | public | 从流读取 JSON | 流 | `COSL_CFFParse` | 无 |
+| `LoadFromJson` | `static (string)` | public | 从 JSON 恢复配置 | JSON 文本 | `COSL_CFFParse` | 无 |
+| `Save` | `()` / `(string)` / `(Stream)` | public | 序列化为字符串 / 文件 / 流 | 目标 | `string` / `void` | 无 |
+
+**`COSL_CFFParseEchoGroup`（类，public）**
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `GroupNo` | `int` get/set | public | 组号（从 1 开始） | 无 | `int` | 无 |
+| `NameNo` | `string` get/set | public | 两位组号文本 | 无 | `string` | 无 |
+| `Name` | `string` get/set | public | 回波曲线名，如 `ECHOS01` | 无 | `string` | 无 |
+| `NoE` | `int` get/set | public | 回波个数 | 无 | `int` | 无 |
+| `Te` / `Tw` / `Frequency` | `float` get/set | public | TE / TW / 频率 | 无 | `float` | 无 |
+| `EchoCurveIndex` | `int` get/set | public | 原始回波曲线下标 | 无 | `int` | 无 |
+
+```csharp
+// 保存 CFF 解析配置到工区 Flow / Save CFF parse config to a workspace Flow
+using Mrta.BasePar.Log.COSL;
+
+var cfg = COSL_CFFParse.CreateDefault();
+cfg.SourceFile = @"D:\data\raw.cff";
+cfg.EchoGroups.Add(new COSL_CFFParseEchoGroup { GroupNo = 1, Name = "ECHOS01", NoE = 700 });
+string json = cfg.Save();
+var restored = COSL_CFFParse.LoadFromJson(json);
+Console.WriteLine(restored.EchoGroups.Count); // 1
+```
+
 <div style="page-break-after: always;"></div>
 
 # 3. 使用规范和示例
@@ -641,7 +901,7 @@ cfg.Save(@"D:\data\config.json");
 在消费工程中引用 `BasePar.csproj`，或通过 NuGet 聚合包 `MRTALabAPI` 引用。本工程依赖 `BaseCommon` 与 `Newtonsoft.Json` 13.0.3，包内已包含相应依赖。
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.6" />
+<PackageReference Include="MRTALabAPI" Version="1.1.8" />
 ```
 
 ## 3.2 典型工作流
@@ -672,6 +932,7 @@ cfg.Save(@"D:\data\config.json");
 | 2026-12-13 | 反演参数类与回波类编译及运行探针 | 通过 | 七级 Alfa 映射、SNR、无噪声输入、结果写回均通过 |
 | 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 13 个源文件 / 18 个类型重建 2.1 章节，框架与依赖按 csproj 更新 |
 | 2026-12-13 | 按 BaseIO 文档结构重写 | 通过 | 2 章按 Echo / Inversion / Log.SLB 三命名空间分组；成员表补齐参数 / 返回值 / 异常列 |
+| 2026-12-13 | CFF 参数类与配置流 | 通过 | `COSL_CFFParse` JSON 往返 24 组回波完整恢复，首尾组号 1 / 24；MRTA / DLIS / WIS 三格式写配置流并回读成功 |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -684,3 +945,4 @@ cfg.Save(@"D:\data\config.json");
 | 2026-12-05 | 全文 | 公开副本首次生成，依据 `Class1.cs` | `Class1.cs` |
 | 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.1 / 3 / 4 | 工程由占位改为实际实现：新增 Echo / Inversion / Log.SLB 三个命名空间的全部类型与成员说明；目标框架更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `Newtonsoft.Json`；测试记录追加反演探针项 | `Echo/*.cs`、`Inversion/*.cs`、`Log/SLB/*.cs`、`BasePar.csproj` |
 | 2026-12-13 | 目录 / 2.1 / 2.2 / 2.3 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格；2 章按三个命名空间分节，每节含类列表 / 调用关系图 / 使用说明；成员表统一为七列并逐类型配可独立运行示例 | `Readme-Mrta.BasePar-2026.12.05.md` |
+| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.4 / 2.5 / 2.6 / 4 | 新增 Analysis / Log / Log.COSL 三命名空间说明：封面源码数更新为 17 文件 / 6 命名空间 / 27 类型；项目清单、调用图、调用链补对应节点；新增 2.4（T2 分析参数 + 3 枚举）、2.5（T2InversionPro / T2AnalysisPro / 工厂）、2.6（COSL_CFFParse 配置类）三章；测试记录补 CFF 参数类项 | `Analysis/T2AnalysisPars.cs`、`Log/T2InversionPro.cs`、`Log/T2AnalysisPro.cs`、`Log/COSL/COSL_CFFParse.cs` |

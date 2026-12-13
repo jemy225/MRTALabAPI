@@ -13,20 +13,21 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
 using Mrta.BaseIO.Base;
+using Mrta.NMRStudio.ApplyModules.SLB;
 using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;
 using OxyPlot.Wpf;
 using MessageBox = System.Windows.MessageBox;
 
-namespace Mrta.NMRStudio.ApplyModules.SLB
+namespace Mrta.NMRStudio.ApplyModules.LogCommon
 {
     /// <summary>
     /// MRT&A Lab 磁共振技术与应用实验室
-    /// SLB 公共「曲线与参数」视图：曲线表/参数表、筛选、单击看属性、双击名称列看图/看值。
+    /// 公共「曲线与参数」视图：曲线表/参数表、筛选、单击看属性、双击名称列看图/看值。
     /// 双击弹窗支持横轴线性/对数切换、导出曲线值，二维曲线支持色标刻度设置。
     /// </summary>
-    public partial class SlbCurveParamView : UserControl
+    public partial class CurveParamView : UserControl
     {
         private const int MaxPlotPoints = 20000;
         private const double NullSentinel = -9999;
@@ -58,7 +59,7 @@ namespace Mrta.NMRStudio.ApplyModules.SLB
             set { ScanStatusTextBlock.Text = value ?? string.Empty; }
         }
 
-        public SlbCurveParamView()
+        public CurveParamView()
         {
             InitializeComponent();
             CurveDataGrid.ItemsSource = _CurveRows;

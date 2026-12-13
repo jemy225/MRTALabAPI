@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        xmlns:slb="clr-namespace:Mrta.NMRStudio.ApplyModules.SLB"
+        xmlns:logCommon="clr-namespace:Mrta.NMRStudio.ApplyModules.LogCommon"
         Title="SLB-回波预处理（CMR Echo Form）" Height="760" Width="1180"
         MinHeight="640" MinWidth="1020" WindowStartupLocation="CenterScreen">
     <Grid Margin="12">
@@ -214,12 +214,12 @@
 
             <!-- ============ Tab 2：曲线与参数（公共控件） ============ -->
             <TabItem Header="曲线与参数">
-                <slb:SlbCurveParamView x:Name="CurveParamView"/>
+                <logCommon:CurveParamView x:Name="CurveParamView"/>
             </TabItem>
 
             <!-- ============ Tab 3：原理与帮助（公共控件） ============ -->
             <TabItem Header="原理与帮助">
-                <slb:SlbHelpView x:Name="HelpView" DemoHint="后期在此播放回波生成流程动画"/>
+                <logCommon:HelpView x:Name="HelpView" DemoHint="后期在此播放回波生成流程动画"/>
             </TabItem>
         </TabControl>
 
