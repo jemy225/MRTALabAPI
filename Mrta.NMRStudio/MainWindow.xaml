@@ -6,51 +6,49 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Mrta.NMRStudio"
         mc:Ignorable="d"
-        Title="MRT&amp;Lab 测试中心" Height="640" Width="880" 
-        MinHeight="560" MinWidth="720"
+        Title="MRT&amp;A Lab 开源模块测试" Height="700" Width="1120"
+        MinHeight="620" MinWidth="940"
         FontFamily="Microsoft YaHei, Segoe UI"
-        Background="#F3F9F8"
+        Background="#EEF4F2"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
-        <!-- 分类标签页：浅色标签、圆角、选中态强调 -->
-        <Style x:Key="CategoryTabControlStyle" TargetType="TabControl">
+        <!-- 侧边导航 TabControl：深色标签栏 + 浅色内容区 -->
+        <Style x:Key="SideTabControlStyle" TargetType="TabControl">
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Background" Value="#16312F" />
+            <Setter Property="TabStripPlacement" Value="Left" />
         </Style>
 
-        <Style x:Key="CategoryTabItemStyle" TargetType="TabItem">
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="Padding" Value="16,8" />
-            <Setter Property="Margin" Value="0,0,4,0" />
-            <Setter Property="Foreground" Value="#52736D" />
-            <Setter Property="Background" Value="#E6F0EE" />
-            <Setter Property="BorderBrush" Value="#D8E8E4" />
-            <Setter Property="BorderThickness" Value="1" />
+        <!-- 侧边导航项：图标 + 文字，选中态左侧强调条 -->
+        <Style x:Key="SideTabItemStyle" TargetType="TabItem">
+            <Setter Property="Width" Value="232" />
+            <Setter Property="Height" Value="52" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Foreground" Value="#C4D9D5" />
+            <Setter Property="FontSize" Value="14" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Border x:Name="TabBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10,10,0,0"
-                                Padding="{TemplateBinding Padding}"
-                                TextElement.Foreground="{TemplateBinding Foreground}"
-                                SnapsToDevicePixels="True">
-                            <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center"
-                                              HorizontalAlignment="Center"
-                                              ContentSource="Header" RecognizesAccessKey="True" />
+                        <Border x:Name="NavRoot" Background="Transparent" SnapsToDevicePixels="True">
+                            <Grid>
+                                <Border x:Name="ActiveBar" Width="4" HorizontalAlignment="Left"
+                                        Background="Transparent" />
+                                <ContentPresenter x:Name="ContentSite" Margin="20,0,8,0"
+                                                  VerticalAlignment="Center" HorizontalAlignment="Left"
+                                                  ContentSource="Header" RecognizesAccessKey="True"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}" />
+                            </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="#D9EEE9" />
-                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#9CCFC5" />
+                                <Setter TargetName="NavRoot" Property="Background" Value="#1D403C" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="#FFFFFF" />
-                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#2E9E8F" />
-                                <Setter Property="Foreground" Value="#1E6F63" />
+                                <Setter TargetName="ActiveBar" Property="Background" Value="#4FD1C5" />
+                                <Setter TargetName="NavRoot" Property="Background" Value="#224A45" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
                                 <Setter Property="FontWeight" Value="SemiBold" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -59,167 +57,367 @@
             </Setter>
         </Style>
 
-        <!-- 清新卡片按钮：圆角、浅色描边、悬停高亮  -->
+        <!-- 内容区页眉：分类标题 + 下划线 -->
+        <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="23" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#173B36" />
+        </Style>
+        <Style x:Key="PageSubtitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#78938E" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+
+        <!-- 功能卡片：白底、柔和阴影、圆形图标、悬停高亮 -->
         <Style x:Key="CardButtonStyle" TargetType="Button">
-            <Setter Property="Height" Value="104"/>
-            <Setter Property="Width" Value="360"/>
-            <Setter Property="Margin" Value="9"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Foreground" Value="#264653"/>
+            <Setter Property="Width" Value="350" />
+            <Setter Property="Height" Value="100" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="#173B36" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="CardBorder" Background="#FFFFFF"
-                                BorderBrush="#DCEBE7" BorderThickness="1" CornerRadius="14">
+                        <Border x:Name="Card" Background="#FFFFFF" CornerRadius="14"
+                                BorderBrush="#DEE9E6" BorderThickness="1">
                             <Border.Effect>
-                                <DropShadowEffect Color="#A9CEC7" BlurRadius="14" ShadowDepth="2" Opacity="0.28"/>
+                                <DropShadowEffect Color="#9BBDB6" BlurRadius="16" ShadowDepth="2" Opacity="0.20" />
                             </Border.Effect>
-                            <Grid Margin="16,12">
+                            <Grid Margin="18,14">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="80"/>
-                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="52" />
+                                    <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="IconBorder" Width="68" Height="68"
-                                        CornerRadius="14" Background="#E6F5F1"
-                                        HorizontalAlignment="Left" VerticalAlignment="Center">
-                                    <TextBlock x:Name="IconText" Text="{TemplateBinding Tag}"
-                                               FontSize="28" FontWeight="Bold" Foreground="#2E9E8F"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Border x:Name="IconBg" Width="48" Height="48" CornerRadius="13"
+                                        Background="#E4F5F0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="{TemplateBinding Tag}" FontSize="21" FontWeight="SemiBold"
+                                               Foreground="#2C9C8A" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="{TemplateBinding Content}" FontSize="15"
-                                               FontWeight="SemiBold" Foreground="#264653"
-                                               TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Text="{TemplateBinding ToolTip}" FontSize="12"
-                                               Foreground="#78928D" Margin="0,5,0,0"
-                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{TemplateBinding Content}" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="#173B36" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{TemplateBinding ToolTip}" FontSize="12" Foreground="#78938E"
+                                               Margin="0,6,0,0" TextWrapping="Wrap" MaxHeight="34"
+                                               TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="CardBorder" Property="Background" Value="#F0FAF7"/>
-                                <Setter TargetName="CardBorder" Property="BorderBrush" Value="#2E9E8F"/>
-                                <Setter TargetName="IconBorder" Property="Background" Value="#D2EDE6"/>
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#2C9C8A" />
+                                <Setter TargetName="IconBg" Property="Background" Value="#CFEDE5" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="CardBorder" Property="Background" Value="#E4F4EF"/>
-                                <Setter TargetName="CardBorder" Property="BorderThickness" Value="2"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="CardBorder" Property="Opacity" Value="0.5"/>
+                                <Setter TargetName="Card" Property="Background" Value="#F4FAF8" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- 占位说明卡片 -->
+        <Style x:Key="EmptyPanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#DEE9E6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="30" />
+            <Setter Property="Margin" Value="32,22,32,32" />
+        </Style>
     </Window.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="68" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="32" />
         </Grid.RowDefinitions>
 
-        <!-- 顶部品牌区 -->
-        <Border Background="#FFFFFF" BorderBrush="#E1EFEB" BorderThickness="0,0,0,1" Padding="28,22">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border Width="46" Height="46" CornerRadius="12" Background="#FFFFFF"
-                        BorderBrush="#DCEBE7" BorderThickness="1" Padding="4">
-                    <Image Source="/Mrta.NMRStudio;component/Logo.png" Stretch="Uniform" />
-                </Border>
-                <StackPanel Margin="14,0,0,0">
-                    <TextBlock Text="MRT&amp;Lab 测试中心" FontSize="20" FontWeight="Bold" Foreground="#264653"/>
-                    <TextBlock Text="低场核磁共振数据处理与分析平台 · 模块测试"
-                               FontSize="12" Foreground="#78928D" Margin="0,4,0,0"/>
+        <!-- 顶部品牌栏 -->
+        <Border Grid.Row="0" Background="#16312F">
+            <Grid Margin="28,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="44" Height="44" CornerRadius="11" Background="#FFFFFF" Padding="4">
+                        <Image Source="/Mrta.NMRStudio;component/Logo.png" Stretch="Uniform" />
+                    </Border>
+                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="MRT&amp;A Lab 开源模块测试" FontSize="19" FontWeight="SemiBold" Foreground="#FFFFFF" />
+                        <TextBlock Text="低场核磁共振数据处理与分析平台" FontSize="11" Foreground="#8FB3AE" Margin="0,4,0,0" />
+                    </StackPanel>
                 </StackPanel>
-            </StackPanel>
+                <TextBlock Text="MRT&amp;A Lab · 磁共振技术与应用实验室 · 长江大学"
+                           FontSize="11" Foreground="#7FA39E" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
         </Border>
 
-        <!-- 按命名空间（文件夹）分类的测试入口 -->
-        <TabControl x:Name="TestCategoryTabControl" Grid.Row="1" Margin="18,18,18,10"
-                    Style="{StaticResource CategoryTabControlStyle}">
-            <TabItem Header="通用测试 / GeneralTests" Style="{StaticResource CategoryTabItemStyle}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <WrapPanel Margin="8,12,8,8">
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="⚙" Content="BaseIO 交互验证" ToolTip="功能测试与属性双向同步"
-                                Click="Button_PropertySyncTest_Click"/>
-                    </WrapPanel>
-                </ScrollViewer>
+        <!-- 左侧分类导航 + 右侧内容 -->
+        <TabControl x:Name="TestCategoryTabControl" Grid.Row="1" Style="{StaticResource SideTabControlStyle}">
+            <TabItem Style="{StaticResource SideTabItemStyle}" IsSelected="True">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="⌂" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="通用测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="通用测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="基础功能验证与属性双向同步" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel>
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="⚙" Content="BaseIO 交互验证" ToolTip="功能测试与属性双向同步（GeneralTests）"
+                                    Click="Button_PropertySyncTest_Click" />
+                        </WrapPanel>
+                    </ScrollViewer>
+                </Grid>
             </TabItem>
-            <TabItem Header="算法测试 / AlgorithmTests" Style="{StaticResource CategoryTabItemStyle}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <WrapPanel Margin="8,12,8,8">
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="⌁" Content="CurveUtil 可视化" ToolTip="截取 / 重采样 / 深度插值"
-                                Click="Button_CurveUtilVisual_Click"/>
-                    </WrapPanel>
-                </ScrollViewer>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="∑" FontSize="16" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="算法测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="算法测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="通用算法组件的可视化验证" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel>
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="⌁" Content="CurveUtil 可视化" ToolTip="截取 / 重采样 / 深度插值（AlgorithmTests）"
+                                    Click="Button_CurveUtilVisual_Click" />
+                        </WrapPanel>
+                    </ScrollViewer>
+                </Grid>
             </TabItem>
-            <TabItem Header="数据测试 / DataTests" Style="{StaticResource CategoryTabItemStyle}" IsSelected="True">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <WrapPanel Margin="8,12,8,8">
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="W" Content="WIS 读写测试" ToolTip="WIS 格式全功能可视化"
-                                Click="Button_WISOperatorTest_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="L" Content="LAS 2.0 读写测试" ToolTip="LAS 2.0 读写与契约自检"
-                                Click="Button_Las20OperatorTest_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="D" Content="DLIS 读写测试" ToolTip="真实样例只读与写入测试"
-                                Click="Button_DLISOperatorTest_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="⇄" Content="格式互转（DLIS / WIS / LAS）" ToolTip="跨格式数据转换与结果校验"
-                                Click="Button_FormatConvert_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="A" Content="ADI 只读测试" ToolTip="ADI 别名展示、曲线集树形列表与二维校验"
-                                Click="Button_ADIOperatorTest_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="M" Content="MRTA 格式测试" ToolTip="MRTA 各类数据读写、绘图与转换为 DLIS / LAS / WIS"
-                                Click="Button_MRTAOperatorTest_Click"/>
-                    </WrapPanel>
-                </ScrollViewer>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="◈" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="绘图组件测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="绘图组件测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="曲线与成像绘图组件的能力说明" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Border Style="{StaticResource EmptyPanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="CurveChart 绘图组件" FontSize="16" FontWeight="SemiBold" Foreground="#173B36" />
+                                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#6B8A85"
+                                           Text="Mrta.NMRStudio.PlotTests.CurveChart：深度为纵轴、数值为横轴，供 WIS / DLIS / LAS / CurveUtil 测试页调用；热力图默认 Interpolate = true。" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
             </TabItem>
-            <TabItem Header="应用模块 / ApplyModules" Style="{StaticResource CategoryTabItemStyle}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <WrapPanel Margin="8,12,8,8">
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="S" Content="SLB-原始数据解析" ToolTip="DLIS 原始数据扫描、勾选转储与参数配置（CMR 系列）"
-                                Click="Button_SlbDlisParse_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="S" Content="SLB-回波预处理" ToolTip="CMR Echo Form：加载工区、设置回波生成参数"
-                                Click="Button_SlbEchoPro_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="T" Content="核磁测井一维T2谱反演" ToolTip="核磁测井一维 T2 谱反演：单点测试调参与整井反演"
-                                Click="Button_T2Inversion_Click"/>
-                        <Button Style="{StaticResource CardButtonStyle}"
-                                Tag="P" Content="T2谱分析（孔隙度/渗透率）" ToolTip="由 T2 谱计算孔隙度、束缚水与渗透率"
-                                Click="Button_T2SpectrumAnalysis_Click"/>
-                    </WrapPanel>
-                </ScrollViewer>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="▤" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="数据解析测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="数据解析测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="各类测井数据格式的读写与转换验证" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel>
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="W" Content="WIS 读写测试" ToolTip="WIS 格式全功能可视化"
+                                    Click="Button_WISOperatorTest_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="L" Content="LAS 2.0 读写测试" ToolTip="LAS 2.0 读写与契约自检"
+                                    Click="Button_Las20OperatorTest_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="D" Content="DLIS 读写测试" ToolTip="真实样例只读与写入测试"
+                                    Click="Button_DLISOperatorTest_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="⇄" Content="格式互转（DLIS / WIS / LAS）" ToolTip="跨格式数据转换与结果校验"
+                                    Click="Button_FormatConvert_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="A" Content="ADI 只读测试" ToolTip="ADI 别名展示、曲线集树形列表与二维校验"
+                                    Click="Button_ADIOperatorTest_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="M" Content="MRTA 格式测试" ToolTip="MRTA 各类数据读写、绘图与转换为 DLIS / LAS / WIS"
+                                    Click="Button_MRTAOperatorTest_Click" />
+                        </WrapPanel>
+                    </ScrollViewer>
+                </Grid>
             </TabItem>
-            <TabItem Header="绘图组件 / PlotTests" Style="{StaticResource CategoryTabItemStyle}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <Border Margin="10,14" Padding="20" Background="#FFFFFF"
-                            BorderBrush="#DCEBE7" BorderThickness="1" CornerRadius="14">
-                        <StackPanel>
-                            <TextBlock Text="CurveChart 绘图组件" FontSize="16" FontWeight="Bold"
-                                       Foreground="#264653"/>
-                            <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Foreground="#6B8A85"
-                                       Text="Mrta.NMRStudio.PlotTests.CurveChart：深度为纵轴、数值为横轴，供 WIS / DLIS / LAS / CurveUtil 测试页调用；热力图默认 Interpolate = true。"/>
-                        </StackPanel>
-                    </Border>
-                </ScrollViewer>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="◉" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="测井数据处理模块测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="测井数据处理模块测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="SLB 核磁测井数据处理与解释全流程" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel>
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="S" Content="SLB-原始数据解析" ToolTip="DLIS 原始数据扫描、勾选转储与参数配置（CMR 系列）"
+                                    Click="Button_SlbDlisParse_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="S" Content="SLB-回波预处理" ToolTip="CMR Echo Form：加载工区、设置回波生成参数"
+                                    Click="Button_SlbEchoPro_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="T" Content="核磁测井一维T2谱反演" ToolTip="核磁测井一维 T2 谱反演：单点测试调参与整井反演"
+                                    Click="Button_T2Inversion_Click" />
+                            <Button Style="{StaticResource CardButtonStyle}"
+                                    Tag="P" Content="T2谱分析（孔隙度/渗透率）" ToolTip="由 T2 谱计算孔隙度、束缚水与渗透率"
+                                    Click="Button_T2SpectrumAnalysis_Click" />
+                        </WrapPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="◇" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="实验室数据处理模块测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="实验室数据处理模块测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="岩心核磁实验数据处理与解释" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Border Style="{StaticResource EmptyPanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="实验室数据处理模块测试" FontSize="16" FontWeight="SemiBold" Foreground="#173B36" />
+                                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#78938E"
+                                           Text="该分类的测试模块待补充。" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="▣" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="井场实验数据处理测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="井场实验数据处理测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="井场快速实验数据处理与解释" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Border Style="{StaticResource EmptyPanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="井场实验数据处理测试" FontSize="16" FontWeight="SemiBold" Foreground="#173B36" />
+                                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#78938E"
+                                           Text="该分类的测试模块待补充。" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="∞" FontSize="16" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="正反演仿真程序" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="正反演仿真程序" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="核磁响应正演与谱反演仿真验证" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Border Style="{StaticResource EmptyPanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="正反演仿真程序" FontSize="16" FontWeight="SemiBold" Foreground="#173B36" />
+                                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#78938E"
+                                           Text="该分类的测试模块待补充。" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Style="{StaticResource SideTabItemStyle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8" Background="#27534E" Margin="0,0,12,0">
+                            <TextBlock Text="✦" FontSize="15" Foreground="#8FE3D6" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="智能体测试" VerticalAlignment="Center" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#EEF4F2">
+                    <StackPanel Margin="32,28,32,0">
+                        <TextBlock Text="智能体测试" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock Text="智能解释与辅助决策模块验证" Style="{StaticResource PageSubtitleStyle}" />
+                        <Border Height="2" Width="44" Background="#2C9C8A" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
+                    </StackPanel>
+                    <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Border Style="{StaticResource EmptyPanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="智能体测试" FontSize="16" FontWeight="SemiBold" Foreground="#173B36" />
+                                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#78938E"
+                                           Text="该分类的测试模块待补充。" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
             </TabItem>
         </TabControl>
 
         <!-- 页脚 -->
-        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E1EFEB" BorderThickness="0,1,0,0" Padding="0,10">
+        <Border Grid.Row="2" Background="#F7FAF9" BorderBrush="#E1EFEB" BorderThickness="0,1,0,0">
             <TextBlock Text="MRT&amp;A Lab 磁共振技术与应用实验室 · 长江大学"
-                       FontSize="11" Foreground="#90A7A2" HorizontalAlignment="Center"/>
+                       FontSize="11" Foreground="#90A7A2" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Border>
     </Grid>
 </Window>
