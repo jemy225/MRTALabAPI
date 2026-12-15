@@ -9,18 +9,18 @@
         Title="MRTA 格式全功能测试 / MRTA Visual Test"
         Height="920" Width="1400" MinHeight="720" MinWidth="1120"
         FontFamily="Microsoft YaHei, Segoe UI"
-        Background="#F3F9F8" WindowStartupLocation="CenterOwner" Closing="Window_Closing">
+        Background="#F4F6F9" WindowStartupLocation="CenterOwner" Closing="Window_Closing">
     <Window.Resources>
         <Style x:Key="LabelStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Width" Value="88" />
             <Setter Property="TextAlignment" Value="Right" />
             <Setter Property="Margin" Value="0,2,8,2" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="HintStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Foreground" Value="#6B8A85" />
+            <Setter Property="Foreground" Value="#718096" />
             <Setter Property="FontSize" Value="11" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="4,2" />
@@ -29,14 +29,14 @@
             <Setter Property="Width" Value="110" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="WideInputStyle" TargetType="TextBox">
             <Setter Property="Width" Value="230" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="ButtonStyle" TargetType="Button">
@@ -44,15 +44,15 @@
             <Setter Property="Padding" Value="10,4" />
             <Setter Property="MinWidth" Value="74" />
             <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#9CCFC5" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="MonoStyle" TargetType="TextBox">
             <Setter Property="FontFamily" Value="Consolas" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="AcceptsReturn" Value="True" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="BorderBrush" Value="#DCEBE7" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
             <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         </Style>
@@ -94,7 +94,7 @@
                     <Button x:Name="BtnApplyScene" Content="应用场景" Style="{StaticResource ButtonStyle}" Click="BtnApplyScene_Click" />
                 </WrapPanel>
                 <WrapPanel Margin="0,2,0,0">
-                    <TextBlock x:Name="StatusTextBlock" Text="尚未打开 MRTA 文件 / No MRTA file opened" Foreground="#2E9E8F" />
+                    <TextBlock x:Name="StatusTextBlock" Text="尚未打开 MRTA 文件 / No MRTA file opened" Foreground="#2E9E5B" />
                     <TextBlock x:Name="SceneStatusTextBlock" Text="场景：未设置 / Scene: none" Style="{StaticResource HintStyle}" />
                 </WrapPanel>
             </StackPanel>
@@ -117,7 +117,7 @@
                     </WrapPanel>
                     <DataGrid Grid.Row="1" x:Name="RecordGrid" Margin="0,6,0,0" AutoGenerateColumns="False"
                               CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"
-                              AlternatingRowBackground="#FFF5F7FA" GridLinesVisibility="All"
+                              AlternatingRowBackground="#F4F6F9" GridLinesVisibility="All"
                               SelectionMode="Single" SelectionChanged="RecordGrid_SelectionChanged"
                               MouseDoubleClick="RecordGrid_MouseDoubleClick">
                         <DataGrid.Columns>
@@ -177,20 +177,20 @@
                         </Grid>
                     </GroupBox>
                     <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="#FFD6DBE1" />
+                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="#E4E9F0" />
                     <Grid Grid.Column="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <Border BorderBrush="#9BA3AD" BorderThickness="1" Background="White">
+                        <Border BorderBrush="#718096" BorderThickness="1" Background="White">
                             <oxy:PlotView x:Name="CurvePlot" />
                         </Border>
                         <TextBlock Grid.Row="1" x:Name="PlotSummaryTextBlock" Style="{StaticResource HintStyle}"
                                    Text="深度为纵轴、数值为横轴；热力图 X 为切片" />
                     </Grid>
                     <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="#FFD6DBE1" />
+                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="#E4E9F0" />
                     <Grid Grid.Column="4">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -198,7 +198,7 @@
                         </Grid.RowDefinitions>
                         <TextBlock Text="数值表：按深度点 × 切片展开 / Values by depth and slice" Style="{StaticResource HintStyle}" />
                         <DataGrid Grid.Row="1" x:Name="ValueGrid" AutoGenerateColumns="False" CanUserAddRows="False"
-                                  IsReadOnly="True" AlternatingRowBackground="#FFF5F7FA" GridLinesVisibility="All">
+                                  IsReadOnly="True" AlternatingRowBackground="#F4F6F9" GridLinesVisibility="All">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Index" Binding="{Binding Index}" Width="70" />
                                 <DataGridTextColumn Header="Depth(m)" Binding="{Binding Depth, StringFormat=F3}" Width="95" />
@@ -228,7 +228,7 @@
                                 <Button x:Name="BtnWriteDemo" Content="新建并写入全部示例" Style="{StaticResource ButtonStyle}" Click="BtnWriteDemo_Click" />
                                 <Button x:Name="BtnVerifyDemo" Content="回读验证" Style="{StaticResource ButtonStyle}" Click="BtnVerifyDemo_Click" />
                             </WrapPanel>
-                            <TextBlock Margin="4,6,4,0" TextWrapping="Wrap" Foreground="#6B8A85" FontSize="11"
+                            <TextBlock Margin="4,6,4,0" TextWrapping="Wrap" Foreground="#718096" FontSize="11"
                                        Text="示例包含：一维曲线、二维波形、阵列、表格、Flow、场景元数据、显式深度曲线/波形、自定义二进制块，并写入四种场景标记。" />
                             <TextBox x:Name="WriteResultTextBox" Style="{StaticResource MonoStyle}" IsReadOnly="True"
                                      Height="240" Margin="0,8,0,0" />
@@ -272,7 +272,7 @@
                             <WrapPanel Margin="0,6,0,0">
                                 <Button x:Name="BtnCommitWrite" Content="写入当前文件并落盘" Style="{StaticResource ButtonStyle}" Click="BtnCommitWrite_Click" />
                             </WrapPanel>
-                            <TextBlock Margin="4,8,4,0" TextWrapping="Wrap" Foreground="#6B8A85" FontSize="11"
+                            <TextBlock Margin="4,8,4,0" TextWrapping="Wrap" Foreground="#718096" FontSize="11"
                                        Text="需先打开或新建 MRTA 文件。写入后立即写回尾部索引并重新打开，便于继续追加。" />
                         </StackPanel>
                     </GroupBox>
@@ -332,7 +332,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <TextBlock x:Name="CapabilityTextBlock" TextWrapping="Wrap" Foreground="#52736D"
+                    <TextBlock x:Name="CapabilityTextBlock" TextWrapping="Wrap" Foreground="#1B3A6B"
                                Text="以当前打开的 MRTA 文件为源，按目标格式能力转换曲线与 Flow 参数。" />
                     <WrapPanel Grid.Row="1" Margin="0,8,0,0">
                         <TextBlock Text="目标格式" Style="{StaticResource LabelStyle}" />

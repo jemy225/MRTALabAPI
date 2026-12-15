@@ -200,11 +200,37 @@ namespace Mrta.NMRStudio
         }
 
         /// <summary>
+        /// 打开纽迈（NIUMAG）pea 一维核磁数据解析测试窗口。
+        /// </summary>
+        private void Button_NiumagPeaTest_Click(object sender, RoutedEventArgs e)
+        {
+            NiumagPeaTestWindow window = new NiumagPeaTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
         /// 打开 COSL-CFF 原始数据解析模块窗口。
         /// </summary>
         private void Button_COSL_CFFParse_Click(object sender, RoutedEventArgs e)
         {
             COSL_CFFParseWindow window = new COSL_CFFParseWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开 COSL-回波生成模块窗口（EMRT Echo Form：逐组成形、刻度/错相校正、时深转换）。
+        /// </summary>
+        private void Button_COSL_EchoPro_Click(object sender, RoutedEventArgs e)
+        {
+            COSL_EchoProWindow window = new COSL_EchoProWindow
             {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

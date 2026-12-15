@@ -15,7 +15,7 @@
 | 根命名空间 | `Mrta.BasePar` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 17 个源文件 / 6 个命名空间 / 27 个类型 |
+| 源码范围 | 18 个源文件 / 6 个命名空间 / 32 个类型 |
 
 本文档只描述 `BasePar` 工程源码中可确认的类型与成员。工程承载回波采集参数、一维反演参数、T2 谱分析参数，以及 SLB / COSL 模块可序列化配置模型，全部类型按命名空间分节说明。
 
@@ -338,7 +338,7 @@ de.EchoAmpCal_TEL = new float[] { 90f, 72f };
 | `NMR1DInversionMethod` | 一维反演方法枚举（T2 / T1 / FID） | 3 |
 | `UserPars` | 反演参数基类：处理范围、信噪比档位与正则化因子 | 11 |
 | `UserPars_NMR1D_Invresion` | 单点一维谱反演参数：回波引用、校正、布点与结果 | 31 |
-| `UserPars_NMR1D_Invresion_log` | 测井场景一维反演参数：多组输入、输出名基与默认布点 | 8 |
+| `UserPars_NMR1D_Invresion_log` | 测井场景一维反演参数：多组输入、输出名基、按组 Alfa 与默认布点 | 12 |
 | `UserPars_NMR1D_Invresion_lab` | 实验场景一维反演参数：归一化与 T2cutoff | 4 |
 
 ### 2.2.2 类之间的调用关系
@@ -457,7 +457,7 @@ var p = new UserPars_NMR1D_Invresion
 
 `public class UserPars_NMR1D_Invresion_log : UserPars_NMR1D_Invresion`，源码 `Inversion/UserPars_NMR1D_Invresion_log.cs`。
 
-职责：测井场景一维反演参数。构造函数设 `XMin=0.3`、`XMax=3000`、`XNoCount=30`、`Alfa=0.5`、边界约束、起始回波 1。配置以 JSON 作为 Flow 写入 MRTA 文件。
+职责：测井场景一维反演参数。构造函数设 `XMin=0.3`、`XMax=3000`、`XNoCount=30`、`Alfa=0.6`、按组基准 `AlfaA/F=0.6`、`AlfaP=0.5`、`AlfaManualMode=true`（按组手动输入）、`IsBoundaryConstraint=false`（自由边界，对齐旧版 SpectAL）、起始回波 1。配置以 JSON 作为 Flow 写入 MRTA 文件。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -467,6 +467,10 @@ var p = new UserPars_NMR1D_Invresion
 | `DistName` | `string` get/set | public | 输出谱曲线名基，默认 `DIST` | 无 | `string` | 无 |
 | `FitName` | `string` get/set | public | 输出拟合曲线名基，默认 `FECHO` | 无 | `string` | 无 |
 | `PorosityCutoff` | `float` get/set | public | 孔隙度截止值，空值 -9999 | 无 | `float` | 无 |
+| `AlfaA` | `float` get/set | public | A 组基准 Alfa（B/C/D 跟随），默认 0.6 | 无 | `float` | 无 |
+| `AlfaP` | `float` get/set | public | P 组（粘土组）基准 Alfa，默认 0.5 | 无 | `float` | 无 |
+| `AlfaF` | `float` get/set | public | F 组（扩散组）基准 Alfa，默认 0.6 | 无 | `float` | 无 |
+| `AlfaManualMode` | `bool` get/set | public | true=按组手动 Alfa；false=下拉档位统一值，默认 true | 无 | `bool` | 无 |
 | `LoadFromJson(string)` | `static UserPars_NMR1D_Invresion_log` | public | 从 Flow 文本恢复配置 | JSON 文本 | 实例 | Newtonsoft.Json 异常 |
 | `Save()` | `string` | public | 序列化为缩进 JSON | 无 | `string` | 无 |
 
@@ -831,7 +835,7 @@ Console.WriteLine(T2AnalysisPro.FlowName); // T2AnalysisPro
 
 ## 2.6 Mrta.BasePar.Log.COSL
 
-本命名空间定义中海油服（COSL）CFF 数据解析模块的界面参数与配置模型，与 `SLB_DlisParse` 保持相同组织方式。当前界面无独立处理参数，模型保存源文件、输出格式、工区文件、曲线 / 参数选择与回波分组，后续可直接扩展解释参数而无需改配置流名称。本命名空间不引用 `BaseIO`，避免跨层依赖。
+本命名空间定义中海油服（COSL）的模块参数与配置模型：`COSL_CFFParse` 为 CFF 数据解析模块配置（源文件、输出格式、工区文件、曲线 / 参数选择与回波分组），`COSL_EchoPro` 为回波生成模块配置（输入输出曲线前缀、TE / TW、相位 / 叠加 / 刻度 / 温校 / 增益校正、时深参数），均继承 `ObservableObject`、用 `Newtonsoft.Json` 序列化为 Flow 写入工区。本命名空间不引用 `BaseIO`，避免跨层依赖。
 
 ### 2.6.1 类列表
 
@@ -839,6 +843,10 @@ Console.WriteLine(T2AnalysisPro.FlowName); // T2AnalysisPro
 | :--- | :--- | :--- |
 | `COSL_CFFParse` | CFF 数据解析模块配置（Flow `COSL_CFFParse`） | 14 |
 | `COSL_CFFParseEchoGroup` | 回波分组信息，字段口径与 `CffEchoInfo` 一致 | 8 |
+| `COSL_EchoPro` | COSL 回波生成模块配置（Flow `COSL_EchoPro`，40+ 属性与常量） | 40+ |
+| `EchoParaGroup` | 编组参数项（组名 / NoE / TE / TW / 角色 / 因子） | 6 |
+| `EchoRoleCOSL` | 编组角色枚举（None / A / B / C / D / P / F） | 7 |
+| `EchoGroupSetting` | 单个物理回波组的编组设置（ObservableObject） | 12 |
 
 ### 2.6.2 类之间的调用关系
 
@@ -847,6 +855,8 @@ graph LR
     CP["COSL_CFFParse"] --> CPEG["COSL_CFFParseEchoGroup"]
     CP --> OC["Mrta.BaseCommon.ObservableObject"]
     CPEG --> OC
+    CEP["COSL_EchoPro"] --> OC
+    CEP --> OCAL["Mrta.BaseAL.Logging.COSL（成形算法消费）"]
 ```
 
 图：Log.COSL 命名空间类型关系图
@@ -891,6 +901,36 @@ string json = cfg.Save();
 var restored = COSL_CFFParse.LoadFromJson(json);
 Console.WriteLine(restored.EchoGroups.Count); // 1
 ```
+
+**`COSL_EchoPro`（类，public）**
+
+`public class COSL_EchoPro : ObservableObject`，源码 `Log/COSL/COSL_EchoPro.cs`。承载 COSL EMRT 回波生成模块的全部界面参数，属性 setter 用 `SetField<T>` 通知，序列化为 Flow `COSL_EchoPro` 写入工区，供 `BaseAL` 成形算法消费。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FlowName` 等 8 个常量 | `const string` | public | Flow 名 `COSL_EchoPro`、`SpectEchoTime`、`EchoPara` 及 ES / EN / PHAS / ECHOX / ECHOY 前缀 | 无 | `string` | 无 |
+| 输入 / 输出曲线 | `WorkspaceFile` / `InputEchoPrefix` / `OutputEchoPrefix` / `InputPhaseCurve` / `InputDepthCurve` / `InputTempCurve` / `InputRloopCurve` / `InputRloopCurve` | public | 工区文件、回波前缀、相位 / 深度 / 温度 / 增益曲线名 | 无 | `string` | 无 |
+| 采集参数 | `ObservedMode` / `StartEcho` / `EndEcho` / `FreqMatchTolerance` | public | 观测模式、起止回波序号、频率匹配容差 | 无 | `string` / `int` / `float` | 无 |
+| 校正开关 | `CalCorrect` / `TempCorrect` / `RloopCorrect` / `PowerRevise` / `IsReviseFirstEcho` | public | 刻度 / 温度 / 增益 / 功率 / 首回波修正开关 | 无 | `bool` | 无 |
+| 成形参数 | `PhaseLevel` / `EchoLevel` / `PhaseStackCountIn` / `EchoStackCountIn` / `PhaseCorrectMode` / `AbnormalLevelMax` / `NoEchoSmoothLevel` | public | 相位 / 回波分级与叠加、校正模式、异常层数、平滑级别 | 无 | `int` | 无 |
+| 时深参数 | `TimeDepthMode` / `TopDepth` / `BottomDepth` / `DepthSpacing` / `DepthOffset` / `DepthScaleFactor` | public | 时深方式、目标深度范围 / 间距 / 偏移 / 比例 | 无 | `int` / `float` | 无 |
+| 刻度 / 温校 | `TempSourceMode` / `TempCal` / `ScaleInterpMethod` / `CalibrationFile` / `AutoMatchGainCurve` | public | 温度源、温校基准、刻度插值、刻度文件、增益自动匹配 | 无 | `int` / `float` / `string` / `bool` | 无 |
+| 工厂 | `CreateDefault` | `static` public | 创建默认配置 | 无 | `COSL_EchoPro` | 无 |
+
+```csharp
+// 创建 COSL 回波生成默认配置并写入工区 Flow / Create default COSL echo config
+using Mrta.BasePar.Log.COSL;
+
+var cfg = COSL_EchoPro.CreateDefault();
+cfg.ObservedMode = "PPOIL";
+cfg.TempCorrect = true;
+cfg.RloopCorrect = true;
+string json = cfg.Save(); // 继承 ObservableObject 的序列化入口
+COSL_EchoPro restored = COSL_EchoPro.LoadFromJson(json);
+Console.WriteLine(restored.FlowName); // COSL_EchoPro
+```
+
+`EchoGroupSetting` 描述单个物理回波组的标准组号、名称、NoE、TE / TW / 频率、编组角色（`EchoRoleCOSL`）与乘法因子；同角色多组按各自因子加权合成一条标准回波，F 组由 A − B 派生。`EchoParaGroup` 是写入 `EchoPara` Flow 的编组参数项，供下游反演取组参数。
 
 <div style="page-break-after: always;"></div>
 
@@ -946,3 +986,4 @@ Console.WriteLine(restored.EchoGroups.Count); // 1
 | 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.1 / 3 / 4 | 工程由占位改为实际实现：新增 Echo / Inversion / Log.SLB 三个命名空间的全部类型与成员说明；目标框架更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `Newtonsoft.Json`；测试记录追加反演探针项 | `Echo/*.cs`、`Inversion/*.cs`、`Log/SLB/*.cs`、`BasePar.csproj` |
 | 2026-12-13 | 目录 / 2.1 / 2.2 / 2.3 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格；2 章按三个命名空间分节，每节含类列表 / 调用关系图 / 使用说明；成员表统一为七列并逐类型配可独立运行示例 | `Readme-Mrta.BasePar-2026.12.05.md` |
 | 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.4 / 2.5 / 2.6 / 4 | 新增 Analysis / Log / Log.COSL 三命名空间说明：封面源码数更新为 17 文件 / 6 命名空间 / 27 类型；项目清单、调用图、调用链补对应节点；新增 2.4（T2 分析参数 + 3 枚举）、2.5（T2InversionPro / T2AnalysisPro / 工厂）、2.6（COSL_CFFParse 配置类）三章；测试记录补 CFF 参数类项 | `Analysis/T2AnalysisPars.cs`、`Log/T2InversionPro.cs`、`Log/T2AnalysisPro.cs`、`Log/COSL/COSL_CFFParse.cs` |
+| 2026-12-15 | 封面 / 2.2 / 2.6 | 全量核对 md 与源码：封面源码数更正为 18 文件 / 6 命名空间 / 32 类型；2.2 更新 `UserPars_NMR1D_Invresion_log` 默认口径（Alfa=0.6、按组 AlfaA/P/F、AlfaManualMode=true、自由边界）并补 4 个属性成员；2.6 新增 `COSL_EchoPro` 回波生成参数类及 `EchoParaGroup` / `EchoRoleCOSL` / `EchoGroupSetting` 三个辅助类型说明，命名空间概述与调用图同步更新 | `Inversion/UserPars_NMR1D_Invresion_log.cs`、`Log/COSL/COSL_EchoPro.cs` |

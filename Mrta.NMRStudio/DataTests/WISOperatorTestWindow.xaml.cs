@@ -1,6 +1,6 @@
 ﻿using Microsoft.Win32;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 using OxyPlot;
 using System;
 using System.Collections.Generic;

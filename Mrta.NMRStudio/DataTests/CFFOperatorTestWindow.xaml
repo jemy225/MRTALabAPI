@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="CFF 只读解析测试（曲线 / 回波 / 转 MRTA）"
         Height="920" Width="1380" MinHeight="720" MinWidth="1120"
-        Background="#F3F9F8"
+        Background="#F4F6F9"
         WindowStartupLocation="CenterOwner" Closing="Window_Closing">
     <Window.Resources>
         <Style x:Key="LabelStyle" TargetType="TextBlock">
@@ -18,12 +18,12 @@
             <Setter Property="TextAlignment" Value="Right" />
             <Setter Property="Margin" Value="0,2,8,2" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="HintStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="4,2,4,2" />
-            <Setter Property="Foreground" Value="#6B8A85" />
+            <Setter Property="Foreground" Value="#718096" />
             <Setter Property="FontSize" Value="11" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
@@ -31,14 +31,14 @@
             <Setter Property="Width" Value="200" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="InputStyle" TargetType="TextBox">
             <Setter Property="Width" Value="84" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="ButtonStyle" TargetType="Button">
@@ -46,8 +46,8 @@
             <Setter Property="Padding" Value="10,4" />
             <Setter Property="MinWidth" Value="72" />
             <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#9CCFC5" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="StatusStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Consolas" />
@@ -55,7 +55,7 @@
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="4,2,4,2" />
-            <Setter Property="Foreground" Value="#2E9E8F" />
+            <Setter Property="Foreground" Value="#2E9E5B" />
         </Style>
     </Window.Resources>
 
@@ -121,7 +121,7 @@
             </GroupBox>
             <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                           ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
-                          Background="#FFD6DBE1" ShowsPreview="False" />
+                          Background="#E4E9F0" ShowsPreview="False" />
 
             <!-- 图形与控制 / Plot and controls（按 ADI 测试 UI） -->
             <Grid Grid.Column="2" Margin="4,0,0,0">
@@ -144,7 +144,7 @@
                     <Button x:Name="BtnApplySlice" Content="应用切片" Style="{StaticResource ButtonStyle}" Click="BtnApplySlice_Click" />
                     <CheckBox x:Name="ChkShowMarkers" Content="显示数据点" IsChecked="True" Margin="8,4" />
                 </WrapPanel>
-                <Border Grid.Row="1" BorderBrush="#FF9BA3AD" BorderThickness="1" Background="White" ClipToBounds="True">
+                <Border Grid.Row="1" BorderBrush="#C9D3E0" BorderThickness="1" Background="White" ClipToBounds="True">
                     <oxy:PlotView x:Name="CurvePlotView" />
                 </Border>
                 <TextBlock Grid.Row="2" x:Name="CurveSummary" Style="{StaticResource StatusStyle}"
@@ -155,7 +155,7 @@
 
             <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                           ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
-                          Background="#FFD6DBE1" ShowsPreview="False" />
+                          Background="#E4E9F0" ShowsPreview="False" />
 
             <!-- 回波组 + 数值表 / Echo groups + values -->
             <Grid Grid.Column="4" Margin="4,0,0,0">
@@ -186,7 +186,7 @@
                                    Style="{StaticResource HintStyle}" />
                         <DataGrid Grid.Row="1" x:Name="ValueDataGrid" Margin="0,4,0,0"
                                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
-                                  IsReadOnly="True" AlternatingRowBackground="#FFF5F7FA"
+                                  IsReadOnly="True" AlternatingRowBackground="#F4F6F9"
                                   GridLinesVisibility="All" FontSize="11">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Index" Binding="{Binding Index}" Width="Auto" MinWidth="62" />
@@ -204,7 +204,7 @@
         <GroupBox Grid.Row="2" Header="操作日志 / Log" Padding="6,4" Margin="0,8,0,0">
             <TextBox x:Name="LogTextBox" IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
                      HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11"
-                     TextWrapping="NoWrap" Background="#FBFEFD" />
+                     TextWrapping="NoWrap" Background="#F4F6F9" />
         </GroupBox>
     </Grid>
 </Window>

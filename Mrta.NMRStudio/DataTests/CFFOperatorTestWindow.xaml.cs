@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_CFF;
+using Mrta.BaseIO.Log.Format_CFF;
 using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;

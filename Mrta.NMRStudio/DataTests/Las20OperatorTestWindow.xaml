@@ -4,18 +4,18 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:oxy="http://oxyplot.org/wpf"
         Title="LAS 2.0 读写器全功能测试" Height="820" Width="1280" MinHeight="620" MinWidth="1000"
-        Background="#F3F9F8">
+        Background="#F4F6F9">
     <Window.Resources>
         <!-- 清新配色：统一按钮风格 -->
         <Style TargetType="Button">
             <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#9CCFC5" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
             <Setter Property="Padding" Value="10,4" />
         </Style>
         <Style x:Key="HelperTextStyle" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Foreground" Value="#6B8A85" />
+            <Setter Property="Foreground" Value="#718096" />
             <Setter Property="FontSize" Value="11" />
         </Style>
     </Window.Resources>

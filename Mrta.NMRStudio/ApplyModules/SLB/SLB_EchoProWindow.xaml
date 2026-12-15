@@ -26,7 +26,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="100"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="工区文件" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Column="0" Text="工区文件" VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Column="1" x:Name="WorkspaceFileTextBox" Margin="4,3"
                                          IsReadOnly="True" ToolTip="MRTA 工区文件，需含 SLB_DlisParse 配置流"
                                          Text="{Binding WorkspaceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
@@ -48,23 +48,23 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="同相分量 R" VerticalAlignment="Center"
-                                           Foreground="#3F5F5A" ToolTip="同相回波分量曲线，默认 ECHO_AMP_R"/>
+                                           Foreground="#1B3A6B" ToolTip="同相回波分量曲线，默认 ECHO_AMP_R"/>
                                 <TextBox Grid.Row="0" Grid.Column="1" x:Name="InputEchoRTextBox" Margin="4,3"
-                                         IsReadOnly="True" Background="#FAFCFB"
+                                         IsReadOnly="True" Background="#F4F6F9"
                                          Text="{Binding InputEchoR, Mode=OneWay}"/>
                                 <Button Grid.Row="0" Grid.Column="2" x:Name="RedirectEchoRButton" Content="重定向..."
                                         Margin="4,3" Click="RedirectCurveButton_Click" Tag="EchoR"/>
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="正交分量 X" VerticalAlignment="Center"
-                                           Foreground="#3F5F5A" ToolTip="正交回波分量曲线，默认 ECHO_AMP_X"/>
+                                           Foreground="#1B3A6B" ToolTip="正交回波分量曲线，默认 ECHO_AMP_X"/>
                                 <TextBox Grid.Row="1" Grid.Column="1" x:Name="InputEchoXTextBox" Margin="4,3"
-                                         IsReadOnly="True" Background="#FAFCFB"
+                                         IsReadOnly="True" Background="#F4F6F9"
                                          Text="{Binding InputEchoX, Mode=OneWay}"/>
                                 <Button Grid.Row="1" Grid.Column="2" x:Name="RedirectEchoXButton" Content="重定向..."
                                         Margin="4,3" Click="RedirectCurveButton_Click" Tag="EchoX"/>
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="孔隙度刻度" VerticalAlignment="Center"
-                                           Foreground="#3F5F5A" ToolTip="孔隙度刻度曲线，默认 CMR_PHI_CONV"/>
+                                           Foreground="#1B3A6B" ToolTip="孔隙度刻度曲线，默认 CMR_PHI_CONV"/>
                                 <TextBox Grid.Row="2" Grid.Column="1" x:Name="InputPhiConvTextBox" Margin="4,3"
-                                         IsReadOnly="True" Background="#FAFCFB"
+                                         IsReadOnly="True" Background="#F4F6F9"
                                          Text="{Binding InputPhiConv, Mode=OneWay}"/>
                                 <Button Grid.Row="2" Grid.Column="2" x:Name="RedirectPhiConvButton" Content="重定向..."
                                         Margin="4,3" Click="RedirectCurveButton_Click" Tag="PhiConv"/>
@@ -84,23 +84,23 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="相位角模式" VerticalAlignment="Center"
-                                           Foreground="#3F5F5A" ToolTip="一套=全组共用 PHAD；组间独立=每组 PHAD01、PHAD02…"/>
+                                           Foreground="#1B3A6B" ToolTip="一套=全组共用 PHAD；组间独立=每组 PHAD01、PHAD02…"/>
                                 <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PhaseModeComboBox" Margin="4,3"
                                           SelectedIndex="0" SelectionChanged="PhaseModeComboBox_SelectionChanged">
                                     <ComboBoxItem Content="一套相位角（PHAD）"/>
                                     <ComboBoxItem Content="组间相互独立（PHAD01…）"/>
                                 </ComboBox>
-                                <TextBlock Grid.Column="2" Margin="8,3" VerticalAlignment="Center" Foreground="#9BB7B1"
+                                <TextBlock Grid.Column="2" Margin="8,3" VerticalAlignment="Center" Foreground="#E4E9F0"
                                            Text="默认一套：同一深度全组共用一套相位角"/>
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="输出回波" VerticalAlignment="Center"
-                                           Foreground="#3F5F5A"/>
+                                           Foreground="#1B3A6B"/>
                                 <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="EchoOutputHintTextBlock" Margin="4,3"
-                                           VerticalAlignment="Center" Foreground="#6B8A85" TextWrapping="Wrap"
+                                           VerticalAlignment="Center" Foreground="#718096" TextWrapping="Wrap"
                                            Text="每组一条 ECHO01、ECHO02…；A/B/C/D/P 按编组生成，A+B 派生 ECHOF"/>
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="输出相位角" VerticalAlignment="Center"
-                                           Foreground="#3F5F5A"/>
+                                           Foreground="#1B3A6B"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" x:Name="PhaseOutputHintTextBlock"
-                                           Margin="4,3" VerticalAlignment="Center" Foreground="#6B8A85" TextWrapping="Wrap"
+                                           Margin="4,3" VerticalAlignment="Center" Foreground="#718096" TextWrapping="Wrap"
                                            Text="PHAD"/>
                             </Grid>
                         </GroupBox>
@@ -138,19 +138,19 @@
                             </Grid>
                         </GroupBox>
 
-                        <GroupBox Header="回波附加刻度系数" Margin="0,14,0,0" Foreground="#3F5F5A">
+                        <GroupBox Header="回波附加刻度系数" Margin="0,14,0,0" Foreground="#1B3A6B">
                             <Grid Margin="6,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="150"/>
                                     <ColumnDefinition Width="140"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="刻度因子 Conv" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Column="0" Text="刻度因子 Conv" VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Column="1" x:Name="ConvTextBox" Margin="4,3"
                                          ToolTip="回波到孔隙度的刻度因子，默认 100（小数转百分）"
                                          Text="{Binding EchoFactor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Grid.Column="2" Margin="8,3" VerticalAlignment="Center"
-                                           Foreground="#9BB7B1" Text="默认 100：把小数刻度转为百分刻度"/>
+                                           Foreground="#E4E9F0" Text="默认 100：把小数刻度转为百分刻度"/>
                             </Grid>
                         </GroupBox>
 
@@ -165,10 +165,10 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="起始回波号" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="起始回波号" VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Row="0" Grid.Column="1" x:Name="StartEchoTextBox" Margin="4,3"
                                          Text="{Binding StartEcho, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="终止回波号" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="终止回波号" VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Row="1" Grid.Column="1" x:Name="EndEchoTextBox" Margin="4,3"
                                          Text="{Binding EndEcho, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             </Grid>
@@ -185,7 +185,7 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="相位角叠加" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="相位角叠加" VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PhaseLevelComboBox" Margin="4,3"
                                           SelectedValuePath="Tag"
                                           SelectedValue="{Binding PhaseLevel, Mode=TwoWay}">
@@ -194,7 +194,7 @@
                                     <ComboBoxItem Content="高" Tag="3"/>
                                     <ComboBoxItem Content="超高" Tag="4"/>
                                 </ComboBox>
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="回波叠加" VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="回波叠加" VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <ComboBox Grid.Row="1" Grid.Column="1" x:Name="EchoLevelComboBox" Margin="4,3"
                                           SelectedValuePath="Tag"
                                           SelectedValue="{Binding EchoLevel, Mode=TwoWay}">
@@ -207,7 +207,7 @@
                         </GroupBox>
 
                         <TextBlock x:Name="StatusTextBlock" Margin="4,14,4,0" TextWrapping="Wrap"
-                                   Foreground="#B05A5A" Text="尚未加载工区。"/>
+                                   Foreground="#E83B2E" Text="尚未加载工区。"/>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -230,7 +230,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" x:Name="BottomStatusTextBlock" Margin="4,0" VerticalAlignment="Center"
-                       Foreground="#6B8A85" TextWrapping="Wrap" Text="加载工区后自动解析采集参数（NWT/NECH_V/PT_V/TCP_V）。"/>
+                       Foreground="#718096" TextWrapping="Wrap" Text="加载工区后自动解析采集参数（NWT/NECH_V/PT_V/TCP_V）。"/>
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button x:Name="ExecuteButton" Content="执行" Width="92" Click="ExecuteButton_Click"
                         ToolTip="解析采集参数并保存界面参数到工区"/>

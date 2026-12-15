@@ -6,11 +6,12 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
+using Mrta.BaseAL.Logging.COSL;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_CFF;
-using Mrta.BaseIO.Format_DLIS;
-using Mrta.BaseIO.Format_MRTA;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_CFF;
+using Mrta.BaseIO.Log.Format_DLIS;
+using Mrta.BaseIO.MRTAIO;
+using Mrta.BaseIO.Log.Format_WIS;
 using Mrta.BasePar.Log.COSL;
 using Mrta.NMRStudio.ApplyModules.SLB;
 
@@ -25,6 +26,7 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
     /// <remarks>
     /// 2026-12-13 按 SLB 原始数据解析界面重写：三页结构 + CurveParamView / HelpView 公共控件，
     /// 数据模型改用 SlbCurveRow / SlbParamRow，保留 CFF 扫描与写入业务逻辑。
+    /// 2026-12-14 曲线默认勾选改为白名单（COSL_CFFParse.IsDefaultCurve），曲线页加「仅必选曲线 / 全选曲线」按钮。
     /// 绘图遵循项目约定：深度为纵轴（Y，向下增大），数值为横轴（X）；测井空值 -9999 / -9999.9 跳过。
     /// </remarks>
     public partial class COSL_CFFParseWindow : Window
@@ -35,10 +37,16 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
 
         private COSL_CFFParse _Config = COSL_CFFParse.CreateDefault();
         private CFFOperator? _operator;
+        /// <summary>工区文件位置是否由用户手工指定；手工指定后只改扩展名，不再按原始数据文件重新推导。</summary>
+        private bool _WorkspaceFileEdited;
 
         public COSL_CFFParseWindow()
         {
             InitializeComponent();
+            // 观测模式下拉：内置 13 种模式 + 空项（未识别 / 不强行指定）。
+            List<string> modes = new List<string> { string.Empty };
+            modes.AddRange(COSL_ParseMode.GetAllModes());
+            ObservedModeComboBox.ItemsSource = modes;
             DataContext = _Config;
             // 数据访问委托：数据解析窗口的数据源是原始 CFF 文件。
             CurveParamView.ValueReader = ReadCffCurveValue;
@@ -82,11 +90,12 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
             if (dlg.ShowDialog() != true) return;
 
             _Config.SourceFile = dlg.FileName;
+            _WorkspaceFileEdited = false;
             UpdateWorkspacePath();
             ScanSource();
         }
 
-        /// <summary>切换输出格式时，自动把工区文件名改为对应扩展名。</summary>
+        /// <summary>切换输出格式时：未手工编辑过则按原始数据文件推导；已编辑则只改扩展名。</summary>
         private void OutputFormatComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (OutputFormatComboBox.SelectedValue is string ext && !string.IsNullOrWhiteSpace(ext))
@@ -94,13 +103,34 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
             UpdateWorkspacePath();
         }
 
-        /// <summary>工区文件 = 原始数据文件同目录同名，仅扩展名改为输出格式。</summary>
+        /// <summary>
+        /// 工区文件位置：用户手工指定时保留其路径/文件名，仅按输出格式补全扩展名；
+        /// 否则按原始数据文件同目录同名，仅扩展名改为输出格式。
+        /// </summary>
         private void UpdateWorkspacePath()
         {
-            string source = _Config.SourceFile;
-            if (string.IsNullOrWhiteSpace(source)) return;
             string ext = string.IsNullOrWhiteSpace(_Config.OutputFormat) ? "mrta" : _Config.OutputFormat;
-            _Config.WorkspaceFile = Path.ChangeExtension(source, "." + ext);
+            string basePath = _WorkspaceFileEdited ? _Config.WorkspaceFile : _Config.SourceFile;
+            if (string.IsNullOrWhiteSpace(basePath)) return;
+            basePath = basePath.Trim();
+            string target = Path.ChangeExtension(basePath, "." + ext);
+            if (!string.Equals(target, _Config.WorkspaceFile, StringComparison.OrdinalIgnoreCase))
+                _Config.WorkspaceFile = target;
+        }
+
+        /// <summary>
+        /// 工区文件位置失去焦点：视为手工指定，按输出格式自动补上扩展名。
+        /// 用 dispatched callback 让绑定先写回文本，再规范化路径。
+        /// </summary>
+        private void WorkspaceFileTextBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            string text = WorkspaceFileTextBox.Text ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(text)) return;
+            _WorkspaceFileEdited = true;
+            string ext = string.IsNullOrWhiteSpace(_Config.OutputFormat) ? "mrta" : _Config.OutputFormat;
+            string normalized = Path.ChangeExtension(text.Trim(), "." + ext);
+            if (!string.Equals(normalized, _Config.WorkspaceFile, StringComparison.Ordinal))
+                _Config.WorkspaceFile = normalized;
         }
 
         /// <summary>扫描源 CFF：填充曲线表与回波组参数表，并更新状态。</summary>
@@ -141,7 +171,9 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
                     LoggingDataType type = types.TryGetValue(name, out LoggingDataType t) ? t : LoggingDataType.Curve;
                     CurveRows.Add(new SlbCurveRow
                     {
-                        IsSelected = true,
+                        // 与 SLB 数据解析一致：沿用配置中已选曲线，否则按白名单默认勾选必需曲线。
+                        IsSelected = _Config.Curves.Contains(c.Name, StringComparer.OrdinalIgnoreCase)
+                            || COSL_CFFParse.IsDefaultCurve(c.Name),
                         No = ++no,
                         Name = c.Name,
                         OutputName = c.Name,
@@ -168,6 +200,7 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
                     Name = CFFOperator.EchoGroupsFlowName
                 });
                 SyncConfigFromUi(op);
+                DetectAndStoreMode(op);
                 AddOrUpdateConfigParamRow(_Config.Save());
                 CurveParamView.RefreshViews();
 
@@ -175,10 +208,6 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
                 CurveParamView.ScanStatus = string.Format(
                     "已扫描：{0} 条曲线（勾选 {1}）/ {2} 个参数；{3} 组回波；工区：{4}",
                     CurveRows.Count, selectedCurves, ParamRows.Count, op.EchoGroups.Count, _Config.WorkspaceFile);
-                DetectModeResultTextBlock.Text = string.Format(
-                    "识别结果：中海油服 CFF，{0} 条曲线、{1} 组回波，深度单位 {2}",
-                    CurveRows.Count, op.EchoGroups.Count,
-                    CurveRows.FirstOrDefault()?.Source?.DepthUnit ?? "以曲线头为准");
 
                 foreach (string line in op.Log.Take(30)) Log(line);
                 SetStatus($"已扫描：{CurveRows.Count} 条曲线，{op.EchoGroups.Count} 组回波");
@@ -193,6 +222,39 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
             {
                 Cursor = null;
             }
+        }
+
+        /// <summary>快捷选择：只勾选 COSL 后续处理必需的曲线（白名单），参数表不动。</summary>
+        private void SelectRequiredCurvesButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (CurveRows.Count == 0)
+            {
+                CurveParamView.ScanStatus = "曲线列表为空，请先扫描 CFF 文件";
+                return;
+            }
+            foreach (SlbCurveRow row in CurveRows)
+                row.IsSelected = COSL_CFFParse.IsDefaultCurve(row.Name);
+            CurveParamView.RefreshViews();
+            SyncConfigFromUi();
+            int count = CurveRows.Count(r => r.IsSelected);
+            CurveParamView.ScanStatus = "已按白名单勾选 " + count + " 条必需曲线（共 "
+                + CurveRows.Count + " 条）";
+            Log("快捷选择：仅勾选必需曲线 " + count + " 条");
+        }
+
+        /// <summary>快捷选择：全选曲线（参数表不动）。</summary>
+        private void SelectAllCurvesButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (CurveRows.Count == 0)
+            {
+                CurveParamView.ScanStatus = "曲线列表为空，请先扫描 CFF 文件";
+                return;
+            }
+            foreach (SlbCurveRow row in CurveRows) row.IsSelected = true;
+            CurveParamView.RefreshViews();
+            SyncConfigFromUi();
+            CurveParamView.ScanStatus = "已全选 " + CurveRows.Count + " 条曲线";
+            Log("快捷选择：全选曲线 " + CurveRows.Count + " 条");
         }
 
         /// <summary>加载工区文件：按输出格式选择算子，读取配置 Flow 判定是否正常工区。</summary>
@@ -234,6 +296,7 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
                 ApplyConfig(LoadConfigFromFlow(json));
                 AddOrUpdateConfigParamRow(json);
                 _Config.WorkspaceFile = path;
+                _WorkspaceFileEdited = true;
                 Log("已从配置流 " + ConfigFlowName + " 恢复参数（回波组 " + _Config.EchoGroups.Count + " 组）");
                 CurveParamView.ScanStatus = "已识别为正常工区并恢复参数：" + path;
                 if (!string.IsNullOrWhiteSpace(_Config.SourceFile) && File.Exists(_Config.SourceFile))
@@ -373,12 +436,61 @@ namespace Mrta.NMRStudio.ApplyModules.COSL
             return config;
         }
 
+        /// <summary>
+        /// 扫描完成后自动识别观测模式，写入配置对象并刷新界面显示。
+        /// 识别参数取自 CFF 实际回波组；命中的模式写入 ObservedMode 供人工确认。
+        /// </summary>
+        private void DetectAndStoreMode(CFFOperator op)
+        {
+            List<COSL_ParseMode.EchoGroupPars> pars = op.EchoGroups
+                .Select(g => new COSL_ParseMode.EchoGroupPars(g.Te, g.Tw, g.Frequency, g.NoE))
+                .ToList();
+            COSL_ParseMode.DetectResult result = COSL_ParseMode.Detect(pars);
+
+            _Config.ObservedMode = result.Mode;
+            _Config.ObservedModeDetail = result.Detail;
+            _Config.ObservedModeGroupCount = result.ValidGroupCount;
+            _Config.ObservedModeFrequencyCount = result.FrequencyCount;
+            _Config.ObservedModeCandidates.Clear();
+            foreach (string candidate in result.Candidates)
+                _Config.ObservedModeCandidates.Add(candidate);
+
+            ObservedModeDetailTextBlock.Text = string.IsNullOrEmpty(result.Detail)
+                ? "模式识别摘要：无有效回波组"
+                : "模式识别摘要：" + result.Detail;
+
+            if (result.IsMatched)
+            {
+                DetectModeResultTextBlock.Text = string.Format("识别结果：{0}（{1}）",
+                    result.Mode, COSL_ParseMode.GetTitle(result.Mode));
+                Log(string.Format("观测模式自动识别：{0}（{1}）", result.Mode,
+                    COSL_ParseMode.GetTitle(result.Mode)));
+            }
+            else if (result.Candidates.Count > 0)
+            {
+                DetectModeResultTextBlock.Text = "识别结果：未严格命中，候选 " +
+                    string.Join(" / ", result.Candidates) + "，请人工确认";
+                Log("观测模式自动识别：未严格命中，候选 " + string.Join(" / ", result.Candidates));
+            }
+            else
+            {
+                DetectModeResultTextBlock.Text = "识别结果：无法判定（回波组 TE / TW / FREQ 无效）";
+                Log("观测模式自动识别：无法判定，回波组 TE / TW / FREQ 为空值");
+            }
+        }
+
         /// <summary>替换配置对象并重设 DataContext；绑定负责把属性刷新到界面。</summary>
         private void ApplyConfig(COSL_CFFParse config)
         {
             _Config = config ?? COSL_CFFParse.CreateDefault();
             DataContext = _Config;
-            DetectModeResultTextBlock.Text = "识别结果：待扫描后判定";
+            DetectModeResultTextBlock.Text = string.IsNullOrEmpty(_Config.ObservedMode)
+                ? "识别结果：待扫描后判定"
+                : "识别结果：" + _Config.ObservedMode +
+                  "（" + COSL_ParseMode.GetTitle(_Config.ObservedMode) + "，从工区恢复）";
+            ObservedModeDetailTextBlock.Text = string.IsNullOrEmpty(_Config.ObservedModeDetail)
+                ? "模式识别摘要：待扫描后生成"
+                : "模式识别摘要：" + _Config.ObservedModeDetail;
         }
 
         /// <summary>

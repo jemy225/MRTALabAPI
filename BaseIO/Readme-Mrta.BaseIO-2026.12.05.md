@@ -15,9 +15,9 @@
 | 根命名空间 | `Mrta.BaseIO` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 45 个源文件 / 8 个命名空间 |
+| 源码范围 | 48 个源文件 / 9 个命名空间 |
 
-本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。新增的 `Format_ADI`（ADI 只读格式）与 `Format_MRTA`（MRTA 自有格式）分别有独立说明：`ADI_完成说明.md` 与 `Format_MRTA/Readme-Mrta.BaseIO.Format_MRTA-2026.12.11.md`。`Format_CFF`（中海油服 CFF 只读格式）在本文 2.6 节说明。
+本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。`Format_ADI`（ADI 只读格式）独立说明见 `ADI_完成说明.md`；`MRTAIO`（通用核磁格式与多实验读写）独立说明见 `MRTAIO/Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md`；`Lab.NIUMAG`（纽迈 pea 一维实验数据）独立说明见 `Lab/NIUMAG/Readme-Mrta.BaseIO.Lab.NIUMAG-2026.12.16.md`。`Format_CFF`（中海油服 CFF 只读格式）在本文 2.6 节说明。
 
 <div style="page-break-after: always;"></div>
 
@@ -33,10 +33,10 @@
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">7</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseiobase" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseIO.Base</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">7</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseiotools" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseIO.Tools</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseioformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">16</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseioformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseioformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseioformat_cff" style="color: inherit; text-decoration: none;">2.6 Mrta.BaseIO.Format_CFF</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">38</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseiologformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Log.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">16</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseiologformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Log.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseiologformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Log.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseiologformat_cff" style="color: inherit; text-decoration: none;">2.6 Mrta.BaseIO.Log.Format_CFF</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">38</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
@@ -83,7 +83,7 @@ graph LR
         DUC["DepthUnitConverter"]
     end
 
-    subgraph WIS["Mrta.BaseIO.Format_WIS"]
+    subgraph WIS["Mrta.BaseIO.Log.Format_WIS"]
         WISOperator["WISOperator"]
         WisCurve["WisCurve"]
         WisHeader["WisHeader"]
@@ -92,7 +92,7 @@ graph LR
         WisObject["WisDataObject"]
     end
 
-    subgraph LAS["Mrta.BaseIO.Format_LAS"]
+    subgraph LAS["Mrta.BaseIO.Log.Format_LAS"]
         Las20Operator["Las20Operator"]
         CommonMethod["CommonMethod"]
         CurveInfo["CurveInfo"]
@@ -101,7 +101,7 @@ graph LR
         LasCurve["LasCurve"]
     end
 
-    subgraph DLIS["Mrta.BaseIO.Format_DLIS"]
+    subgraph DLIS["Mrta.BaseIO.Log.Format_DLIS"]
         DLISOperator["DLISOperator"]
         DlisCurve["DlisCurve"]
         DlisChannelInfo["DlisChannelInfo"]
@@ -111,21 +111,21 @@ graph LR
         DlisLogicalRecords["DlisLogicalRecords"]
     end
 
-    subgraph ADI["Mrta.BaseIO.Format_ADI"]
+    subgraph ADI["Mrta.BaseIO.Log.Format_ADI"]
         ADIOperator["ADIOperator"]
         AdiReader["AdiReader"]
         AdiHeader["AdiHeader"]
         AdiDataset["AdiDataset"]
     end
 
-    subgraph MRTA["Mrta.BaseIO.Format_MRTA"]
+    subgraph MRTA["Mrta.BaseIO.MRTAIO"]
         MRTAOperator["MRTAOperator"]
         MrtaModels["MrtaModels"]
         MrtaFileFormat["MrtaFileFormat"]
         MrtaCrc32["MrtaCrc32"]
     end
 
-    subgraph CFF["Mrta.BaseIO.Format_CFF"]
+    subgraph CFF["Mrta.BaseIO.Log.Format_CFF"]
         CFFOperator["CFFOperator"]
         CffReader["CffReader"]
         CffCurve["CffCurve"]
@@ -457,7 +457,7 @@ CurveConsistencyResult result = curve.ValidateConsistency();
 
 ```csharp
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
 LoggingDataOperationResult opened = op.OpenFile("demo.wis", "mrtalab2020");
@@ -631,7 +631,7 @@ float metres = DepthUnitConverter.ToMeters(14757.03f, "ft");   // ≈ 4497.94
 float factor = DepthUnitConverter.Factor("0.1 in");            // 0.00254
 ```
 
-## 2.3 Mrta.BaseIO.Format_WIS
+## 2.3 Mrta.BaseIO.Log.Format_WIS
 
 ### 2.3.1 类列表
 
@@ -736,7 +736,7 @@ graph LR
 
 ```csharp
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
 LoggingDataOperationResult opened = op.OpenFile("demo.wis", "mrtalab2020");
@@ -750,7 +750,7 @@ if (opened.IsSuccess)
 
 ```csharp
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
 LoggingDataOperationResult created = op.CreateFile("new.wis", "mrtalab2020");
@@ -779,7 +779,7 @@ if (created.IsSuccess)
 | `Reserved` | `char[]` get/set | public | 保留字符 | 无 | `char[]` | 无 |
 
 ```csharp
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 
 WisHeader header = new WisHeader();
 short block = header.BlockLength;
@@ -803,7 +803,7 @@ short block = header.BlockLength;
 `DimInfo` 与 `CopyFrom` 为 internal，外部不可调用。
 
 ```csharp
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 
 WisCurve curve = new WisCurve();
 curve.Name = "GR";
@@ -895,7 +895,7 @@ curve.Unit = "GAPI";
 // string text = OG_DZLJ_OIL.油砂.ToString();
 ```
 
-## 2.4 Mrta.BaseIO.Format_LAS
+## 2.4 Mrta.BaseIO.Log.Format_LAS
 
 ### 2.4.1 类列表
 
@@ -978,7 +978,7 @@ graph LR
 
 ```csharp
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 using ILoggingDataBaseOperator op = new Las20Operator();
 LoggingDataOperationResult opened = op.OpenFile("demo.las", "mrtalab2020");
@@ -993,7 +993,7 @@ if (opened.IsSuccess)
 ```
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 Las20Operator op = new Las20Operator();
 LoggingDataOperationResult created = op.CreateFile("new.las", "mrtalab2020");
@@ -1017,7 +1017,7 @@ if (created.IsSuccess)
 | `Open` | 2 | public | 打开模式 | 无 | 枚举 | 无 |
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 OpenMode mode = OpenMode.Open;
 ```
@@ -1036,7 +1036,7 @@ OpenMode mode = OpenMode.Open;
 | `ApplyString` | 4 参 | public | 非空则赋值 | 行与 setter | `void` | 无 |
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 List<string> lines = CommonMethod.GetLasInformation(
     "demo.las", "~V", CommonMethod.SkipSign, CommonMethod.Sign);
@@ -1070,7 +1070,7 @@ float? number = CommonMethod.ParseFloat("12.5");
 公开属性均为只读 getter，setter 为 internal。`IsWrap` 为 internal 属性。
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 CurveInfo curves = new CurveInfo();
 curves.AddCurveInfo("GR", "GAPI", "自然伽马");
@@ -1098,7 +1098,7 @@ string text = curves.GetCurveInfo() + curves.GetDataValueInfo();
 属性 setter 为 internal。非 2.0 版本在解析构造中抛 `NotSupportedException`。
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 VersionInfo version = new VersionInfo("demo.las");
 bool wrap = version.IsWrap;
@@ -1142,7 +1142,7 @@ string text = version.GetVersion();
 `TemStrt`、`TemStop`、`TemStep`、`TemNull`、`TemWell`、`TemLoc`、`TemFld`、`TemProv`、`TemComp`、`TemSrvc`、`TemDate`、`TemUwi`、`TemCatename`、`TemArea`、`TemMudden`、`TemMudres`、`TemCtry`、`TemCnty` 均为输出行模板。
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 WellInfo well = new WellInfo("demo.las");
 float start = well.Strt;
@@ -1164,14 +1164,14 @@ string text = well.GetWellInfo();
 `CopyFrom` 为 internal。`ApiCode` 当前解析路径未赋值，默认空串。
 
 ```csharp
-using Mrta.BaseIO.Format_LAS;
+using Mrta.BaseIO.Log.Format_LAS;
 
 LasCurve curve = new LasCurve();
 curve.Name = "GR";
 curve.Unit = "GAPI";
 ```
 
-## 2.5 Mrta.BaseIO.Format_DLIS
+## 2.5 Mrta.BaseIO.Log.Format_DLIS
 
 本命名空间实现 RP66 V1 版 DLIS（Digital Log Interchange Standard）逻辑文件的读取与写出，覆盖存储单元标签（SUL）、可见记录（VR）、逻辑记录段头（LRSH）、显式格式化逻辑记录（EFLR）与帧数据逻辑记录（IFLR / FFLR）。文件内以对象名（OBNAME）标识 SET 与 OBJECT，以 Template 描述属性列；曲线维度来自 CHANNEL 对象的 `DIMENSION`，深度来自 FRAME 的首个索引通道。所有多字节数值按 RP66 规定使用大端字节序。
 
@@ -1276,7 +1276,7 @@ DLIS 文件读写总类。打开时按 SUL → VR → LRSH → EFLR / FFLR 顺�
 
 ```csharp
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_DLIS;
+using Mrta.BaseIO.Log.Format_DLIS;
 
 using ILoggingDataBaseOperator op = new DLISOperator();
 if (op.OpenFile("sample.dlis", "mrtalab2020").IsSuccess)
@@ -1489,7 +1489,7 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 | `Units` | `string` 字段 | public（所在类 private） | 列单位 | 无 | `string` | 无 |
 | `Values` | `List<object>?` 字段 | public（所在类 private） | 列默认值 | 无 | 列表 | 无 |
 
-## 2.6 Mrta.BaseIO.Format_CFF
+## 2.6 Mrta.BaseIO.Log.Format_CFF
 
 本命名空间实现中海油服（COSL）CFF 核磁测井原始文件的**只读**解析。CFF 以固定偏移（曲线数 @4288、数据块起点 @8192）记录全局信息，每条曲线由 1024 字节头与 `NumLev × Dimension × NumPoint` 个 float 数据块组成，头与数据交错存放。字符串字段为 GBK(936) 编码，深度按中断模式换算（0=英尺 ×0.3048、1=米、2=时间）。回波组从 ECHOX 系列曲线及 TE / TW / FREQ 参数曲线提取。所有 `Write*` 方法返回失败结果，本层不改变采样值（空值保持文件原样，下游可归一化为 -9999.9）。
 
@@ -1574,7 +1574,7 @@ graph LR
 
 **`CffReader`（类，public，实现 `IDisposable`）**
 
-底层只读解析。`Open` 后通过 `Curves` 与 `EchoGroups` 访问扫描结果，`ReadValues` 按曲线对象或名称读取采样值。
+底层只读解析。`Open` 后通过 `Curves` 与 `EchoGroups` 访问扫描结果，`ReadValues` 按曲线对象或名称读取采样值。回波组参数曲线兼容两套命名：标准仪器 `TE01/TW01/FREQ01/ECHOS01`（按两位组号），新仪器 `TEA1/TWA1/FREQA1/ECHOSA1`（从 `ECHOXA1P/N` 去掉末尾 P/N 相位标记推导后缀）；先查标准命名，未命中才回退备选后缀，标准样例行为不变。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1613,7 +1613,7 @@ graph LR
 
 ```csharp
 // CFF 只读解析并读取一维曲线值 / Read a CFF file and read a 1D curve
-using Mrta.BaseIO.Format_CFF;
+using Mrta.BaseIO.Log.Format_CFF;
 
 using var op = new CFFOperator();
 var opened = op.OpenFile(@"D:\data\raw.cff", "mrtalab2020");
@@ -1644,7 +1644,7 @@ LAS 另存流程：先 `OpenFile` → 再 `CreateFile` 指向新路径 → `SetW
 
 ```csharp
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 
 using ILoggingDataBaseOperator op = new WISOperator();
 LoggingDataOperationResult opened = op.OpenFile("demo.wis", "mrtalab2020");
@@ -1695,6 +1695,7 @@ if (opened.IsSuccess)
 | 2026-12-11 | MRTA 自有格式读写 | 通过 | 五类场景写入回读一致；CRC / 截断 / 损坏受控；0 错误编译 |
 | 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 40 个源文件 / 7 个命名空间更新封面、项目清单、调用图与调用链；框架与依赖按 csproj 更新 |
 | 2026-12-13 | CFF 只读格式解析与转换 | 通过 | 真实样例 653 曲线 / 24 回波组，组号 1~24；CFF→MRTA 653 条曲线全部写入、回读一致 |
+| 2026-12-14 | CFF 新仪器参数曲线命名兼容 | 通过 | 标准样例（PPOIL_rpt / CFF测试文件）回波组参数与识别结果不变；新仪器 T2D1F 样例由 `ECHOXA1P/N` 推导 `A1` 后缀读到 `TEA1/TWA1/FREQA1`（16 组 / 1 频 / TE 0.4,0.5），观测模式命中 T2D |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -1711,9 +1712,13 @@ if (opened.IsSuccess)
 | 2026-12-05 | 2.1 / 3.3 / 4 | 新增 `ICurve.SourceDepthUnit` 与 `ICurve.DepthUnitFactor`；三种格式读出保留原始单位字符串与到米系数；可视化表格增两列、自动化测试增断言 | `Base/ICurve.cs`、`Base/BaseCurve.cs`、`Base/ILoggingDataBaseOperator.cs`、`Format_WIS/*.cs`、`Format_LAS/*.cs`、`Format_DLIS/*.cs`、`APITest/*` |
 | 2026-12-05 | 1.2 / 2.1 / 2.2 / 3.3 | `DepthUnitConverter` 由 `Mrta.BaseIO.Base` 迁入 `Mrta.BaseIO.Tools`（与 `CurveUtil` 同属工具层），6 处引用补 `using Mrta.BaseIO.Tools;`；2.2.3 表格补可见性列 | `Tools/DepthUnitConverter.cs`、`Base/BaseCurve.cs`、`Format_WIS/WISOperator.cs`、`Format_LAS/Las20Operator.cs`、`Format_DLIS/DLISOperator.cs`、`APITest/DLISReadWriteTests.cs`、`APITest/DLISOperatorTestWindow.xaml.cs` |
 | 2026-12-05 | 3.3 / 4 | 修复 DLIS 同名 CHANNEL 对象按名整体覆盖导致 `DIMENSION` / `UNITS` / `REPRESENTATION-CODE` 丢失、波形被误判为一维曲线；改为属性级合并（标准对象优先），修正波形 `DepthSampleCount`，框架查询覆盖无 FRAME 的元数据通道；自动化测试增波形断言与可配置写测试目标 | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisCurve.cs`、`APITest/DLISReadWriteTests.cs` |
-| 2026-12-05 | 全部 | 以当前源码为准全面重建说明文档：新增 2.5 `Mrta.BaseIO.Format_DLIS` 章节、为全部属性 / 方法表格补「可见性」列、同步目录 / 项目清单 / 调用关系图 / 调用链 / 核心规范 / 测试记录；重建 PDF 生成链使 md 与 PDF 同源（文档更名为 `Readme-Mrta.BaseIO-2026.12.05.md`） | `Readme-Mrta.BaseIO-2026.12.05.md`、`Readme-Mrta.BaseIO-2026.12.05.pdf`、`DocGen/*` |
+| 2026-12-05 | 全部 | 以当前源码为准全面重建说明文档：新增 2.5 `Mrta.BaseIO.Log.Format_DLIS` 章节、为全部属性 / 方法表格补「可见性」列、同步目录 / 项目清单 / 调用关系图 / 调用链 / 核心规范 / 测试记录；重建 PDF 生成链使 md 与 PDF 同源（文档更名为 `Readme-Mrta.BaseIO-2026.12.05.md`） | `Readme-Mrta.BaseIO-2026.12.05.md`、`Readme-Mrta.BaseIO-2026.12.05.pdf`、`DocGen/*` |
 | 2026-12-05 | 1.3 / 2.5 | DLIS 写出端全面改为标准 RP66 v1 编码（CHANNEL=3 / FRAME=4、OBNAME 引用、帧号从 1 递增、偶数段长填充、SUL 最大记录长度 8192）；读取端支持多帧同名曲线（复合键 `origin/copy/name` 分离 + 重名追加 `_帧号` 后缀）、跳过帧号 < 1 的残缺行、采样值空值统一 `-9999.9` | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisChannelInfo.cs`、`Format_DLIS/DlisLogicalRecord.cs` |
 | 2026-12-11 | 封面 / 1.1 / 1.2 / 1.3 / 4 | 新增 `Format_ADI` 与 `Format_MRTA` 命名空间说明（调用图节点、调用链与测试记录）；框架由 `net10.0-windows8.0` 更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `BasePar` | `Format_ADI/*.cs`、`Format_MRTA/*.cs`、`BaseIO.csproj` |
 | 2026-12-13 | 封面 / 1.1 | 源码范围按当前 csproj 与目录更新为 40 个源文件 / 7 个命名空间，并指向 ADI、MRTA 独立说明文档 | `BaseIO.csproj` |
 | 2026-12-13 | 目录 / 更新日志 | 按新正文重新生成 PDF 并实测回填目录页码（更新日志条目由 `#5-更新日志` 修正为 `#更新日志`）；PDF 共 45 页 | `Readme-Mrta.BaseIO-2026.12.05.md` |
 | 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.6 / 4 | 新增 `Format_CFF` 只读格式说明：封面源码数更新为 45 文件 / 8 命名空间；项目清单、调用图、调用链补 CFF 节点；新增 2.6 章（5 类成员表 + 示例）；测试记录补 CFF 真实样例项 | `Format_CFF/*.cs`（`CffReader.cs`、`CFFOperator.cs`、`CffCurve.cs`、`CffHeader.cs`、`CffEchoInfo.cs`） |
+| 2026-12-14 | 2.6 / 4 | CffReader 回波组参数曲线命名兼容：标准 `TW01/TE01/FREQ01` 优先，未命中回退从 `ECHOXA1P/N` 推导的 `A1` 后缀（`TWA1/TEA1/FREQA1`）；同步修订类职责与测试记录 | `Format_CFF/CffReader.cs` |
+| 2026-12-15 | 封面 / 1.1 / 目录 / 2.3-2.6 | 6 个测井格式模块由 `BaseIO/Format_*` 迁入 `BaseIO/Log/Format_*`，命名空间统一改为 `Mrta.BaseIO.Log.Format_*`；目录锚点同步更新，MRTA 独立说明文档更名为 `Readme-Mrta.BaseIO.Log.Format_MRTA-2026.12.15.md` | `Log/Format_*.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
+| 2026-12-16 | 封面 / 1.1 | MRTA 覆盖测井、实验与井场扫描三类数据，不再是测井格式分支：由 `BaseIO/Log/Format_MRTA` 提升为 `BaseIO/MRTAIO`，命名空间改为 `Mrta.BaseIO.MRTAIO`；独立说明文档更名为 `Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md` | `MRTAIO/*.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
+| 2026-12-16 | 封面 | 源码范围按当前目录更新为 48 个源文件 / 9 个命名空间；补充 `Lab.NIUMAG`（纽迈 pea 实验数据）独立说明文档引用 | `Lab/NIUMAG/NiumagPeaIO.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |

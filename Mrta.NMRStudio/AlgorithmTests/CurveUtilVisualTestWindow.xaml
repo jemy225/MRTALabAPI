@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="CurveUtil 可视化测试 / CurveUtil Visual Test"
         Height="860" Width="1280" MinHeight="640" MinWidth="1000"
-        Background="#F3F9F8"
+        Background="#F4F6F9"
         WindowStartupLocation="CenterOwner"
         Loaded="Window_Loaded">
     <Window.Resources>
@@ -29,11 +29,11 @@
             <Setter Property="Padding" Value="16,4" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#9CCFC5" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="PlotBorderStyle" TargetType="Border">
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Background" Value="White" />
             <Setter Property="Margin" Value="0,6,0,4" />
@@ -91,7 +91,7 @@
                     <Button x:Name="BtnApplySource" Content="生成源曲线" Style="{StaticResource RunButtonStyle}"
                             Click="BtnApplySource_Click" />
                     <TextBlock x:Name="SrcSummary" VerticalAlignment="Center" Margin="8,0,0,0"
-                               FontFamily="Consolas" Foreground="#FF2F6E3A" Text="未生成" />
+                               FontFamily="Consolas" Foreground="#2E9E5B" Text="未生成" />
                 </StackPanel>
             </Grid>
         </GroupBox>

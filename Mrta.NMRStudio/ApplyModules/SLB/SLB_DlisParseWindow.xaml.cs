@@ -8,9 +8,9 @@ using System.Windows.Input;
 using Microsoft.Win32;
 using Mrta.BaseAL.Logging.SLB;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_DLIS;
-using Mrta.BaseIO.Format_MRTA;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_DLIS;
+using Mrta.BaseIO.MRTAIO;
+using Mrta.BaseIO.Log.Format_WIS;
 using Mrta.BasePar.Log.SLB;
 
 namespace Mrta.NMRStudio.ApplyModules.SLB

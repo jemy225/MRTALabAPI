@@ -8,12 +8,12 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
 using Mrta.BaseAL.Common.Inversion;
+using Mrta.BaseAL.Logging;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_MRTA;
+using Mrta.BaseIO.MRTAIO;
 using Mrta.BasePar.Echo;
 using Mrta.BasePar.Inversion;
 using Mrta.BasePar.Log;
-using Mrta.BasePar.Log.SLB;
 using Mrta.NMRStudio.ApplyModules.SLB;
 using MessageBox = System.Windows.MessageBox;
 using OxyPlot;
@@ -28,7 +28,8 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
     /// </summary>
     /// <remarks>
     /// 2026-12-13 新建并多次修订：输入回波限定 ECHOA/B/C/D/P/F 六个复选框（ECHOA 必选，
-    /// 不存在者禁用），TE/TW/NoE 从上游 SLB_EchoPro 配置流读取并标注；输出名基 DIST / FECHO 只读；
+    /// 不存在者禁用），TE/TW/NoE 从各上游模块自身的回波处理配置流读取并标注（SLB/COSL 等）；
+    /// 输出名基 DIST / FECHO 只读；
     /// 平滑因子用高/中/低下拉；单点测试显示 SNR、平滑 T2 谱与同步参数摘要。
     /// 配置以 T2InversionPro 模块参数类经 string stream 存入 MRTA Flow，供下游 T2 谱参数计算模块读取。
     /// </remarks>
@@ -42,11 +43,31 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
         {
             "ECHOA", "ECHOB", "ECHOC", "ECHOD", "ECHOP", "ECHOF"
         };
-        /// <summary>平滑因子档位与 UserPars.SNRSelectNo 的七级一致（0..6），Alfa 由 SNRSelectNo setter 联动。</summary>
+        /// <summary>
+        /// 上游回波处理配置流解析器：按流是否存在依次尝试，新增仪器只需在算法层增加解析器。
+        /// </summary>
+        private static readonly IEchoGroupMetaProvider[] EchoMetaProviders =
+        {
+            new SlbEchoGroupMetaProvider(),
+            new CoslEchoGroupMetaProvider(),
+            new EchoParaMetaProvider()
+        };
+        /// <summary>
+        /// 平滑因子档位：0..6 与 UserPars.SNRSelectNo 一致，7=手动输入（按组分别设 A/P/F）。
+        /// </summary>
         private static readonly string[] AlfaLevelNames =
         {
-            "Very Very High", "Very High", "High", "Normal", "Low", "Very Low", "Very Very Low"
+            "Very Very High", "Very High", "High", "Normal", "Low", "Very Low", "Very Very Low", "手动输入"
         };
+
+        /// <summary>七级档位对应的 Alfa 值，与 UserPars.SNRSelectNo setter 一致。</summary>
+        private static readonly float[] AlfaLevelValues =
+        {
+            0.04f, 0.1f, 0.3f, 0.5f, 0.7f, 0.9f, 2f
+        };
+
+        /// <summary>手动输入档位在下拉框中的索引。</summary>
+        private const int ManualAlfaLevelIndex = 7;
 
         private sealed class EchoMeta
         {
@@ -109,10 +130,14 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;
                 }
-                string? parseFlow = op.ReadFlow("SLB_DlisParse");
-                if (string.IsNullOrWhiteSpace(parseFlow))
+                // 工区校验与仪器无关：存在任一上游回波配置流，或至少已有 ECHOA 标准组波形即可。
+                // 老工区可能只有波形没有配置流，此时 TE/TW 取默认值，仍允许反演。
+                string[] metaFlows = EchoMetaProviders.Select(p => p.FlowName).ToArray();
+                bool hasMetaFlow = EchoMetaProviders.Any(p => !string.IsNullOrWhiteSpace(op.ReadFlow(p.FlowName)));
+                if (!hasMetaFlow && !op.GetAllCurvesInfo().ContainsKey("ECHOA"))
                 {
-                    MessageBox.Show("该文件不是正常的测井工区（缺少 SLB_DlisParse 流），未做任何操作。",
+                    MessageBox.Show("该文件既没有可识别的回波处理配置流（"
+                        + string.Join(" / ", metaFlows) + "），也没有 ECHOA 标准组回波，请先完成回波处理。",
                         "加载工区", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return false;
                 }
@@ -184,72 +209,40 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             return true;
         }
 
-        /// <summary>从上游 SLB_EchoPro 配置流读取各组 TE/TW/NoE，并标记哪些编组回波实际存在。</summary>
+        /// <summary>
+        /// 从上游模块自身的回波处理配置流读取各组 TE/TW/NoE（仪器无关），并标记哪些编组回波实际存在。
+        /// 解析逻辑在算法层 IEchoGroupMetaProvider 中，新增仪器只需增加解析器。
+        /// </summary>
         private void LoadEchoMeta(MRTAOperator op)
         {
             _EchoAvailability.Clear();
             _EchoMeta.Clear();
-            SLB_EchoPro? echoCfg = null;
-            string? json = op.ReadFlow(SLB_EchoPro.FlowName);
-            if (!string.IsNullOrWhiteSpace(json))
+            IReadOnlyDictionary<string, EchoGroupMeta>? metas = null;
+            string? sourceFlow = null;
+            foreach (IEchoGroupMetaProvider provider in EchoMetaProviders)
             {
-                try { echoCfg = SLB_EchoPro.LoadFromJson(json); }
-                catch (Exception) { echoCfg = null; }
-            }
-            Dictionary<EchoRole, EchoGroupInfo> byRole = new Dictionary<EchoRole, EchoGroupInfo>();
-            if (echoCfg != null)
-            {
-                foreach (EchoGroupInfo g in echoCfg.EchoAcquisition.Groups)
-                {
-                    if (g.Role != EchoRole.None && !byRole.ContainsKey(g.Role)) byRole[g.Role] = g;
-                }
+                string? json = op.ReadFlow(provider.FlowName);
+                if (string.IsNullOrWhiteSpace(json)) continue;
+                if (!provider.TryParse(json, out IReadOnlyDictionary<string, EchoGroupMeta> parsed)
+                    || parsed.Count == 0) continue;
+                metas = parsed;
+                sourceFlow = provider.FlowName;
+                break;
             }
 
-            // 各组 TE/TW/NoE 直接来自回波生成时写入的 SLB_EchoPro 配置流（按 UI 定稿的编组角色）。
-            // 工区加载已强制要求 ECHOA 波形存在，回波生成必然同时写出该流，无需再解析 NWT 等原始采集参数。
             foreach (string name in EchoRoleNames)
             {
                 _EchoAvailability[name] = _WaveCandidates.ContainsKey(name);
                 EchoMeta meta = new EchoMeta();
-                EchoRole role = RoleOf(name);
-                if (byRole.TryGetValue(role, out EchoGroupInfo? g))
+                if (metas != null && metas.TryGetValue(name, out EchoGroupMeta? m) && m != null)
                 {
-                    meta.Te = g.Te;
-                    meta.Tw = g.Tw;
-                    meta.NoE = g.NoE;
-                }
-
-                if (role == EchoRole.F)
-                {
-                    // F=A−B：TE 取 A、TW=A−B、NoE 取较小者（F 无独立物理组，由 A/B 派生）。
-                    EchoMeta a = byRole.TryGetValue(EchoRole.A, out EchoGroupInfo? ga)
-                        ? new EchoMeta { Te = ga.Te, Tw = ga.Tw, NoE = ga.NoE } : new EchoMeta();
-                    EchoMeta b = byRole.TryGetValue(EchoRole.B, out EchoGroupInfo? gb)
-                        ? new EchoMeta { Te = gb.Te, Tw = gb.Tw, NoE = gb.NoE } : new EchoMeta();
-                    if (a.Te > -9000f || b.Te > -9000f)
-                    {
-                        meta.Te = a.Te > -9000f ? a.Te : b.Te;
-                        meta.Tw = a.Tw > -9000f && b.Tw > -9000f ? a.Tw - b.Tw : -9999f;
-                        meta.NoE = Math.Min(a.NoE, b.NoE);
-                    }
+                    meta.Te = m.Te;
+                    meta.Tw = m.Tw;
+                    meta.NoE = m.NoE;
                 }
                 _EchoMeta[name] = meta;
             }
-            UpdateEchoGroupMeta();
-        }
-
-        private static EchoRole RoleOf(string name)
-        {
-            switch (name)
-            {
-                case "ECHOA": return EchoRole.A;
-                case "ECHOB": return EchoRole.B;
-                case "ECHOC": return EchoRole.C;
-                case "ECHOD": return EchoRole.D;
-                case "ECHOP": return EchoRole.P;
-                case "ECHOF": return EchoRole.F;
-                default: return EchoRole.None;
-            }
+            UpdateEchoGroupMeta(sourceFlow);
         }
 
         private static string FormatValue(float value)
@@ -257,7 +250,7 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             return value > -9000f ? value.ToString("F3") : "—";
         }
 
-        private void UpdateEchoGroupMeta()
+        private void UpdateEchoGroupMeta(string? sourceFlow)
         {
             List<string> parts = new List<string>();
             foreach (string name in EchoRoleNames)
@@ -269,7 +262,7 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             }
             EchoGroupMetaTextBlock.Text = parts.Count == 0
                 ? "未发现可用的编组回波。"
-                : "采集信息（来自回波预处理配置）：" + string.Join("；", parts);
+                : "采集信息（来自 " + (sourceFlow ?? "回波处理配置流") + "）：" + string.Join("；", parts);
         }
 
         /// <summary>填充公共「曲线与参数」视图，并记录可选 Wave 曲线。</summary>
@@ -425,19 +418,35 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             if (!string.IsNullOrWhiteSpace(TestDepthTextBox.Text)) ShowEchoAtDepth();
         }
 
-        /// <summary>把配置中的 SNRSelectNo（七级，0..6）同步到两个界面的下拉框。</summary>
+        /// <summary>把配置的 Alfa 模式同步到两个界面的下拉框：手动输入→索引7，档位→0..6。</summary>
         private void SetAlfaLevelFromConfig()
         {
-            int idx = _Config.SNRSelectNo;
-            if (idx < 0) idx = 0;
-            if (idx >= AlfaLevelNames.Length) idx = AlfaLevelNames.Length - 1;
+            int idx;
+            if (_Config.AlfaManualMode)
+            {
+                idx = ManualAlfaLevelIndex;
+            }
+            else
+            {
+                idx = _Config.SNRSelectNo;
+                if (idx < 0) idx = 0;
+                if (idx >= AlfaLevelValues.Length) idx = AlfaLevelValues.Length - 1;
+            }
             _LevelSyncReady = false;
             AlfaLevelComboBox.SelectedIndex = idx;
             TestAlfaLevelComboBox.SelectedIndex = idx;
             _LevelSyncReady = true;
+            UpdateManualAlfaEnabled();
         }
 
         private bool _LevelSyncReady = true;
+
+        /// <summary>手动输入档位时激活 A/P/F 三个输入框，档位模式时禁用。</summary>
+        private void UpdateManualAlfaEnabled()
+        {
+            bool manual = _Config.AlfaManualMode;
+            if (ManualAlfaPanelMain != null) ManualAlfaPanelMain.IsEnabled = manual;
+        }
 
         private void AlfaLevelComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -447,8 +456,20 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             ComboBox? source = sender as ComboBox;
             if (source == null || source.SelectedIndex < 0 || source.SelectedIndex >= AlfaLevelNames.Length) return;
             int idx = source.SelectedIndex;
-            // 设置 SNRSelectNo（其 setter 会按七级档位联动 Alfa）
-            _Config.SNRSelectNo = idx;
+            if (idx == ManualAlfaLevelIndex)
+            {
+                // 手动输入：保留当前 A/P/F 值，激活文本框
+                _Config.AlfaManualMode = true;
+            }
+            else
+            {
+                // 七级档位：以档位值统一写入 A/P/F，禁用文本框
+                _Config.AlfaManualMode = false;
+                _Config.SNRSelectNo = idx;
+                _Config.AlfaA = AlfaLevelValues[idx];
+                _Config.AlfaP = AlfaLevelValues[idx];
+                _Config.AlfaF = AlfaLevelValues[idx];
+            }
             // 同步另一个下拉框，避免两个界面显示不一致（初始化未完成时为 null，判空跳过）
             _LevelSyncReady = false;
             if (AlfaLevelComboBox != null && !ReferenceEquals(source, AlfaLevelComboBox))
@@ -456,7 +477,34 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             if (TestAlfaLevelComboBox != null && !ReferenceEquals(source, TestAlfaLevelComboBox))
                 TestAlfaLevelComboBox.SelectedIndex = idx;
             _LevelSyncReady = true;
+            UpdateManualAlfaEnabled();
             RefreshParamSummary();
+        }
+
+        /// <summary>手动 Alfa 文本框变更时刷新摘要（值本身由绑定写入 _Config）。</summary>
+        private void AlfaManualTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            RefreshParamSummary();
+        }
+
+        /// <summary>按组名取基准 Alfa：P→AlfaP，F→AlfaF，其余（A/B/C/D）→AlfaA。</summary>
+        private float AlfaForGroup(string groupName)
+        {
+            return AlfaForGroup(_Config, groupName);
+        }
+
+        /// <summary>
+        /// 按组名与指定配置取基准 Alfa（供后台批量线程使用，不依赖窗口字段）。
+        /// 手动模式按组取值；档位模式用统一 Alfa。
+        /// </summary>
+        private static float AlfaForGroup(UserPars_NMR1D_Invresion_log cfg, string groupName)
+        {
+            if (!cfg.AlfaManualMode) return cfg.Alfa;
+            string tail = string.IsNullOrEmpty(groupName) ? string.Empty
+                : groupName.Substring(groupName.Length - 1).ToUpperInvariant();
+            if (tail == "P") return cfg.AlfaP;
+            if (tail == "F") return cfg.AlfaF;
+            return cfg.AlfaA;
         }
 
         private void GridParamTextBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -479,13 +527,17 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
         {
             if (!_Ready || SinglePointParamsTextBlock == null) return;
             int idx = AlfaLevelComboBox.SelectedIndex >= 0 ? AlfaLevelComboBox.SelectedIndex : 1;
+            if (idx < 0 || idx >= AlfaLevelNames.Length) idx = ManualAlfaLevelIndex;
             string selected = string.Join("、", EchoRoleNames.Where(n => CheckBoxOf(n).IsChecked == true));
             string metaA = _EchoMeta.TryGetValue("ECHOA", out EchoMeta? m)
                 ? "；ECHOA TE=" + FormatValue(m.Te) + " ms / TW=" + FormatValue(m.Tw) + " ms"
                 : string.Empty;
+            string alfaDesc = _Config.AlfaManualMode
+                ? string.Format("手动 A={0:0.###}/P={1:0.###}/F={2:0.###}", _Config.AlfaA, _Config.AlfaP, _Config.AlfaF)
+                : string.Format("{0}（Alfa={1:0.###}）", AlfaLevelNames[idx], _Config.Alfa);
             SinglePointParamsTextBlock.Text = string.Format(
-                "布点：{0}–{1}–{2}；平滑因子：{3}（Alfa={4:0.###}）；边界约束：{5}；起始回波：{6}；输入回波：{7}{8}。",
-                _Config.XMin, _Config.XMax, _Config.XNoCount, AlfaLevelNames[idx], _Config.Alfa,
+                "布点：{0}–{1}–{2}；平滑因子：{3}；边界约束：{4}；起始回波：{5}；输入回波：{6}{7}。",
+                _Config.XMin, _Config.XMax, _Config.XNoCount, alfaDesc,
                 _Config.IsBoundaryConstraint ? "开启" : "关闭", _Config.StartEchoNo_ALL,
                 string.IsNullOrEmpty(selected) ? "未选择" : selected, metaA);
         }
@@ -595,12 +647,41 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
                     "已显示 {0} 深度 {1:F3} m（点号 {2}）的原始回波；回波信噪比 SNR={3:F1}；点击「单点反演测试」查看拟合回波与 T2 谱。",
                     group, depth, idx, snr);
                 BottomStatusTextBlock.Text = "单点回波：" + group + " @" + depth.ToString("F3") + " m";
+                ClearPorositySummary();
                 RefreshParamSummary();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("显示回波异常：" + ex.Message, "单点测试", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        /// <summary>
+        /// 由单点反演谱计算核磁三孔隙度：总孔=全谱幅度累加，
+        /// 有效孔=T2≥3ms 的幅度累加，可动孔=T2≥33ms 的幅度累加。
+        /// 单位与谱幅度一致，仅作参考展示，不写入工区。
+        /// </summary>
+        private void UpdatePorositySummary(double[] xScale, double[] xAmp)
+        {
+            double total = 0, effective = 0, movable = 0;
+            int n = Math.Min(xScale.Length, xAmp.Length);
+            for (int i = 0; i < n; i++)
+            {
+                double amp = xAmp[i];
+                total += amp;
+                if (xScale[i] >= 3.0) effective += amp;
+                if (xScale[i] >= 33.0) movable += amp;
+            }
+            TotalPorosityTextBlock.Text = total.ToString("F2");
+            EffectivePorosityTextBlock.Text = effective.ToString("F2");
+            MovablePorosityTextBlock.Text = movable.ToString("F2");
+        }
+
+        private void ClearPorositySummary()
+        {
+            TotalPorosityTextBlock.Text = "--";
+            EffectivePorosityTextBlock.Text = "--";
+            MovablePorosityTextBlock.Text = "--";
         }
 
         private void SinglePointTestButton_Click(object sender, RoutedEventArgs e)
@@ -650,10 +731,13 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
                     EchoAmp = echoAmp,
                     Depth = depth
                 };
+                // 按组下发基准 Alfa（P/F 独立，A/B/C/D 跟随 A）
+                _Config.Alfa = AlfaForGroup(group);
                 bool success = _Solver.Solve(echo, _Config);
                 if (!success)
                 {
                     SinglePointResultTextBlock.Text = "反演失败：" + _Config.Message + "；回波 SNR=" + snr.ToString("F1") + "。";
+                    ClearPorositySummary();
                     PlotEchoFit(echoAmp, Array.Empty<float>(), te);
                     SpectrumPlotView.Model = new PlotModel();
                     return;
@@ -668,6 +752,7 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
                 SinglePointResultTextBlock.Text = string.Format(
                     "{0}：深度 {1:F3} m（点号 {2}）；{3}；谱峰 T2 = {4:F3} ms；CHI = {5:F4}；回波 SNR = {6:F1}。",
                     group, depth, idx, _Config.Message, peakT2, _Config.CHI, snr);
+                UpdatePorositySummary(xScale, xAmp);
 
                 PlotEchoFit(echoAmp, echo.EchoFit, te);
                 PlotSpectrum(xScale, xAmp);
@@ -803,6 +888,8 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             int done = 0, okCount = 0;
             List<(string Name, float[] Values, int Slice, float Top, float Bottom)> outputs =
                 new List<(string, float[], int, float, float)>();
+            List<(string Name, float[] Values, float Top, float Bottom)> curveOutputs =
+                new List<(string, float[], float, float)>();
             string distBase = string.IsNullOrWhiteSpace(pars.DistName) ? "DIST" : pars.DistName.Trim();
             string fitBase = string.IsNullOrWhiteSpace(pars.FitName) ? "FECHO" : pars.FitName.Trim();
 
@@ -816,8 +903,10 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
                 float[] values = wave.Values ?? Array.Empty<float>();
                 float[] distValues = new float[depthCount * noC];
                 float[] fitValues = new float[depthCount * noE];
+                float[] chiValues = new float[depthCount];
                 for (int i = 0; i < distValues.Length; i++) distValues[i] = -9999f;
                 for (int i = 0; i < fitValues.Length; i++) fitValues[i] = -9999f;
+                for (int i = 0; i < chiValues.Length; i++) chiValues[i] = -9999f;
 
                 for (int d = 0; d < depthCount; d++)
                 {
@@ -833,12 +922,15 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
                             EchoAmp = amp,
                             Depth = wave.TopDepth + d * wave.DepthSpacing
                         };
+                        // 按组下发基准 Alfa（P/F 独立，A/B/C/D 跟随 A）
+                        pars.Alfa = AlfaForGroup(pars, groupName);
                         bool ok = _Solver.Solve(echo, pars);
                         double[] xAmp = pars.XAmpResult;
                         if (ok && xAmp.Length == noC && echo.EchoFit.Length == noE)
                         {
                             for (int k = 0; k < noC; k++) distValues[d * noC + k] = (float)xAmp[k];
                             Array.Copy(echo.EchoFit, 0, fitValues, d * noE, noE);
+                            chiValues[d] = pars.CHI;
                             okCount++;
                         }
                     }
@@ -853,9 +945,11 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
 
                 string distName = OutputName(distBase, groupName, g, "DIST");
                 string fitName = OutputName(fitBase, groupName, g, "FECHO");
+                string chiName = OutputName("CHI", groupName, g, "CHI");
                 outputs.Add((distName, distValues, noC, wave.TopDepth, wave.BottomDepth));
                 outputs.Add((fitName, fitValues, noE, wave.TopDepth, wave.BottomDepth));
-                result.OutputNames.Add(groupName + " → " + distName + " / " + fitName);
+                curveOutputs.Add((chiName, chiValues, wave.TopDepth, wave.BottomDepth));
+                result.OutputNames.Add(groupName + " → " + distName + " / " + fitName + " / " + chiName);
             }
 
             if (okCount == 0)
@@ -869,6 +963,12 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             {
                 LoggingDataOperationResult wr = op.WriteWaveValue(output.Name, "", output.Values,
                     output.Slice, output.Top, output.Bottom);
+                if (wr.IsFailure) errors.Add(output.Name + "：" + wr.ErrorMessage);
+            }
+            foreach (var output in curveOutputs)
+            {
+                LoggingDataOperationResult wr = op.WriteCurveValue(output.Name, "", output.Values,
+                    output.Top, output.Bottom);
                 if (wr.IsFailure) errors.Add(output.Name + "：" + wr.ErrorMessage);
             }
             LoggingDataOperationResult flowResult = op.WriteFlow(FlowName, configJson);
@@ -1000,9 +1100,10 @@ namespace Mrta.NMRStudio.ApplyModules.LogCommon
             SyncEchoCheckBoxes(null);
             SetAlfaLevelFromConfig();
             SinglePointResultTextBlock.Text = "尚未测试。";
+            ClearPorositySummary();
             ReturnEmptyPlots();
             RefreshParamSummary();
-            StatusTextBlock.Text = "已恢复测井默认参数（0.3-3000-30、平滑中、边界约束、起始回波 1）。";
+            StatusTextBlock.Text = "已恢复测井默认参数（0.3-3000-30、Alfa 手动 A/P/F=0.6/0.5/0.6、自由边界、起始回波 1）。";
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)

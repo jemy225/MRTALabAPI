@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="格式互转 / Format Conversion - DLIS / WIS / LAS / MRTA"
         Height="780" Width="1260" MinHeight="620" MinWidth="1020"
-        Background="#F3F9F8">
+        Background="#F4F6F9">
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -38,7 +38,7 @@
 
         <!-- 源信息 -->
         <TextBlock x:Name="SourceInfoTextBlock" Grid.Row="1" Margin="4,8,4,4"
-                   TextWrapping="Wrap" Foreground="#FF444444"
+                   TextWrapping="Wrap" Foreground="#1B3A6B"
                    Text="请打开 .dlis / .wis / .las 文件；源文件以只读工作副本方式打开，不会被修改。" />
 
         <!-- 2. 三栏主体 -->
@@ -96,7 +96,7 @@
             <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center"
                           VerticalAlignment="Stretch" ResizeDirection="Columns"
                           ResizeBehavior="PreviousAndNext" ShowsPreview="True"
-                          Background="#FFDDDDDD" />
+                          Background="#E4E9F0" />
 
             <!-- 中：参数 -->
             <GroupBox Grid.Column="2" Header="3. 选择参数 / Select Flow parameters" Padding="6">
@@ -141,7 +141,7 @@
             <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Center"
                           VerticalAlignment="Stretch" ResizeDirection="Columns"
                           ResizeBehavior="PreviousAndNext" ShowsPreview="True"
-                          Background="#FFDDDDDD" />
+                          Background="#E4E9F0" />
 
             <!-- 右：目标 -->
             <GroupBox Grid.Column="4" Header="4. 目标格式与输出 / Target" Padding="8">
@@ -157,7 +157,7 @@
                             <ComboBoxItem Content="MRTA" />
                         </ComboBox>
                         <TextBlock x:Name="CapabilityTextBlock" TextWrapping="Wrap" Margin="0,8,0,12"
-                                   Foreground="#FF8B4513" FontSize="11.5" />
+                                   Foreground="#F28A1A" FontSize="11.5" />
 
                         <TextBlock Text="目标文件 / Output file" FontWeight="Bold" Margin="0,0,0,4" />
                         <Grid>
@@ -173,7 +173,7 @@
                                     Click="BtnBrowseTarget_Click" />
                         </Grid>
                         <TextBlock Text="默认输出到源文件同目录，文件名追加 _转换 后缀；可自行修改。"
-                                   TextWrapping="Wrap" FontSize="11" Foreground="#FF666666"
+                                   TextWrapping="Wrap" FontSize="11" Foreground="#718096"
                                    Margin="0,4,0,12" />
 
                         <CheckBox x:Name="VerifyCheckBox" IsChecked="True" Margin="0,0,0,12"
@@ -182,7 +182,7 @@
                                 FontWeight="Bold" Click="BtnConvert_Click" />
                         <TextBlock x:Name="ResultTextBlock" TextWrapping="Wrap" Margin="0,10,0,8"
                                    FontWeight="Bold" />
-                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#FF444444"
+                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#1B3A6B"
                                    Text="深度单位：读出统一换算为米，写入以米写入并标注 m；曲线值单位 Unit 保持原值。LAS 为单一等间距深度轴，仅能保存一维曲线；WIS 不支持阵列曲线；LAS 不支持 Flow 参数，勾选后将被跳过并记入日志。" />
                     </StackPanel>
                 </ScrollViewer>
@@ -191,7 +191,7 @@
 
         <!-- 状态栏 -->
         <TextBlock x:Name="StatusTextBlock" Grid.Row="3" Margin="4,0,4,6" FontSize="11.5"
-                   Foreground="#FF444444" Text="就绪 / Ready" />
+                   Foreground="#1B3A6B" Text="就绪 / Ready" />
 
         <!-- 日志 -->
         <GroupBox Grid.Row="4" Header="日志 / Log" Padding="6">

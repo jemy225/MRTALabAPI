@@ -33,7 +33,7 @@
                                 </Grid.RowDefinitions>
 
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="原始数据文件"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Row="0" Grid.Column="1" x:Name="SourceFileTextBox"
                                          Margin="4,3" ToolTip="中海油服 CFF 原始数据文件"
                                          Text="{Binding SourceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
@@ -41,7 +41,7 @@
                                         Content="选择文件..." Margin="4,3" Click="BrowseSourceButton_Click"/>
 
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="输出格式"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <ComboBox Grid.Row="1" Grid.Column="1" x:Name="OutputFormatComboBox"
                                           Margin="4,3" SelectedValuePath="Content"
                                           SelectedValue="{Binding OutputFormat, Mode=TwoWay}"
@@ -52,10 +52,10 @@
                                 </ComboBox>
 
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="工区文件位置"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Row="2" Grid.Column="1" x:Name="WorkspaceFileTextBox"
-                                         Margin="4,3" IsReadOnly="True"
-                                         ToolTip="由原始数据文件名按输出格式自动推导；也可点右侧按钮加载已有工区"
+                                         Margin="4,3" LostFocus="WorkspaceFileTextBox_LostFocus"
+                                         ToolTip="可直接输入工区文件路径，离开输入框时自动补上输出格式对应的扩展名；也可点右侧按钮加载已有工区"
                                          Text="{Binding WorkspaceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <Button Grid.Row="2" Grid.Column="2" x:Name="LoadWorkspaceButton"
                                         Content="加载工区..." Margin="4,3" Click="LoadWorkspaceButton_Click"/>
@@ -69,16 +69,30 @@
                                     <ColumnDefinition Width="180"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="CFF 数据说明"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
-                                <ComboBox Grid.Column="1" x:Name="DataKindComboBox"
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="CFF 数据说明"
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
+                                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="DataKindComboBox"
                                           Margin="4,3" SelectedValuePath="Content">
                                     <ComboBoxItem Content="中海油服 CFF" IsSelected="True"/>
                                 </ComboBox>
-                                <TextBlock Grid.Column="2" x:Name="DetectModeResultTextBlock"
+                                <TextBlock Grid.Row="0" Grid.Column="2" x:Name="DetectModeResultTextBlock"
                                            Margin="8,3" VerticalAlignment="Center"
-                                           Foreground="#6B8A85" TextWrapping="Wrap"
+                                           Foreground="#718096" TextWrapping="Wrap"
                                            Text="识别结果：待加载数据后判定"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="观测模式确认"
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
+                                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="ObservedModeComboBox"
+                                          Margin="4,3" SelectedValue="{Binding ObservedMode, Mode=TwoWay}"
+                                          ToolTip="扫描 CFF 后自动识别；未严格命中时可在此人工确认模式"/>
+                                <TextBlock Grid.Row="1" Grid.Column="2" x:Name="ObservedModeDetailTextBlock"
+                                           Margin="8,3" VerticalAlignment="Center"
+                                           Foreground="#718096" TextWrapping="Wrap"
+                                           Text="模式识别摘要：待扫描后生成"/>
                             </Grid>
                         </GroupBox>
 
@@ -93,7 +107,21 @@
 
             <!-- ============ Tab 2：曲线与参数（公共控件） ============ -->
             <TabItem Header="曲线与参数">
-                <logCommon:CurveParamView x:Name="CurveParamView"/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right"
+                                Margin="6,4,6,0">
+                        <Button x:Name="SelectRequiredCurvesButton" Content="仅勾选必须曲线" Width="132"
+                                Click="SelectRequiredCurvesButton_Click"
+                                ToolTip="只勾选 TXTEMP/FKTEMP/MAGTEMP、DEPTH_MRT*、TXPHASE、MINISWP*、OPERFREQ*、ECHOX*/ECHOY*"/>
+                        <Button x:Name="SelectAllCurvesButton" Content="全选曲线" Width="96" Margin="8,0,0,0"
+                                Click="SelectAllCurvesButton_Click" ToolTip="勾选全部扫描到的曲线（参数表不变）"/>
+                    </StackPanel>
+                    <logCommon:CurveParamView x:Name="CurveParamView" Grid.Row="1"/>
+                </Grid>
             </TabItem>
 
             <!-- ============ Tab 3：原理与帮助（公共控件） ============ -->
@@ -104,7 +132,7 @@
 
         <!-- ============ 底部：操作按钮 ============ -->
         <Grid Grid.Row="1" Margin="0,8,0,0">
-            <TextBlock x:Name="StatusTextBlock" VerticalAlignment="Center" Foreground="#2E9E8F"
+            <TextBlock x:Name="StatusTextBlock" VerticalAlignment="Center" Foreground="#2E9E5B"
                        Text="就绪" Margin="4,0,0,0"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button x:Name="ExecuteButton" Content="执行" Width="92" Click="ExecuteButton_Click"

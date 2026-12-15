@@ -9,7 +9,7 @@ using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Controls;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_ADI;
+using Mrta.BaseIO.Log.Format_ADI;
 using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;

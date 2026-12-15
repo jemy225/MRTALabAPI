@@ -5,12 +5,12 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_ADI;
-using Mrta.BaseIO.Format_CFF;
-using Mrta.BaseIO.Format_DLIS;
-using Mrta.BaseIO.Format_LAS;
-using Mrta.BaseIO.Format_MRTA;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_ADI;
+using Mrta.BaseIO.Log.Format_CFF;
+using Mrta.BaseIO.Log.Format_DLIS;
+using Mrta.BaseIO.Log.Format_LAS;
+using Mrta.BaseIO.MRTAIO;
+using Mrta.BaseIO.Log.Format_WIS;
 
 namespace Mrta.NMRStudio.DataTests
 {

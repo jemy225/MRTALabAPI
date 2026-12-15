@@ -1,6 +1,6 @@
 ﻿using Mrta.BaseCommon;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_WIS;
+using Mrta.BaseIO.Log.Format_WIS;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;

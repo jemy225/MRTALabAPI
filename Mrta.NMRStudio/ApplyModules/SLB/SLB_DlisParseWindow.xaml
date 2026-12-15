@@ -33,7 +33,7 @@
                                 </Grid.RowDefinitions>
 
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="原始数据文件"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Row="0" Grid.Column="1" x:Name="SourceFileTextBox"
                                          Margin="4,3" ToolTip="DLIS / CLS 原始数据文件"
                                          Text="{Binding SourceFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
@@ -41,7 +41,7 @@
                                         Content="选择文件..." Margin="4,3" Click="BrowseSourceButton_Click"/>
 
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="输出格式"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <ComboBox Grid.Row="1" Grid.Column="1" x:Name="OutputFormatComboBox"
                                           Margin="4,3" SelectedValuePath="Content"
                                           SelectedValue="{Binding OutputFormat, Mode=TwoWay}"
@@ -52,7 +52,7 @@
                                 </ComboBox>
 
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="工区文件位置"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <TextBox Grid.Row="2" Grid.Column="1" x:Name="WorkspaceFileTextBox"
                                          Margin="4,3" IsReadOnly="True"
                                          ToolTip="由原始数据文件名按输出格式自动推导；也可点右侧按钮加载已有工区"
@@ -70,7 +70,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="仪器类型确认"
-                                           VerticalAlignment="Center" Foreground="#3F5F5A"/>
+                                           VerticalAlignment="Center" Foreground="#1B3A6B"/>
                                 <ComboBox Grid.Column="1" x:Name="InstrumentModeComboBox"
                                           Margin="4,3" SelectedValuePath="Content"
                                           SelectedValue="{Binding InstrumentMode, Mode=TwoWay}">
@@ -81,7 +81,7 @@
                                 </ComboBox>
                                 <TextBlock Grid.Column="2" x:Name="DetectModeResultTextBlock"
                                            Margin="8,3" VerticalAlignment="Center"
-                                           Foreground="#6B8A85" TextWrapping="Wrap"
+                                           Foreground="#718096" TextWrapping="Wrap"
                                            Text="识别结果：待加载数据后判定"/>
                             </Grid>
                         </GroupBox>

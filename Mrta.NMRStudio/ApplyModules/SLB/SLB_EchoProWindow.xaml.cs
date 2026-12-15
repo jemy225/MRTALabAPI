@@ -6,10 +6,11 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
+using Mrta.BaseAL.Common.Inversion;
 using Mrta.BaseAL.Logging.SLB;
 using Mrta.BaseCommon;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_MRTA;
+using Mrta.BaseIO.MRTAIO;
 using Mrta.BasePar.Log.SLB;
 using MessageBox = System.Windows.MessageBox;
 
@@ -628,6 +629,8 @@ namespace Mrta.NMRStudio.ApplyModules.SLB
                         return;
                     }
                     written.Add(SLB_EchoPro.DiffEchoName);
+                    WriteSnrCurve(op, SLB_EchoPro.DiffEchoName, processed.DiffEcho.Echo,
+                        processed.DiffEcho.NoE, top, bottom, written);
                 }
 
                 // 写回相位角曲线：一套→PHAD；独立→PHAD01..（每条长度=深度点数的一维曲线）。
@@ -702,7 +705,25 @@ namespace Mrta.NMRStudio.ApplyModules.SLB
                 LoggingDataOperationResult wr = op.WriteWaveValue(name, "", gr.Echo, gr.GroupSpec.NoE, top, bottom);
                 if (wr.IsFailure) throw new InvalidOperationException("写入 " + name + " 失败：" + wr.ErrorMessage);
                 written.Add(name);
+                WriteSnrCurve(op, name, gr.Echo, gr.GroupSpec.NoE, top, bottom, written);
             }
+        }
+
+        /// <summary>
+        /// 按深度点从标准组回波估计 SNR，并写出一维 SNR* 曲线（ECHOA → SNRA）。
+        /// </summary>
+        private static void WriteSnrCurve(MRTAOperator op, string echoName, float[] echoValues,
+            int noE, float top, float bottom, List<string> written)
+        {
+            float[] snr = EchoSnrCalculator.EstimateSnrCurve(echoValues, noE);
+            if (snr.Length == 0) return;
+            string suffix = echoName.StartsWith("ECHO", StringComparison.OrdinalIgnoreCase) && echoName.Length > 4
+                ? echoName.Substring(4)
+                : echoName;
+            string name = "SNR" + suffix;
+            LoggingDataOperationResult wr = op.WriteCurveValue(name, "", snr, top, bottom);
+            if (wr.IsFailure) throw new InvalidOperationException("写入 " + name + " 失败：" + wr.ErrorMessage);
+            written.Add(name);
         }
 
         /// <summary>写一条相位角曲线（一维 Curve）。</summary>

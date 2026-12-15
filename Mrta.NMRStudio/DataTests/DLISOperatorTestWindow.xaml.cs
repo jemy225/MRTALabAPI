@@ -11,7 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_DLIS;
+using Mrta.BaseIO.Log.Format_DLIS;
 using Mrta.BaseIO.Tools;
 using OxyPlot;
 using OxyPlot.Axes;

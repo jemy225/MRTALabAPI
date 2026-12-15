@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using Mrta.BaseIO.Base;
-using Mrta.BaseIO.Format_DLIS;
+using Mrta.BaseIO.Log.Format_DLIS;
 using Mrta.BaseIO.Tools;
 
 namespace Mrta.NMRStudio.DataTests

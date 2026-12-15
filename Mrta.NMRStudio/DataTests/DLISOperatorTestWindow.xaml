@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         Title="DLIS 读写器全功能可视化测试（真实样例只读）/ DLIS Visual Test (read-only samples)"
         Height="920" Width="1380" MinHeight="720" MinWidth="1120"
-        Background="#F3F9F8"
+        Background="#F4F6F9"
         WindowStartupLocation="CenterOwner" Closing="Window_Closing">
     <Window.Resources>
         <!-- 标签固定宽度右对齐，保证 WrapPanel 中输入框起点一致 -->
@@ -18,12 +18,12 @@
             <Setter Property="TextAlignment" Value="Right" />
             <Setter Property="Margin" Value="0,2,8,2" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="HintStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="4,2,4,2" />
-            <Setter Property="Foreground" Value="#6B8A85" />
+            <Setter Property="Foreground" Value="#718096" />
             <Setter Property="FontSize" Value="11" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
@@ -31,14 +31,14 @@
             <Setter Property="Width" Value="96" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="WideInputStyle" TargetType="TextBox">
             <Setter Property="Width" Value="200" />
             <Setter Property="Margin" Value="0,2,6,2" />
             <Setter Property="Padding" Value="3,2" />
-            <Setter Property="BorderBrush" Value="#BFD8D3" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style x:Key="ButtonStyle" TargetType="Button">
@@ -46,8 +46,8 @@
             <Setter Property="Padding" Value="10,4" />
             <Setter Property="MinWidth" Value="72" />
             <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#9CCFC5" />
-            <Setter Property="Foreground" Value="#264653" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
+            <Setter Property="Foreground" Value="#1B3A6B" />
         </Style>
         <Style x:Key="StatusStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Consolas" />
@@ -55,14 +55,14 @@
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="4,2,4,2" />
-            <Setter Property="Foreground" Value="#2E9E8F" />
+            <Setter Property="Foreground" Value="#2E9E5B" />
         </Style>
         <Style x:Key="MonoStyle" TargetType="TextBox">
             <Setter Property="FontFamily" Value="Consolas" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="AcceptsReturn" Value="True" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="BorderBrush" Value="#DCEBE7" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
             <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
             <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         </Style>
@@ -90,7 +90,7 @@
                     <TextBox x:Name="PasswordTextBox" Text="mrtalab2020" Style="{StaticResource WideInputStyle}" />
                     <Button x:Name="BtnRefreshAll" Content="刷新全部信息" Style="{StaticResource ButtonStyle}" Click="BtnRefreshAll_Click" />
                     <Button x:Name="BtnConvertToMrta" Content="转成 MRTA..." Style="{StaticResource ButtonStyle}" Click="BtnConvertToMrta_Click" />
-                    <TextBlock x:Name="StatusTextBlock" Style="{StaticResource StatusStyle}" Foreground="#FF2F6E3A"
+                    <TextBlock x:Name="StatusTextBlock" Style="{StaticResource StatusStyle}" Foreground="#2E9E5B"
                                Text="尚未打开文件 / No file opened" />
                 </WrapPanel>
                 <WrapPanel Margin="0,4,0,0">
@@ -136,7 +136,7 @@
                     </WrapPanel>
                     <DataGrid Grid.Row="1" x:Name="CurveInfoDataGrid" AutoGenerateColumns="False"
                               CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"
-                              AlternatingRowBackground="#FFF5F7FA" GridLinesVisibility="All" Margin="0,6,0,0"
+                              AlternatingRowBackground="#F4F6F9" GridLinesVisibility="All" Margin="0,6,0,0"
                               SelectionMode="Single" SelectionChanged="CurveInfoDataGrid_SelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="No" Binding="{Binding No}" Width="50" />
@@ -257,7 +257,7 @@
 
                     <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                   ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
-                                  Background="#FFD6DBE1" ShowsPreview="False" />
+                                  Background="#E4E9F0" ShowsPreview="False" />
 
                     <!-- 左：图形（深度 Y / 数值 X；热力图同区显示）/ Left: plot -->
                     <Grid Grid.Column="2" Margin="4,0,0,0">
@@ -265,7 +265,7 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <Border Grid.Row="0" BorderBrush="#FF9BA3AD" BorderThickness="1" Background="White" ClipToBounds="True">
+                        <Border Grid.Row="0" BorderBrush="#C9D3E0" BorderThickness="1" Background="White" ClipToBounds="True">
                             <oxy:PlotView x:Name="CurvePlot" />
                         </Border>
                         <TextBlock Grid.Row="1" x:Name="CurveValueSummary" Style="{StaticResource StatusStyle}"
@@ -275,7 +275,7 @@
 
                     <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                   ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
-                                  Background="#FFD6DBE1" ShowsPreview="False" />
+                                  Background="#E4E9F0" ShowsPreview="False" />
 
                     <!-- 右：可编辑数值表 / Right: editable value grid -->
                     <Grid Grid.Column="4" Margin="4,0,0,0">
@@ -287,7 +287,7 @@
                                    Style="{StaticResource HintStyle}" />
                         <DataGrid Grid.Row="1" x:Name="ValueDataGrid" Margin="0,4,0,0"
                                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
-                                  AlternatingRowBackground="#FFF5F7FA" GridLinesVisibility="All">
+                                  AlternatingRowBackground="#F4F6F9" GridLinesVisibility="All">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Index" Binding="{Binding Index}" Width="Auto" MinWidth="62" IsReadOnly="True" />
                                 <DataGridTextColumn Header="Depth(m)" Binding="{Binding Depth, StringFormat=F3}" Width="Auto" MinWidth="92" IsReadOnly="True" />
