@@ -83,7 +83,10 @@ namespace Mrta.NMRStudio.DataTests
                 Title = "选择 ADI 文件 / Select ADI file"
             };
             if (dialog.ShowDialog() == true)
+            {
                 FilePathTextBox.Text = dialog.FileName;
+                BtnOpenFile_Click(sender, e); // 选择后直接打开 / Open immediately after selection
+            }
         }
 
         /// <summary>只读打开当前文件并重建曲线集树 / Opens the file read-only and rebuilds the dataset tree.</summary>

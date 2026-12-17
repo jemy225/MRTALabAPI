@@ -593,8 +593,8 @@ namespace Mrta.NMRStudio.DataTests
             {
                 CloseSource();
                 FilePathTextBox.Text = dialog.FileName;
-                StatusTextBlock.Text = "已选择文件，等待打开 / File selected, not opened yet";
                 Log("选择文件 / File selected: " + dialog.FileName);
+                BtnOpenFile_Click(sender, e); // 选择后直接打开 / Open immediately after selection
             }
         }
 

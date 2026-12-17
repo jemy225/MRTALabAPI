@@ -15,9 +15,9 @@
 | 根命名空间 | `Mrta.BaseIO` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 48 个源文件 / 9 个命名空间 |
+| 源码范围 | 53 个源文件 / 10 个命名空间 |
 
-本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。`Format_ADI`（ADI 只读格式）独立说明见 `ADI_完成说明.md`；`MRTAIO`（通用核磁格式与多实验读写）独立说明见 `MRTAIO/Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md`；`Lab.NIUMAG`（纽迈 pea 一维实验数据）独立说明见 `Lab/NIUMAG/Readme-Mrta.BaseIO.Lab.NIUMAG-2026.12.16.md`。`Format_CFF`（中海油服 CFF 只读格式）在本文 2.6 节说明。
+本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。`Format_ADI`（ADI 只读格式）独立说明见 `ADI_完成说明.md`；`MRTAIO`（通用核磁格式与多实验读写）独立说明见 `MRTAIO/Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md`；`Lab.NIUMAG`（纽迈 pea 一维、srcp T2-T1、多 TE pea T2-D 实验数据）独立说明见 `Lab/NIUMAG/Readme-Mrta.BaseIO.Lab.NIUMAG-2026.12.16.md`。`Format_CFF`（中海油服 CFF 只读格式）在本文 2.6 节说明；`Format_CIFP`（CIFLog CIFPlus 读写格式）在本文 2.7 节说明，格式细节另见 `Log/Format_CIFP/Readme-Mrta.BaseIO.Log.Format_CIFP-2026.12.16.md`。
 
 <div style="page-break-after: always;"></div>
 
@@ -37,6 +37,7 @@
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseiologformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Log.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseiologformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Log.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseiologformat_cff" style="color: inherit; text-decoration: none;">2.6 Mrta.BaseIO.Log.Format_CFF</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">38</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#27-mrtabaseiologformat_cifp" style="color: inherit; text-decoration: none;">2.7 Mrta.BaseIO.Log.Format_CIFP</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
@@ -57,9 +58,9 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0` | 提供 `ObservableObject` 基类 |
-| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF 格式读写 |
-| `BaseAL` | `net10.0` | 一维谱反演求解器与 SLB 回波处理 / 模式识别算法 |
-| `BasePar` | `net10.0` | 回波 / 反演参数模型与 SLB 模块可序列化配置模型 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF / CIFP 格式读写及纽迈实验数据解析 |
+| `BaseAL` | `net10.0` | 通用算法工具、实验一维 / 二维反演、测井 T2 谱分析与 SLB / COSL 回波处理算法 |
+| `BasePar` | `net10.0` | 回波 / 一维与二维反演参数模型及 SLB 模块可序列化配置模型 |
 
 `BaseIO.csproj` 通过 `ProjectReference` 引用 `BaseCommon` 与 `BasePar`。
 
@@ -123,6 +124,8 @@ graph LR
         MrtaModels["MrtaModels"]
         MrtaFileFormat["MrtaFileFormat"]
         MrtaCrc32["MrtaCrc32"]
+        ExperimentStore["MrtaExperimentStore"]
+        T2DResultStore["MrtaT2DResultStore"]
     end
 
     subgraph CFF["Mrta.BaseIO.Log.Format_CFF"]
@@ -131,6 +134,18 @@ graph LR
         CffCurve["CffCurve"]
         CffHeader["CffHeader"]
         CffEchoInfo["CffEchoInfo"]
+    end
+
+    subgraph CIFP["Mrta.BaseIO.Log.Format_CIFP"]
+        CIFPOperator["CIFPOperater"]
+        CifpReader["CifpReader"]
+        CifpCurve["CifpCurve"]
+    end
+
+    subgraph NIUMAG["Mrta.BaseIO.Lab.NIUMAG"]
+        NiumagPeaIO["NiumagPeaIO"]
+        NiumagT2T1IO["NiumagT2T1IO"]
+        NiumagT2DIO["NiumagT2DIO"]
     end
 
     IWave --> ICurve
@@ -177,17 +192,23 @@ graph LR
     MRTAOperator --> MrtaModels
     MRTAOperator --> MrtaFileFormat
     MrtaFileFormat --> MrtaCrc32
+    ExperimentStore --> MRTAOperator
+    T2DResultStore --> ExperimentStore
     CFFOperator --> IOperator
     CFFOperator --> CffReader
     CffReader --> CffCurve
     CffReader --> CffHeader
     CffReader --> CffEchoInfo
     CFFOperator --> IWave
+    CIFPOperator --> IOperator
+    CIFPOperator --> CifpReader
+    CifpReader --> CifpCurve
+    CIFPOperator --> BaseCurve
 ```
 
 图 1：BaseIO 内部调用关系图
 
-图中只绘制 `BaseIO` 工程内的类型，不展示测试工程与外部工程。`Format_ADI`、`Format_CFF` 为只读格式（所有 `Write*` 返回失败结果）；`Format_MRTA` 为本实验室自有可读写格式。ADI、MRTA 成员明细见各自独立说明文档，CFF 见本文 2.6 节。
+图中只绘制 `BaseIO` 工程内的类型，不展示测试工程与外部工程。`Format_ADI`、`Format_CFF` 为只读格式（所有 `Write*` 返回失败结果）；`Format_CIFP` 支持一维曲线与二维波形读写（Array / Table 不支持）；`MRTAIO` 为本实验室自有可读写格式，含 `MrtaExperimentStore` / `MrtaT2DResultStore` 场景化封装；`Lab.NIUMAG` 三个读取器直接消费 `BasePar` 的参数/回波模型（`EchoCPMG`、`EchoSR2D`、`UserPars_NMR2D_Invresion_*`），工程内无相互调用。ADI、CIFP、MRTA、NIUMAG 成员明细见各自独立说明文档，CFF 见本文 2.6 节。
 
 ## 1.3 内部调用链
 
@@ -201,6 +222,8 @@ graph LR
 - ADI 读文件：`OpenFile` → `AdiReader.ScanFileHeader` → `ScanObjectHeaders` → `ParseDataset` / `ParseItem1` / `ParseItem2` / `ParseItem3` → DataCode=7 二维数组读取（内置 DeflateStream 解压）。
 - MRTA 写文件：`OpenFile` → 顺序追加 payload → `CloseFile` → 追加尾部索引 → 回写文件头索引偏移 / 长度 / 记录数 / CRC；读取时先读文件头与索引，按需 seek 到记录读取 payload。
 - CFF 读文件：`OpenFile` → `CffReader.Open` 读固定偏移（4288 曲线数 / 8192 数据块起点）→ 逐曲线读 1024 字节头 → 按「头 + 数据」交错布局 seek 读值 → `ExtractEchoGroups` 从 ECHOX 曲线与 TE/TW/FREQ 提取回波组。
+- CIFP 读文件：`OpenFile` → `CifpReader.Open` 4096 字节块全盘扫描（`0x8C` 表名 + `NULL TEMPLE` 排除数据块假阳性）→ 解析定义表 / CURVE / DEPTH 行 → 按曲线 `DataBlock` 读 BE float32 数据体；写文件：`CreateFile` → 模板（同源 `.cifp` 或内嵌 `CifpHeaderTemplate.bin`）定位定义表 → `WriteCurveValue` / `WriteWaveValue` → `CloseFile` 按「索引块 + 数据块×N + 定义表块」逐曲线落块。
+- 二维 T2-T1 存取：`MrtaT2DResultStore.Save` → 组回波扁平 / 拟合回波 / 二维谱 + `T2D.*` Extras → `MrtaExperimentStore.CreateFile`（`LabNmMeasurement`）→ `WriteExperiment`；`Load` → `OpenFile` → `ListExperiments` → `ReadExperiment` → 按 `T2D.Sequence` 还原为 `UserPars_NMR2D_Invresion_T2T1_SR` / `_IR`。
 
 ## 1.4 尚未实现的功能
 
@@ -211,6 +234,8 @@ graph LR
 | `CurveUtil` | `GetCurveDes` 配置加载 | 注释标注 TODO，返回输入名 |
 | `WISOperator` | 解释表 `title` 字段 | 写死为枚举名，【待确认】 |
 | `DLISOperator` | 原生 RP66 表对象读写 | 表数据经内部 Flow 元数据按表名聚合，不生成 RP66 Table 对象 |
+| `CIFPOperater` | Array / Table 读写 | `ReadArray` / `ReadTable` 返回 `null`，`WriteArray*` / `WriteTable` 返回失败结果（只支持 Curve / Wave 与 Flow 表格信息） |
+| `NiumagT2DIO` | par 的 `NTI` / `NECH2S` 校验 | 当前仅读取，不参与组数 / 回波数校验【待确认】 |
 
 
 <div style="page-break-after: always;"></div>
@@ -1626,13 +1651,120 @@ if (!opened.IsFailure)
 }
 ```
 
+## 2.7 Mrta.BaseIO.Log.Format_CIFP
+
+本命名空间实现 CIFLog 平台 CIFPlus 格式（`.cifp`）的**独立读写**，不依赖 CIFLog 平台或 CDLL.dll。文件由 4096 字节记录块组成，字符串为 UTF-16 Big-Endian，数值为 Big-Endian float32 / double；曲线定义表与数据体分块存放，读取需全盘扫描定义表，写出按「索引块 + 数据块×N + 定义表块」排列。支持一维曲线与二维波形的读写及 Flow（表格信息），Array / Table 不支持。格式要点与样例验证详见 `Log/Format_CIFP/Readme-Mrta.BaseIO.Log.Format_CIFP-2026.12.16.md`。
+
+### 2.7.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `CifpReader` | CIFP 只读解析：4096 字节块扫描、表格解析、曲线定义与 BE float 数据体读取 | 17 |
+| `CifpCurve` | 曲线定义模型（名称 / 单位 / 类型码 / 深度参数 / Nps / Npw / 块号） | 15 |
+| `CIFPOperater` | 实现 `ILoggingDataBaseOperator` 的 CIFP 读写操作器 | 29 |
+
+成员数按源码声明统计，含常量与属性。`CIFPOperater.StandardTemplatePath`（static）可指定外部写出模板；为空时使用内嵌资源 `CifpHeaderTemplate.bin`，并优先探测源文件同目录同名 `.cifp` 模板。
+
+### 2.7.2 类之间的调用关系
+
+```mermaid
+graph LR
+    Op["CIFPOperater"] --> Reader["CifpReader"]
+    Reader --> Curve["CifpCurve"]
+    Op --> IOperator["Mrta.BaseIO.Base.ILoggingDataBaseOperator"]
+    Op --> BaseCurve["Mrta.BaseIO.Base.BaseCurve"]
+```
+
+图：Format_CIFP 命名空间类型关系图
+
+`CifpReader` 是纯解析层，不依赖 `CIFPOperater`；`CIFPOperater` 在其上封装为统一的 `ILoggingDataBaseOperator` 契约，写出时负责模板选择、块布局与定义表改写。
+
+### 2.7.3 各类使用说明
+
+**`CifpReader`（类，public，IDisposable）**
+
+| 成员 | 签名 / 类型 | 可见性 | 功能 | 返回值 |
+| :--- | :--- | :--- | :--- | :--- |
+| `BlockSize` | `const int = 4096` | public | 记录块大小 | `int` |
+| `Open` | `(string)` / `(Stream, string)` | public | 打开 CIFP 并全盘扫描定义表 / 数据块 | `void` |
+| `Log` | `IReadOnlyList<string>` 属性 | public | 解析日志 | 列表 |
+| `Flows` | `IReadOnlyDictionary<string, string>` 属性 | public | 表格信息（Flow）字典 | 字典 |
+| `Curves` | `IReadOnlyList<CifpCurve>` 属性 | public | 曲线定义列表 | 列表 |
+| `IsLabWritten` | `bool` 属性 | public | 是否本实验室写出布局（文件头 `0x22=0x4C`） | 布尔 |
+| `DataStartBlock` / `TotalBlocks` | `int` 属性 | public | 数据起始块号 / 文件总块数 | 整数 |
+| `DepthTop` / `DepthBottom` / `DepthLevel` | `float` 属性 | public | DEPTH 行起止深度与采样间隔（米） | 浮点 |
+| `DepthUnit` | `string` 属性 | public | 深度单位 | 字符串 |
+| `ReadCurveValues` | `(CifpCurve, int depthCount, int valueCount)` | public | 读取指定曲线数据体（二维时按行优先展开） | `float[]` |
+| `ReadAllBodyValues` | `(CifpCurve)` | public | 读取曲线全部数据块 | `float[]` |
+| `Close` / `Dispose` | `()` | public | 关闭释放 | `void` |
+
+**`CifpCurve`（类，public）**
+
+| 属性 | 类型 | 可见性 | 功能 |
+| :--- | :--- | :--- | :--- |
+| `Name` / `TableName` | `string` | public | 曲线真名（定义块 `0x8C` 表标识）/ 定义表名 |
+| `Unit` | `string` | public | 数值单位 |
+| `TypeCode` | `int` | public | 类型码（01 一维 / 02 波形） |
+| `BlockIndex` / `RowIndex` / `DataBlock` | `int` | public | 所在定义块 / 定义表行号 / 数据块起点 |
+| `DepthTop` / `DepthBottom` / `DepthLevel` | `float` | public | 深度参数（缺省 `-9999`） |
+| `Nps` / `Npw` | `int` | public | 深度点数 / 第二维时间采样点数 |
+| `CifId` / `RecordCount` / `NextDefBlock` | `int` | public | 索引块 CIF-ID / 数据块数（-1 未知）/ 下一个定义块号 |
+
+**`CIFPOperater`（类，public sealed，IDisposable，ILoggingDataBaseOperator）**
+
+| 成员 | 签名 | 可见性 | 功能 | 返回值 |
+| :--- | :--- | :--- | :--- | :--- |
+| `OpenFile` | `(string, string)` / `(Stream, string)` | public | 打开 CIFP（路径或流） | `LoggingDataOperationResult` |
+| `CreateFile` | `(string, string)` / `(Stream, string)` | public | 新建 CIFP（按模板写入头与定义表） | `LoggingDataOperationResult` |
+| `CloseFile` / `Dispose` | `()` | public | 落盘关闭 / 释放 | `void` |
+| `GetFileName` | `()` | public | 当前文件路径 | `string` |
+| `ReadCurve` / `ReadCurveValue` | `(string)` | public | 读一维曲线对象 / 采样值 | `ICurve?` / `float[]?` |
+| `ReadWave` / `ReadWaveValue` | `(string)` | public | 读二维波形对象 / 采样值 | `IWave?` / `float[]?` |
+| `ReadArray` / `ReadArrayValue` / `ReadTable` | `(string)` | public | 不支持，返回 `null` | `null` |
+| `WriteCurve` / `WriteCurveValue` | `(ICurve)` / `(string, string, float[], float, float)` | public | 写一维曲线（定义表按模板改写） | `LoggingDataOperationResult` |
+| `WriteWave` / `WriteWaveValue` | `(IWave)` / `(string, string, float[], int, float, float)` | public | 写二维波形 | `LoggingDataOperationResult` |
+| `WriteArray` / `WriteArrayValue` / `WriteTable` | 多重载 | public | 不支持，返回失败 | `LoggingDataOperationResult` |
+| `WriteFlow` | `(string, string?)` | public | 写入 Flow（仅存内存字典，不落盘；读取时文件内表格信息优先） | `LoggingDataOperationResult` |
+| `GetCurveNames` | `()` | public | 曲线名列表（文件顺序） | `List<string>` |
+| `GetAllCurvesInfo` | `()` | public | 曲线名 → `LoggingDataType` | `Dictionary<string, LoggingDataType>` |
+| `GetAllCurvesNullValuesDictionary` / `GetAllCurvesNullValuesList` | `()` | public | 不含采样值的曲线框架 | 字典 / 列表 |
+| `ReadFlow` / `GetFlowNameList` | `(string)` / `()` | public | 读取表格信息 / Flow 名列表 | `string?` / `List<string>` |
+| `StandardTemplatePath` | `static string?` 属性 | public | 外部模板路径，为空用内嵌模板 | — |
+
+```csharp
+// CIFP 读写闭环示例 / Read then write a CIFP file
+using Mrta.BaseIO.Log.Format_CIFP;
+
+using (CIFPOperater op = new CIFPOperater())
+{
+    var opened = op.OpenFile(@"D:\data\示例.cifp", "mrtalab2020");
+    if (opened.IsSuccess)
+    {
+        List<string> names = op.GetCurveNames();
+        float[]? values = op.ReadCurveValue(names[0]);
+        Console.WriteLine($"{names[0]} 点数={values?.Length ?? 0}");
+        op.CloseFile();
+    }
+}
+
+using (CIFPOperater op = new CIFPOperater())
+{
+    var created = op.CreateFile(@"D:\data\输出.cifp", "mrtalab2020");
+    if (created.IsSuccess)
+    {
+        op.WriteCurveValue("GR", "gAPI", new float[] { 10, 20, 30 }, 1000f, 1000.5f);
+        op.CloseFile();
+    }
+}
+```
+
 <div style="page-break-after: always;"></div>
 
 # 3. 使用规范和示例
 
 ## 3.1 安装与引用
 
-在消费工程中引用 `BaseIO.csproj`。`BaseIO` 自身引用 `BaseCommon`，调用方通过传递引用可获得 `ObservableObject`。
+在消费工程中引用 `BaseIO.csproj`。`BaseIO` 自身引用 `BaseCommon` 与 `BasePar`，调用方通过传递引用可获得 `ObservableObject`、回波与二维反演参数模型。
 
 ## 3.2 典型工作流
 
@@ -1696,6 +1828,8 @@ if (opened.IsSuccess)
 | 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 40 个源文件 / 7 个命名空间更新封面、项目清单、调用图与调用链；框架与依赖按 csproj 更新 |
 | 2026-12-13 | CFF 只读格式解析与转换 | 通过 | 真实样例 653 曲线 / 24 回波组，组号 1~24；CFF→MRTA 653 条曲线全部写入、回读一致 |
 | 2026-12-14 | CFF 新仪器参数曲线命名兼容 | 通过 | 标准样例（PPOIL_rpt / CFF测试文件）回波组参数与识别结果不变；新仪器 T2D1F 样例由 `ECHOXA1P/N` 推导 `A1` 后缀读到 `TEA1/TWA1/FREQA1`（16 组 / 1 频 / TE 0.4,0.5），观测模式命中 T2D |
+| 2026-12-16 | CIFP 独立读写 | 通过 | 示例1（659×3000 点）与示例2（5 条曲线含 12 点波形）均通过「读 → 写工作副本 → 回读 → 逐点比对」；MRILP 76 条曲线 75 条与 WIS 逐点一致（TDEP 为深度道语义差异） |
+| 2026-12-16 | 说明文档按当前源码复核更新 | 通过 | 源码范围 48 → 53 文件 / 9 → 10 命名空间；补 2.7 `Format_CIFP` 章节、调用图与调用链补 CIFP / NIUMAG / 场景存储节点 |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -1722,3 +1856,4 @@ if (opened.IsSuccess)
 | 2026-12-15 | 封面 / 1.1 / 目录 / 2.3-2.6 | 6 个测井格式模块由 `BaseIO/Format_*` 迁入 `BaseIO/Log/Format_*`，命名空间统一改为 `Mrta.BaseIO.Log.Format_*`；目录锚点同步更新，MRTA 独立说明文档更名为 `Readme-Mrta.BaseIO.Log.Format_MRTA-2026.12.15.md` | `Log/Format_*.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
 | 2026-12-16 | 封面 / 1.1 | MRTA 覆盖测井、实验与井场扫描三类数据，不再是测井格式分支：由 `BaseIO/Log/Format_MRTA` 提升为 `BaseIO/MRTAIO`，命名空间改为 `Mrta.BaseIO.MRTAIO`；独立说明文档更名为 `Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md` | `MRTAIO/*.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
 | 2026-12-16 | 封面 | 源码范围按当前目录更新为 48 个源文件 / 9 个命名空间；补充 `Lab.NIUMAG`（纽迈 pea 实验数据）独立说明文档引用 | `Lab/NIUMAG/NiumagPeaIO.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
+| 2026-12-16 | 封面 / 目录 / 1.1 / 1.2 / 1.3 / 1.4 / 2.7 / 3.1 / 4 | 源码范围更新为 53 个源文件 / 10 个命名空间；新增 2.7 `Mrta.BaseIO.Log.Format_CIFP` 章节（3 类成员表 + 示例）；调用图与调用链补 CIFP、`MrtaExperimentStore` / `MrtaT2DResultStore` 与 NIUMAG 三个读取器节点；NIUMAG 说明扩为 pea 一维 + srcp T2-T1 + 多 TE pea T2-D；MRTAIO 独立文档补 9.2 二维 T2-T1 结果存取与深度 1..N 口径 | `Log/Format_CIFP/*.cs`、`Lab/NIUMAG/NiumagT2DIO.cs`、`Lab/NIUMAG/NiumagT2T1IO.cs`、`MRTAIO/MrtaT2DResultStore.cs`、`MRTAIO/MrtaExperimentStore.cs` |

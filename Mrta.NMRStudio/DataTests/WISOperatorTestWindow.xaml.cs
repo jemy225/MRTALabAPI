@@ -246,7 +246,7 @@ namespace Mrta.NMRStudio.DataTests
                 if (dialog.ShowDialog() == true)
                 {
                     FilePathTextBox.Text = dialog.FileName;
-                    SetStatus("已选择文件 / Selected: " + dialog.FileName);
+                    BtnOpenFile_Click(sender, e); // 选择后直接打开 / Open immediately after selection
                 }
             });
         }

@@ -1,0 +1,147 @@
+<Window x:Class="Mrta.NMRStudio.ApplyModules.Lab.LabT2InversionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="一维核磁实验数据处理分析" Height="780" Width="1180"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="Btn" TargetType="Button">
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="Margin" Value="0,2,6,2" />
+            <Setter Property="Background" Value="#F0F4FA" />
+            <Setter Property="BorderBrush" Value="#C9D4E3" />
+        </Style>
+        <Style x:Key="Lbl" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="6,2,4,2" />
+            <Setter Property="Foreground" Value="#334155" />
+        </Style>
+        <Style x:Key="Tbx" TargetType="TextBox">
+            <Setter Property="Width" Value="90" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Margin" Value="0,2,8,2" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="#E4E9F0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 文件区 -->
+        <GroupBox Grid.Row="0" Header="数据文件 / Data file" Margin="8,8,8,0" Padding="6,4">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="源文件" Style="{StaticResource Lbl}" Width="52" />
+                    <Button DockPanel.Dock="Right" x:Name="BtnSelect" Content="选择数据文件..." Style="{StaticResource Btn}" Click="BtnSelect_Click" />
+                    <TextBox x:Name="SourcePathTextBox" IsReadOnly="True" Margin="4,2" VerticalContentAlignment="Center" />
+                </DockPanel>
+                <WrapPanel Margin="0,4,0,0">
+                    <TextBlock Text="格式" Style="{StaticResource Lbl}" />
+                    <ComboBox x:Name="ReaderComboBox" Width="180" Height="24" Margin="0,2,10,2"
+                              ToolTip="数据读取器：当前纽迈 pea，预留其它格式接口">
+                        <ComboBoxItem Content="纽迈 pea (Niumag)" IsSelected="True" />
+                    </ComboBox>
+                    <TextBlock Text="MRTA 工区" Style="{StaticResource Lbl}" />
+                    <TextBox x:Name="WorkFilePathTextBox" IsReadOnly="True" Width="360" Height="24"
+                             Margin="0,2,6,2" VerticalContentAlignment="Center" />
+                    <TextBlock x:Name="StatusTextBlock" Text="尚未加载数据 / No data loaded" Foreground="#2E9E5B"
+                               VerticalAlignment="Center" Margin="8,2" />
+                </WrapPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- 主标签 -->
+        <TabControl Grid.Row="1" x:Name="MainTab" Margin="8,6,8,0">
+            <!-- 回波回放 -->
+            <TabItem Header="1. 回波回放 / Echo replay">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Grid.Column="0" Header="回波参数 / Echo parameters" Padding="6">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="EchoInfoTextBlock" FontFamily="Consolas" FontSize="12"
+                                       TextWrapping="Wrap" Text="加载数据后显示回波采集参数" />
+                        </ScrollViewer>
+                    </GroupBox>
+                    <Grid Grid.Column="1" Margin="8,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <oxy:PlotView x:Name="EchoPlotView" Grid.Row="0" />
+                        <WrapPanel Grid.Row="1" Margin="0,4,0,0">
+                            <TextBlock Text="曲线" Style="{StaticResource Lbl}" />
+                            <ComboBox x:Name="EchoSeriesComboBox" Width="150" Height="24" Margin="0,2,10,2"
+                                      SelectionChanged="EchoSeriesComboBox_SelectionChanged">
+                                <ComboBoxItem Content="幅度 Amplitude" IsSelected="True" />
+                                <ComboBoxItem Content="实部 Real" />
+                                <ComboBoxItem Content="虚部 Imaginary" />
+                            </ComboBox>
+                            <CheckBox x:Name="ChkLogX" Content="对数时间轴" Margin="4,2" VerticalAlignment="Center" Click="EchoOption_Click" />
+                            <CheckBox x:Name="ChkLogY" Content="对数幅度轴" Margin="4,2" VerticalAlignment="Center" Click="EchoOption_Click" />
+                        </WrapPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- T2 谱反演 -->
+            <TabItem Header="2. T2 谱反演 / T2 inversion">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <GroupBox Grid.Row="0" Header="反演参数 / Inversion parameters" Padding="6">
+                        <WrapPanel>
+                            <TextBlock Text="T2 最小" Style="{StaticResource Lbl}" />
+                            <TextBox x:Name="XMinTextBox" Text="0.01" Style="{StaticResource Tbx}" />
+                            <TextBlock Text="T2 最大" Style="{StaticResource Lbl}" />
+                            <TextBox x:Name="XMaxTextBox" Text="1000" Style="{StaticResource Tbx}" />
+                            <TextBlock Text="布点数" Style="{StaticResource Lbl}" />
+                            <TextBox x:Name="XNoCountTextBox" Text="256" Style="{StaticResource Tbx}" />
+                            <TextBlock Text="正则因子 Alfa" Style="{StaticResource Lbl}" />
+                            <TextBox x:Name="AlfaTextBox" Text="0.5" Style="{StaticResource Tbx}" />
+                            <TextBlock Text="起始回波" Style="{StaticResource Lbl}" />
+                            <TextBox x:Name="StartEchoTextBox" Text="1" Style="{StaticResource Tbx}" />
+                            <CheckBox x:Name="ChkBoundary" Content="边界约束" IsChecked="True" Margin="4,2" VerticalAlignment="Center" />
+                            <TextBlock Text="算法" Style="{StaticResource Lbl}" />
+                            <ComboBox x:Name="AlgorithmComboBox" Width="170" Height="24" Margin="0,2,10,2"
+                                      ToolTip="实验版：A矩阵+REVMAX，默认重采样；测井版：BRD 迭代">
+                                <ComboBoxItem Content="实验版(矩阵/重采样)" IsSelected="True" />
+                                <ComboBoxItem Content="测井版(BRD)" />
+                            </ComboBox>
+                            <TextBlock Text="重采样点数" Style="{StaticResource Lbl}" />
+                            <TextBox x:Name="ResampleTextBox" Text="200" Style="{StaticResource Tbx}" />
+                            <Button x:Name="BtnInvert" Content="执行反演" Style="{StaticResource Btn}" Click="BtnInvert_Click" />
+                            <Button x:Name="BtnSaveSpectrum" Content="保存 T2 谱到 MRTA" Style="{StaticResource Btn}" Click="BtnSaveSpectrum_Click" />
+                        </WrapPanel>
+                    </GroupBox>
+                    <Grid Grid.Row="1" Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <GroupBox Grid.Column="0" Header="回波拟合 / Echo fit" Padding="4" Margin="0,0,4,0">
+                            <oxy:PlotView x:Name="FitPlotView" />
+                        </GroupBox>
+                        <GroupBox Grid.Column="1" Header="T2 谱 / Spectrum" Padding="4" Margin="4,0,0,0">
+                            <oxy:PlotView x:Name="SpectrumPlotView" />
+                        </GroupBox>
+                    </Grid>
+                    <TextBox Grid.Row="2" x:Name="InversionResultTextBlock" IsReadOnly="True" Height="60"
+                             Margin="0,6,0,0" FontFamily="Consolas" Text="反演结果将在这里显示" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <TextBlock Grid.Row="2" x:Name="BottomStatusTextBlock" Text="就绪 / Ready" Margin="10,4" Foreground="#64748B" />
+    </Grid>
+</Window>

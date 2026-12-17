@@ -7,7 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
-using Mrta.BaseAL.Common.Inversion;
+using Mrta.BaseAL.Logging;
 using Mrta.BaseAL.Logging;
 using Mrta.BaseIO.Base;
 using Mrta.BaseIO.MRTAIO;

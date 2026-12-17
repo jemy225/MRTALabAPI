@@ -27,6 +27,8 @@ namespace Mrta.NMRStudio.DataTests
         private const int MaxHeatSlices = 256;
 
         private MRTAOperator? _operator;
+        private MrtaExperimentStore? _experimentStore;
+        private List<ExperimentRow> _experiments = new List<ExperimentRow>();
         private List<MrtaRecordInfo> _records = new List<MrtaRecordInfo>();
         private List<MrtaRecordInfo> _curveRecords = new List<MrtaRecordInfo>();
         private CurrentCurve? _current;
@@ -67,7 +69,11 @@ namespace Mrta.NMRStudio.DataTests
                 Filter = "MRTA 文件 (*.mrta)|*.mrta|所有文件 (*.*)|*.*",
                 FileName = FilePathTextBox.Text
             };
-            if (dialog.ShowDialog() == true) FilePathTextBox.Text = dialog.FileName;
+            if (dialog.ShowDialog() == true)
+            {
+                FilePathTextBox.Text = dialog.FileName;
+                OpenForTest(dialog.FileName); // 选择后直接打开 / Open immediately after selection
+            }
         }
 
         private void BtnOpenFile_Click(object sender, RoutedEventArgs e)
@@ -94,78 +100,45 @@ namespace Mrta.NMRStudio.DataTests
             _operator?.Dispose();
             _operator = op;
             FilePathTextBox.Text = path;
-            StatusTextBlock.Text = "已打开 / Opened: " + Path.GetFileName(path);
+
+            // 自动判别场景：文件头 SceneKind + 记录特征兜底，实验场景用实验接口打开
+            bool isExperiment = DetectExperimentScene(op);
+            if (isExperiment && !OpenExperiments(path))
+            {
+                // 实验接口打开失败时回退到通用记录视图，保证文件仍可查看
+                isExperiment = false;
+            }
+
+            StatusTextBlock.Text = "已打开 / Opened: " + Path.GetFileName(path)
+                + (isExperiment ? "（实验场景 / Experiment scene）" : string.Empty);
             RefreshAll();
-            Log("已打开 MRTA 文件 / Opened: " + path + "（记录 " + _records.Count + " 条）");
+            if (isExperiment)
+            {
+                MainTab.SelectedItem = ExperimentTab;
+                Log("已按实验场景打开 / Opened as experiment file: " + path + "（实验 " + _experiments.Count + " 个）");
+            }
+            else
+            {
+                MainTab.SelectedIndex = 0;
+                Log("已打开 MRTA 文件 / Opened: " + path + "（记录 " + _records.Count + " 条）");
+            }
             return true;
         }
 
-        private void BtnCreateFile_Click(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// 判别文件是否为实验场景：优先文件头 SceneKind，未标记时用 Experiments 目录 Flow 兜底。
+        /// </summary>
+        private static bool DetectExperimentScene(MRTAOperator op)
         {
-            SaveFileDialog dialog = new SaveFileDialog
-            {
-                Filter = "MRTA 文件 (*.mrta)|*.mrta",
-                FileName = string.IsNullOrWhiteSpace(FilePathTextBox.Text) ? "新建测试.mrta" : FilePathTextBox.Text
-            };
-            if (dialog.ShowDialog() != true) return;
-            string path = dialog.FileName;
-            MRTAOperator op = new MRTAOperator();
-            LoggingDataOperationResult result = op.CreateFile(path, Password);
-            if (result.IsFailure)
-            {
-                Log("新建失败 / Create failed: " + result.ErrorMessage);
-                op.Dispose();
-                return;
-            }
-            _operator?.Dispose();
-            _operator = op;
-            FilePathTextBox.Text = path;
-            op.SetSceneInfo(SelectedScene(), SceneNameTextBox.Text, SceneMetaTextBox.Text);
-            StatusTextBlock.Text = "已新建 / Created: " + Path.GetFileName(path);
-            RefreshAll();
-            Log("已新建 MRTA 文件 / Created: " + path + "（关闭窗口或点「关闭并落盘」写入索引）");
-        }
-
-        private void BtnCloseFile_Click(object sender, RoutedEventArgs e)
-        {
-            if (_operator == null) { Log("当前没有打开的文件 / No file is open"); return; }
-            string name = _operator.GetFileName();
-            _operator.CloseFile();
-            _operator = null;
-            _records.Clear();
-            _curveRecords.Clear();
-            RecordGrid.ItemsSource = null;
-            CurveListBox.ItemsSource = null;
-            ValueGrid.ItemsSource = null;
-            CurvePlot.Model = null;
-            _current = null;
-            StatusTextBlock.Text = "已关闭并落盘 / Closed: " + Path.GetFileName(name);
-            Log("已关闭并写入尾部索引 / Closed and flushed: " + name);
-        }
-
-        private void BtnApplyScene_Click(object sender, RoutedEventArgs e)
-        {
-            MrtaSceneKind kind = SelectedScene();
-            if (_operator != null)
-            {
-                LoggingDataOperationResult result = _operator.SetSceneInfo(
-                    kind, SceneNameTextBox.Text, SceneMetaTextBox.Text);
-                if (result.IsFailure) { Log("应用场景失败 / Scene failed: " + result.ErrorMessage); return; }
-            }
-            SceneStatusTextBlock.Text = "场景 / Scene: " + kind + " | " + SceneNameTextBox.Text;
-            Log("已应用场景标记（写入需关闭文件落盘）/ Scene set: " + kind);
-        }
-
-        private MrtaSceneKind SelectedScene()
-        {
-            switch (SceneComboBox.SelectedIndex)
-            {
-                case 1: return MrtaSceneKind.LabNmMeasurement;
-                case 2: return MrtaSceneKind.SimulationNmMeasurement;
-                case 3: return MrtaSceneKind.FieldNmScan;
-                case 4: return MrtaSceneKind.Custom;
-                default: return MrtaSceneKind.GeneralLogging;
-            }
+            MrtaSceneKind kind = op.GetSceneInfo().Kind;
+            // 实验场景标记：以文件头为准
+            if (kind == MrtaSceneKind.LabNmMeasurement || kind == MrtaSceneKind.SimulationNmMeasurement)
+                return true;
+            if (kind != MrtaSceneKind.GeneralLogging && kind != MrtaSceneKind.Custom)
+                return false;
+            // 文件头未明确标记实验时，用多实验目录 Flow 兜底判别
+            return op.GetRecordInfos().Any(r => r.RecordType == MrtaRecordType.Flow
+                && string.Equals(r.Name, MrtaExperimentStore.CatalogFlowName, StringComparison.OrdinalIgnoreCase));
         }
 
         private void UpdateSceneStatus()
@@ -179,7 +152,21 @@ namespace Mrta.NMRStudio.DataTests
             SceneStatusTextBlock.Text = "场景 / Scene: " + scene.Kind + " | " + scene.Name
                 + (string.IsNullOrWhiteSpace(scene.Metadata) ? string.Empty : " | " + scene.Metadata);
             SceneNameTextBox.Text = scene.Name;
-            SceneMetaTextBox.Text = scene.Metadata;
+            SetSceneCombo(scene.Kind);
+        }
+
+        /// <summary>把文件场景同步到顶部场景下拉框，使判别结果在既有控件上可见 / Syncs file scene to the combo.</summary>
+        private void SetSceneCombo(MrtaSceneKind kind)
+        {
+            int index = kind switch
+            {
+                MrtaSceneKind.LabNmMeasurement => 1,
+                MrtaSceneKind.SimulationNmMeasurement => 2,
+                MrtaSceneKind.FieldNmScan => 3,
+                MrtaSceneKind.Custom => 4,
+                _ => 0
+            };
+            if (SceneComboBox.SelectedIndex != index) SceneComboBox.SelectedIndex = index;
         }
 
         private void RefreshAll()
@@ -189,6 +176,124 @@ namespace Mrta.NMRStudio.DataTests
             RefreshFlows();
             UpdateSceneStatus();
         }
+
+        #region 实验场景 / Experiment scene
+
+        /// <summary>用实验接口打开文件并填充多实验列表 / Opens file via experiment store.</summary>
+        private bool OpenExperiments(string path)
+        {
+            MrtaExperimentStore? store = null;
+            try
+            {
+                store = new MrtaExperimentStore();
+                LoggingDataOperationResult opened = store.OpenFile(path);
+                if (opened.IsFailure)
+                {
+                    Log("实验接口打开失败 / Experiment open failed: " + opened.ErrorMessage);
+                    store.Dispose();
+                    return false;
+                }
+                _experimentStore?.Dispose();
+                _experimentStore = store;
+                RefreshExperiments();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log("实验接口打开异常 / Experiment open exception: " + ex.Message);
+                store?.Dispose();
+                return false;
+            }
+        }
+
+        private void RefreshExperiments()
+        {
+            _experiments.Clear();
+            ExperimentGrid.ItemsSource = null;
+            if (_experimentStore == null)
+            {
+                ExperimentDetailTextBox.Text = "当前文件不是实验场景 / Not an experiment file";
+                return;
+            }
+            foreach (MrtaExperimentEntry entry in _experimentStore.ListExperiments())
+            {
+                MrtaExperimentData? data = _experimentStore.ReadExperiment(entry.Id);
+                _experiments.Add(new ExperimentRow(entry, data));
+            }
+            ExperimentGrid.ItemsSource = _experiments;
+            ExperimentDetailTextBox.Text = "实验 " + _experiments.Count + " 个；双击行读取详情 / "
+                + _experiments.Count + " experiments; double-click for details";
+        }
+
+        private void BtnRefreshExperiments_Click(object sender, RoutedEventArgs e)
+        {
+            RefreshExperiments();
+        }
+
+        private void ExperimentGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ExperimentGrid.SelectedItem is not ExperimentRow row) return;
+            ShowExperimentDetail(row);
+        }
+
+        private void ExperimentGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (ExperimentGrid.SelectedItem is ExperimentRow row) ShowExperimentDetail(row);
+        }
+
+        private void ShowExperimentDetail(ExperimentRow row)
+        {
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            sb.AppendLine("实验 / Experiment: " + row.Id + " | " + row.Name);
+            sb.AppendLine("场景 / Scene: " + row.SceneText + " | 创建 / Created: " + row.CreatedUtc);
+            sb.AppendLine("备注 / Note: " + row.Note);
+            sb.AppendLine("样品号 / SampleNo: " + row.SampleNo + " | 样品深度 / Depth: " + row.SampleDepth.ToString("F3", CultureInfo.InvariantCulture));
+            sb.AppendLine("岩性 / Lithology: " + row.Lithology);
+            sb.AppendLine("Te=" + row.Te.ToString("F4", CultureInfo.InvariantCulture)
+                + " Tw=" + row.Tw.ToString("F4", CultureInfo.InvariantCulture)
+                + " 回波数 / EchoCount=" + row.EchoCount);
+            sb.AppendLine("回波点数 / Echo samples: " + row.EchoSamples
+                + " | T2 谱点数 / T2 samples: " + row.SpectrumCount);
+            ExperimentDetailTextBox.Text = sb.ToString();
+        }
+
+        /// <summary>实验列表行模型 / Experiment list row view model.</summary>
+        private sealed class ExperimentRow
+        {
+            public string Id { get; } = string.Empty;
+            public string Name { get; } = string.Empty;
+            public string SceneText { get; } = string.Empty;
+            public string SampleNo { get; } = string.Empty;
+            public string Lithology { get; } = string.Empty;
+            public float SampleDepth { get; }
+            public float Te { get; }
+            public float Tw { get; }
+            public int EchoCount { get; }
+            public string Note { get; } = string.Empty;
+            public int EchoSamples { get; }
+            public int SpectrumCount { get; }
+            public string CreatedUtc { get; } = string.Empty;
+
+            public ExperimentRow(MrtaExperimentEntry entry, MrtaExperimentData? data)
+            {
+                Id = entry.Id;
+                Name = entry.Name;
+                SceneText = entry.Scene.ToString();
+                CreatedUtc = entry.CreatedUtc;
+                Note = entry.Note;
+                if (data == null) return;
+                SampleNo = data.SampleInfo?.SampleNo ?? string.Empty;
+                Lithology = data.SampleInfo?.Lithology ?? string.Empty;
+                SampleDepth = data.SampleInfo?.Depth ?? 0f;
+                Te = data.EchoParameters?.Te ?? 0f;
+                Tw = data.EchoParameters?.Tw ?? 0f;
+                EchoCount = data.EchoParameters?.EchoCount ?? 0;
+                EchoSamples = data.EchoValues?.Length ?? 0;
+                SpectrumCount = data.T2Spectrum?.Length ?? 0;
+            }
+        }
+
+        #endregion
 
         #endregion
 
@@ -930,6 +1035,8 @@ namespace Mrta.NMRStudio.DataTests
         {
             _operator?.Dispose();
             _operator = null;
+            _experimentStore?.Dispose();
+            _experimentStore = null;
         }
 
         #endregion

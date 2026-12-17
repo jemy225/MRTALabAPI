@@ -18,9 +18,9 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 
 项目范围：
 
-1. **数据层**（已实现）：测井数据格式读写与转换，支持 DLIS、WIS、LAS 2.0、ADI（只读）与 CFF（只读）；MRTA 通用核磁格式（测井 / 实验 / 井场扫描，多 Experiment 场景化存储）；纽迈（NIUMAG）pea 一维实验原始数据解析。
+1. **数据层**（已实现）：测井数据格式读写与转换，支持 DLIS、WIS、LAS 2.0、ADI（只读）、CFF（只读）与 CIFP（CIFLog CIFPlus，曲线 / 波形读写）；MRTA 通用核磁格式（测井 / 实验 / 井场扫描，多 Experiment 场景化存储，含二维 T2-T1 反演结果存取）；纽迈（NIUMAG）pea 一维、srcp 二维 T2-T1（SR / IR）与多 TE pea 二维 T2-D 实验原始数据解析。
 2. **核磁测井数据处理分析**（部分实现）：斯伦贝谢（SLB）CMR 数据解析、回波预处理、一维 T2 谱反演与 T2 谱参数分析模块已落地；中海油服（COSL）CFF 原始数据解析、EMRT 回波生成与一维 T2 谱反演模块已落地。
-3. **核磁实验数据处理分析**（部分实现）：纽迈 pea + par 全参数读取、回波图形显示（幅度 / 实部 / 虚部、线性 / 对数轴）与转 MRTA 已落地；实验数据处理与解释待补充【待确认】。
+3. **核磁实验数据处理分析**（部分实现）：纽迈 pea + par 全参数读取、回波图形显示（幅度 / 实部 / 虚部、线性 / 对数轴）与转 MRTA 已落地；实验一维 T2 谱反演（pea 转 MRTA 工区为输入）与二维 T2-T1 谱反演（SR / IR，二维热力图 + T1/T2 投影）已落地；实验数据处理与解释待补充【待确认】。
 4. **其他低场核磁共振相关工作**（规划中）：
 
 本仓库只公开 Mrta.NMRStudio 的源码。底层实现（`BaseCommon`、`BaseAL`、`BaseIO`、`BasePar`）以通过 NuGet 分发，不包含在本仓库中，其使用受各自许可条款约束。
@@ -43,7 +43,8 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 | ADI 只读测试 | ADI 文件头、曲线列表（带过滤）、二维波形预览与解析日志 |
 | MRTA 通用格式测试 | MRTA 文件读写、曲线 / Flow / 场景元数据、热力图绘图与格式转换；多实验场景化读写（样品信息 / 回波 / T2 谱 / 二维谱 / 分析结果） |
 | CFF 只读解析测试 | 中海油服 CFF 原始文件的曲线 / 回波组只读解析、二维波形预览与转 MRTA |
-| 格式互转 DLIS / WIS / LAS | 选择曲线与参数，转换成目标格式并回读校验 |
+| CIFP 读写测试 | CIFLog CIFPlus 格式的曲线 / 波形读写、写工作副本回读校验与转 MRTA |
+| 格式互转 DLIS / WIS / LAS / MRTA / CIFP | 选择曲线与参数，转换成目标格式并回读校验 |
 | SLB 数据解析 | 斯伦贝谢 CMR / Plus / NG / NG2 模式识别、原始数据解析并另存工区 |
 | SLB 回波预处理 | 相位角计算、回波深度叠加与旋转、孔隙度刻度、A/B/C/D/P/F 编组 |
 | 一维 T2 反演 | 参数设置、单点测试、多组批量反演，输出 T2 谱（DIST*）与拟合回波（FECHO*） |
@@ -51,6 +52,9 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 | COSL 原始数据解析（CFF） | 中海油服 CFF 数据解析并另存工区，回波分组信息写入配置流 |
 | COSL 回波生成（EMRT） | 逐组成形、刻度 / 错相 / 温度 / 增益校正、PAPS 叠加、自动编组与时深转换，新仪器 P/N 相位预处理 |
 | 纽迈 pea 一维数据解析 | pea + par 全部采集参数读取与表格展示、回波曲线图形显示（幅度 / 实部 / 虚部、线性 / 对数轴）、par 缺失或不匹配提示与手动重要参数输入、转 MRTA 并回读校验 |
+| 纽迈二维核磁数据解析测试 | SR-CPMG / IR-CPMG（srcp）与 T2-D（多 TE pea）三类二维原始数据解析，二维热力图 + T1 / T2 投影显示 |
+| 实验一维 T2 谱反演 | 以 MRTA 工区为输入（pea 自动转 MRTA），原始回波回放与一维 T2 谱反演 |
+| 二维 T2-T1 谱反演 | 加载 SR / IR 二维数据，执行二维反演并以热力图 + T1 / T2 投影显示结果，可保存 / 加载 MRTA 工区 |
 
 ---
 
@@ -61,13 +65,14 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 ```text
 Mrta.NMRStudio/
 ├── GeneralTests/      常规测试：基础功能自检与属性同步验证
-├── DataTests/         数据测试：DLIS / WIS / LAS / ADI / MRTA / CFF 读写器与格式互转引擎
+├── DataTests/         数据测试：DLIS / WIS / LAS / ADI / MRTA / CFF / CIFP 读写器、纽迈一维 / 二维解析与格式互转引擎
 ├── AlgorithmTests/    算法测试：CurveUtil 曲线处理可视化
-├── PlotTests/         绘图支持：基于 OxyPlot 的曲线与热力图绘制
+├── PlotTests/         绘图支持：基于 OxyPlot 的曲线与热力图绘制（含 NMR2DHeatMapView 二维谱热力图）
 ├── ApplyModules/      应用模块
 │   ├── SLB/              SLB 数据解析与回波预处理窗口
 │   ├── COSL/             COSL CFF 原始数据解析窗口与 EMRT 回波生成窗口
-│   └── LogCommon/        一维 T2 反演、T2 谱参数分析窗口与曲线参数 / 帮助公共视图
+│   ├── LogCommon/        核磁测井一维 T2 反演、T2 谱参数分析窗口与曲线参数 / 帮助公共视图
+│   └── Lab/              核磁实验处理窗口：实验一维 T2 谱反演、二维 T2-T1 谱反演
 ├── MainWindow.xaml    主窗口与功能入口
 └── Mrta.NMRStudio.csproj     项目文件
 ```
@@ -87,7 +92,7 @@ Mrta.NMRStudio/
 | OxyPlot.Wpf 2.2.0 | 开源 NuGet 包 | 曲线绘制与二维热力图 |
 | BaseCommon | 闭源 NuGet 包 | 通用基础类型与 `ObservableObject` |
 | BaseAL | 闭源 NuGet 包 | 算法实现 |
-| BaseIO | 闭源 NuGet 包 | 数据契约与 DLIS / WIS / LAS 读写器 |
+| BaseIO | 闭源 NuGet 包 | 数据契约与各测井格式 / MRTA / 纽迈实验数据读写器 |
 | BasePar | 闭源 NuGet 包 | 参数与模型类型 |
 
 > 四个闭源包已发布到 NuGet，在 NuGet 包管理器中搜索 **MRTALabAPI** 即可找到。在 `Mrta.NMRStudio.csproj` 中以 `PackageReference` 引用对应包，不要使用本地 DLL 路径或 `ProjectReference`。
@@ -120,8 +125,10 @@ Mrta.NMRStudio/
 | DLIS | 支持 | 支持 | 支持 | 支持 |
 | WIS | 支持 | 支持 | 不支持 | 支持 |
 | LAS 2.0 | 支持 | 不支持 | 不支持 | 不支持 |
+| MRTA | 支持 | 支持 | 支持 | 支持 |
+| CIFP | 支持 | 支持 | 不支持 | 接口支持（仅内存，不落盘） |
 
-LAS 2.0 的目标深度轴为等间距，整个文件共用一条深度轴，以首条选中曲线为准。
+LAS 2.0 的目标深度轴为等间距，整个文件共用一条深度轴，以首条选中曲线为准。CIFP 写出时优先使用源文件同目录同名 `.cifp` 作为模板，其次使用标准样例模板，确保 CIFLog 商业软件可读。
 
 ---
 
@@ -130,6 +137,7 @@ LAS 2.0 的目标深度轴为等间距，整个文件共用一条深度轴，以
 - **深度方向**：绘图时深度为纵坐标（Y 轴，向下增大），采样值为横坐标（X 轴）。
 - **深度单位**：读出后统一换算为米（`m`），同时保留原始单位字符串与到米的换算系数用于溯源。
 - **空值**：测井数据中的空值与控制值使用 `-9999` 或 `-9999.9`，不使用 `float.NaN`。
+- **热力图**：绘制二维谱 / 曲线热力图时默认开启插值（`HeatMapSeries.Interpolate = true`）。
 - **写入安全**：所有写入操作只作用于新建的工作副本，原始样例文件保持只读。
 
 ---

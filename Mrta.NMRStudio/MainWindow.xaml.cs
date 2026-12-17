@@ -2,6 +2,7 @@
 using Mrta.NMRStudio.AlgorithmTests;
 using Mrta.NMRStudio.ApplyModules;
 using Mrta.NMRStudio.ApplyModules.COSL;
+using Mrta.NMRStudio.ApplyModules.Lab;
 using Mrta.NMRStudio.ApplyModules.LogCommon;
 using Mrta.NMRStudio.ApplyModules.SLB;
 using Mrta.NMRStudio.DataTests;
@@ -200,11 +201,57 @@ namespace Mrta.NMRStudio
         }
 
         /// <summary>
+        /// 打开 CIFP（CIFPlus）测井数据读写测试窗口。
+        /// </summary>
+        private void Button_CIFPOperatorTest_Click(object sender, RoutedEventArgs e)
+        {
+            CIFPOperatorTestWindow window = new CIFPOperatorTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
         /// 打开纽迈（NIUMAG）pea 一维核磁数据解析测试窗口。
         /// </summary>
         private void Button_NiumagPeaTest_Click(object sender, RoutedEventArgs e)
         {
             NiumagPeaTestWindow window = new NiumagPeaTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.Show();
+        }
+
+        /// <summary>
+        /// 打开实验室一维 T2 谱反演窗口（pea → MRTA → 回波回放 / T2 谱反演）。
+        /// </summary>
+        private void Button_Niumag2DParseTest_Click(object sender, RoutedEventArgs e)
+        {
+            Niumag2DParseTestWindow window = new Niumag2DParseTestWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.ShowDialog();
+        }
+
+        private void Button_LabT2DProcess_Click(object sender, RoutedEventArgs e)
+        {
+            LabT2DProcessWindow window = new LabT2DProcessWindow
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.ShowDialog();
+        }
+
+        private void Button_LabT2Inversion_Click(object sender, RoutedEventArgs e)
+        {
+            LabT2InversionWindow window = new LabT2InversionWindow
             {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

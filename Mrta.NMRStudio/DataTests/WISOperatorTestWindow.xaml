@@ -76,7 +76,7 @@
                     <TextBlock DockPanel.Dock="Left" Text="路径" Style="{StaticResource LabelStyle}" />
                     <Button DockPanel.Dock="Right" x:Name="BtnCloseFile" Content="关闭文件" Style="{StaticResource ButtonStyle}" Click="BtnCloseFile_Click" />
                     <Button DockPanel.Dock="Right" x:Name="BtnCreateFile" Content="新建文件" Style="{StaticResource ButtonStyle}" Click="BtnCreateFile_Click" />
-                    <Button DockPanel.Dock="Right" x:Name="BtnOpenFile" Content="打开文件" Style="{StaticResource ButtonStyle}" Click="BtnOpenFile_Click" />
+                    
                     <Button DockPanel.Dock="Right" x:Name="BtnSelectFile" Content="选择文件..." Style="{StaticResource ButtonStyle}" Click="BtnSelectFile_Click" />
                     <TextBox x:Name="FilePathTextBox" IsReadOnly="True" Margin="4,2" VerticalContentAlignment="Center" />
                 </DockPanel>

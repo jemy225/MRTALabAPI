@@ -11,6 +11,7 @@ using Mrta.BaseIO.Log.Format_DLIS;
 using Mrta.BaseIO.Log.Format_LAS;
 using Mrta.BaseIO.MRTAIO;
 using Mrta.BaseIO.Log.Format_WIS;
+using Mrta.BaseIO.Log.Format_CIFP;
 
 namespace Mrta.NMRStudio.DataTests
 {
@@ -104,7 +105,13 @@ namespace Mrta.NMRStudio.DataTests
         internal const string AccessPassword = "mrtalab2020";
 
         /// <summary>支持的三种目标格式 / Supported target formats</summary>
-        public static readonly string[] Formats = { "DLIS", "WIS", "LAS", "MRTA" };
+        public static readonly string[] Formats = { "DLIS", "WIS", "LAS", "MRTA", "CIFP" };
+
+        /// <summary>
+        /// CIFP 标准模板路径：写出 CIFP 时以该文件的完整头部为模板，保证 CIFLog 商业软件兼容。
+        /// Standard CIFP template used as header base when writing CIFP.
+        /// </summary>
+        public static string? CifpTemplatePath { get; set; }
 
         private ILoggingDataBaseOperator? _Source;
         private bool _OwnsSource;
@@ -127,6 +134,7 @@ namespace Mrta.NMRStudio.DataTests
             if (ext == ".mrta") return "MRTA";
             if (ext == ".adi") return "ADI";
             if (ext == ".cff") return "CFF";
+            if (ext == ".cifp") return "CIFP";
             return string.Empty;
         }
 
@@ -141,6 +149,7 @@ namespace Mrta.NMRStudio.DataTests
                 case "MRTA": return new MRTAOperator();
                 case "ADI": return new ADIOperator();
                 case "CFF": return new CFFOperator();
+                case "CIFP": return new CIFPOperater();
                 default: throw new ArgumentException("不支持的格式 / Unsupported format: " + format);
             }
         }
@@ -166,6 +175,8 @@ namespace Mrta.NMRStudio.DataTests
                 case "MRTA":
                     return type == LoggingDataType.Curve || type == LoggingDataType.Wave
                         || type == LoggingDataType.Array;
+                case "CIFP":
+                    return type == LoggingDataType.Curve || type == LoggingDataType.Wave;
                 default:
                     return false;
             }
@@ -175,7 +186,7 @@ namespace Mrta.NMRStudio.DataTests
         public static bool SupportsFlow(string targetFormat)
         {
             string f = targetFormat.ToUpperInvariant();
-            return f == "DLIS" || f == "WIS" || f == "MRTA";
+            return f == "DLIS" || f == "WIS" || f == "MRTA" || f == "CIFP";
         }
 
         /// <summary>目标格式能力说明 / Human-readable capability note for the target</summary>
@@ -191,6 +202,8 @@ namespace Mrta.NMRStudio.DataTests
                     return "LAS 2.0：仅支持一维曲线，且整个文件共用一条等间距深度轴（以首条曲线为准）；不支持波形、阵列与 Flow 参数。";
                 case "MRTA":
                     return "MRTA：支持一维曲线、二维波形、阵列曲线与 Flow 参数；场景标记与显式深度由格式原生保存。";
+                case "CIFP":
+                    return "CIFP：支持一维曲线、二维波形与 Flow 参数；不支持阵列曲线。写出时以标准样例头部为模板（CIFLog 兼容）。";
                 default:
                     return string.Empty;
             }
@@ -454,6 +467,19 @@ namespace Mrta.NMRStudio.DataTests
                 target = CreateOperator(targetFormat);
                 // DLIS 默认每条写入都全量重写文件，批量转换时改为关闭时一次性落盘。
                 if (target is DLISOperator dlis) dlis.AutoFlush = false;
+
+                // CIFP 写出模板：优先显式指定；否则自动探测源文件同目录的同名 .cifp
+                // （不同 CIFP 生成器的定义表偏移不同，用同源模板才能保证商业软件兼容）。
+                if (targetFormat.ToUpperInvariant() == "CIFP")
+                {
+                    string? tpl = CifpTemplatePath;
+                    if (string.IsNullOrWhiteSpace(tpl) && !string.IsNullOrWhiteSpace(SourcePath))
+                    {
+                        string candidate = Path.ChangeExtension(SourcePath, ".cifp");
+                        if (File.Exists(candidate)) tpl = candidate;
+                    }
+                    CIFPOperater.StandardTemplatePath = tpl;
+                }
 
                 LoggingDataOperationResult created = target.CreateFile(fullTarget, AccessPassword);
                 if (created.IsFailure)

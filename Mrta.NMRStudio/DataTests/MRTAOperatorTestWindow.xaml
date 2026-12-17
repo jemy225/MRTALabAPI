@@ -70,9 +70,7 @@
             <StackPanel>
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Left" Text="文件" Style="{StaticResource LabelStyle}" />
-                    <Button DockPanel.Dock="Right" x:Name="BtnCloseFile" Content="关闭并落盘" Style="{StaticResource ButtonStyle}" Click="BtnCloseFile_Click" />
-                    <Button DockPanel.Dock="Right" x:Name="BtnCreateFile" Content="新建 MRTA" Style="{StaticResource ButtonStyle}" Click="BtnCreateFile_Click" />
-                    <Button DockPanel.Dock="Right" x:Name="BtnOpenFile" Content="打开" Style="{StaticResource ButtonStyle}" Click="BtnOpenFile_Click" />
+                    
                     <Button DockPanel.Dock="Right" x:Name="BtnSelectFile" Content="选择..." Style="{StaticResource ButtonStyle}" Click="BtnSelectFile_Click" />
                     <TextBox x:Name="FilePathTextBox" IsReadOnly="True" Margin="4,2" VerticalContentAlignment="Center" />
                 </DockPanel>
@@ -81,17 +79,14 @@
                     <TextBox x:Name="PasswordTextBox" Text="mrtalab2020" Style="{StaticResource WideInputStyle}" />
                     <TextBlock Text="场景" Style="{StaticResource LabelStyle}" />
                     <ComboBox x:Name="SceneComboBox" Width="180" Margin="0,2,6,2">
-                        <ComboBoxItem Content="常规测井 / Logging" IsSelected="True" />
+                        <ComboBoxItem Content="测井数据 / Logging" IsSelected="True" />
                         <ComboBoxItem Content="实验室核磁 / Lab NMR" />
                         <ComboBoxItem Content="仿真核磁 / Simulation" />
                         <ComboBoxItem Content="井场扫描 / Field Scan" />
                         <ComboBoxItem Content="自定义 / Custom" />
                     </ComboBox>
                     <TextBlock Text="名称" Style="{StaticResource LabelStyle}" />
-                    <TextBox x:Name="SceneNameTextBox" Style="{StaticResource InputStyle}" />
-                    <TextBlock Text="元数据" Style="{StaticResource LabelStyle}" />
-                    <TextBox x:Name="SceneMetaTextBox" Width="220" Style="{StaticResource InputStyle}" />
-                    <Button x:Name="BtnApplyScene" Content="应用场景" Style="{StaticResource ButtonStyle}" Click="BtnApplyScene_Click" />
+                    <TextBox x:Name="SceneNameTextBox" Style="{StaticResource WideInputStyle}" />
                 </WrapPanel>
                 <WrapPanel Margin="0,2,0,0">
                     <TextBlock x:Name="StatusTextBlock" Text="尚未打开 MRTA 文件 / No MRTA file opened" Foreground="#2E9E5B" />
@@ -102,6 +97,39 @@
 
         <TabControl Grid.Row="1" x:Name="MainTab" Margin="0,8,0,0">
             <!-- 1. 数据总览 -->
+            <!-- 0. 实验数据（LabNmMeasurement 场景专用）/ Experiments (LabNmMeasurement scene) -->
+            <TabItem Header="0. 实验 / Experiments" x:Name="ExperimentTab">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="120" />
+                    </Grid.RowDefinitions>
+                    <WrapPanel Grid.Row="0">
+                        <Button x:Name="BtnRefreshExperiments" Content="刷新实验列表" Style="{StaticResource ButtonStyle}" Click="BtnRefreshExperiments_Click" />
+                        <TextBlock x:Name="ExperimentHintTextBlock" Text="实验室核磁测量场景：多实验列表；双击实验读取详情。"
+                                   Style="{StaticResource HintStyle}" />
+                    </WrapPanel>
+                    <DataGrid Grid.Row="1" x:Name="ExperimentGrid" Margin="0,6,0,0" AutoGenerateColumns="False"
+                              CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"
+                              AlternatingRowBackground="#F4F6F9" GridLinesVisibility="All"
+                              SelectionMode="Single" SelectionChanged="ExperimentGrid_SelectionChanged"
+                              MouseDoubleClick="ExperimentGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="实验 ID" Binding="{Binding Id}" Width="110" />
+                            <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="160" />
+                            <DataGridTextColumn Header="场景" Binding="{Binding SceneText}" Width="110" />
+                            <DataGridTextColumn Header="样品号" Binding="{Binding SampleNo}" Width="120" />
+                            <DataGridTextColumn Header="回波点数" Binding="{Binding EchoCount}" Width="90" />
+                            <DataGridTextColumn Header="T2 谱点数" Binding="{Binding SpectrumCount}" Width="90" />
+                            <DataGridTextColumn Header="创建时间(UTC)" Binding="{Binding CreatedUtc}" Width="180" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBox Grid.Row="2" x:Name="ExperimentDetailTextBox" Style="{StaticResource MonoStyle}" IsReadOnly="True"
+                             Text="选中实验后显示样品信息、采集参数与分析结果 / Select an experiment for details" Margin="0,6,0,0" />
+                </Grid>
+            </TabItem>
+
             <TabItem Header="1. 数据总览 / Records">
                 <Grid Margin="8">
                     <Grid.RowDefinitions>
@@ -324,7 +352,7 @@
             </TabItem>
 
             <!-- 5. 转换 -->
-            <TabItem Header="5. 转换为 DLIS / LAS / WIS">
+            <TabItem Header="5. 转换为 DLIS / LAS / WIS / CIFP">
                 <Grid Margin="8">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -340,6 +368,7 @@
                             <ComboBoxItem Content="DLIS" IsSelected="True" />
                             <ComboBoxItem Content="LAS" />
                             <ComboBoxItem Content="WIS" />
+                            <ComboBoxItem Content="CIFP" />
                         </ComboBox>
                         <TextBlock Text="目标文件" Style="{StaticResource LabelStyle}" />
                         <TextBox x:Name="TargetPathTextBox" Width="360" Margin="0,2,6,2" Padding="3,2"
@@ -350,7 +379,7 @@
                     <WrapPanel Grid.Row="2" Margin="0,6,0,0">
                         <Button x:Name="BtnConvert" Content="执行转换" Style="{StaticResource ButtonStyle}" Click="BtnConvert_Click" />
                         <Button x:Name="BtnOpenConverter" Content="打开完整格式互转窗口" Style="{StaticResource ButtonStyle}" Click="BtnOpenConverter_Click" />
-                        <TextBlock Text="源文件不会修改；LAS 仅支持一维曲线，WIS 不支持阵列曲线。"
+                        <TextBlock Text="源文件不会修改；LAS 仅支持一维曲线，WIS / CIFP 不支持阵列曲线；CIFP 自动使用标准模板。"
                                    Style="{StaticResource HintStyle}" />
                     </WrapPanel>
                     <TextBox Grid.Row="3" x:Name="ConvertResultTextBox" Style="{StaticResource MonoStyle}" IsReadOnly="True"

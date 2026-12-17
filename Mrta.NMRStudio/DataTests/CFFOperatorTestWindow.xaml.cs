@@ -119,7 +119,10 @@ namespace Mrta.NMRStudio.DataTests
                 Title = "选择 CFF 文件"
             };
             if (dialog.ShowDialog() == true)
+            {
                 FilePathTextBox.Text = dialog.FileName;
+                BtnOpenFile_Click(sender, e); // 选择后直接打开 / Open immediately after selection
+            }
         }
 
         private void BtnOpenFile_Click(object sender, RoutedEventArgs e)

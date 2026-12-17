@@ -15,9 +15,9 @@
 | 根命名空间 | `Mrta.BasePar` |
 | 目标框架 | `net10.0` |
 | 文档性质 | 项目说明 |
-| 源码范围 | 18 个源文件 / 6 个命名空间 / 32 个类型 |
+| 源码范围 | 34 个源文件 / 7 个命名空间 / 48 个类型 |
 
-本文档只描述 `BasePar` 工程源码中可确认的类型与成员。工程承载回波采集参数、一维反演参数、T2 谱分析参数，以及 SLB / COSL 模块可序列化配置模型，全部类型按命名空间分节说明。
+本文档只描述 `BasePar` 工程源码中可确认的类型与成员。工程承载回波采集参数（含二维 T2-T1 原始数据 `EchoSR2D`）、一维反演参数、二维反演参数（`Inversion.NMR2D`）、T2 谱分析参数，以及 SLB / COSL 模块可序列化配置模型，全部类型按命名空间分节说明。
 
 <div style="page-break-after: always;"></div>
 
@@ -37,6 +37,7 @@
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseparanalysis" style="color: inherit; text-decoration: none;">2.4 Mrta.BasePar.Analysis</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseparlog" style="color: inherit; text-decoration: none;">2.5 Mrta.BasePar.Log</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">25</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseparlogcosl" style="color: inherit; text-decoration: none;">2.6 Mrta.BasePar.Log.COSL</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">26</td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#27-mrtabaseparinversionnmr2d" style="color: inherit; text-decoration: none;">2.7 Mrta.BasePar.Inversion.NMR2D</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
 <tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
 <tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
@@ -57,9 +58,9 @@
 | 工程 | 目标框架 | 角色 |
 | :--- | :--- | :--- |
 | `BaseCommon` | `net10.0` | 通用 `INotifyPropertyChanged` 基类 |
-| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF 格式读写 |
-| `BaseAL` | `net10.0` | 一维谱反演求解器、SLB 回波处理 / 模式识别与 T2 谱分析算法 |
-| `BasePar` | `net10.0` | 回波 / 反演 / T2 谱分析参数模型与 SLB / COSL 模块可序列化配置模型 |
+| `BaseIO` | `net10.0` | 测井数据契约、工具与 DLIS / WIS / LAS / ADI / MRTA / CFF / CIFP 格式读写及纽迈实验数据解析 |
+| `BaseAL` | `net10.0` | 通用算法工具、实验一维 / 二维反演、测井 T2 谱分析与 SLB / COSL 回波处理算法 |
+| `BasePar` | `net10.0` | 回波 / 一维与二维反演 / T2 谱分析参数模型与 SLB / COSL 模块可序列化配置模型 |
 
 `BasePar.csproj` 通过 `ProjectReference` 引用 `BaseCommon`（参数类继承 `ObservableObject`），并通过 `PackageReference` 引用 `Newtonsoft.Json` 13.0.3（配置类序列化）。本工程不引用 `BaseIO`、`BaseAL`。
 
@@ -78,6 +79,7 @@ graph LR
         ECPMG["EchoCPMG"]
         EIR["EchoIR"]
         EDE["EchoDE"]
+        ESR["EchoSR2D"]
     end
 
     subgraph INV["Mrta.BasePar.Inversion"]
@@ -87,6 +89,19 @@ graph LR
         UP1D["UserPars_NMR1D_Invresion"]
         UPLOG["UserPars_NMR1D_Invresion_log"]
         UPLAB["UserPars_NMR1D_Invresion_lab"]
+    end
+
+    subgraph NMR2D["Mrta.BasePar.Inversion.NMR2D"]
+        NEP["EchoPars"]
+        NEPDE["EchoPars_DE"]
+        NUP["UserPars"]
+        NUP1D["UserPars_NMR1D_Invresion"]
+        NUP2D["UserPars_NMR2D_Invresion"]
+        NUP2DT2D["UserPars_NMR2D_Invresion_T2D"]
+        NUP2DMTE["UserPars_NMR2D_Invresion_T2D_MTE"]
+        NUP2DT2T1["UserPars_NMR2D_Invresion_T2T1"]
+        NUP2DSR["UserPars_NMR2D_Invresion_T2T1_SR"]
+        NUP2DIR["UserPars_NMR2D_Invresion_T2T1_IR"]
     end
 
     subgraph SLB["Mrta.BasePar.Log.SLB"]
@@ -118,6 +133,7 @@ graph LR
     end
 
     OC --> EB
+    OC --> ESR
     OC --> UP
     OC --> EP
     OC --> DP
@@ -126,6 +142,16 @@ graph LR
     EB --> ECPMG
     EB --> EIR
     EB --> EDE
+    NEPDE --> NEP
+    NUP --> NUP1D
+    NUP1D --> NEP
+    NUP1D --> NEPDE
+    NUP1D --> NUP2D
+    NUP2D --> NUP2DT2D
+    NUP2D --> NUP2DT2T1
+    NUP2DT2D --> NUP2DMTE
+    NUP2DT2T1 --> NUP2DSR
+    NUP2DT2T1 --> NUP2DIR
     PM --> UP
     UP --> UP1D
     UP1D --> UPLOG
@@ -155,7 +181,7 @@ graph LR
 
 图 1：BasePar 内部组成与继承关系图
 
-图中只绘制 `BasePar` 工程内的类型及其对 `BaseCommon.ObservableObject` 的继承边。全部参数类通过继承间接获得属性变更通知。
+图中只绘制 `BasePar` 工程内的类型及其对 `BaseCommon.ObservableObject` 的继承边。`Echo`、`Inversion`、`Log` 系列参数类通过继承 `ObservableObject` 获得属性变更通知；`Inversion.NMR2D`（自旧工程移植）的类直接实现 `INotifyPropertyChanged`，未继承 `ObservableObject`。
 
 ## 1.3 内部调用链
 
@@ -167,13 +193,15 @@ graph LR
 - `T2InversionPro.LoadFromJson` → `Newtonsoft.Json` ↔ MRTA Flow（`T2InversionPro`，兼容旧版顶层 `UserPars_NMR1D_Invresion_log` 格式）。
 - `T2AnalysisPro.LoadFromJson` → `Newtonsoft.Json` ↔ MRTA Flow（`T2AnalysisPro`，兼容旧版顶层 `T2AnalysisPars` 格式）。
 - `COSL_CFFParse.LoadFromJson` / `Save` → `Newtonsoft.Json` ↔ MRTA Flow（`COSL_CFFParse`，保存源文件、输出格式、曲线 / 参数选择与回波分组）。
+- `NiumagT2T1IO.ReadAsSr2D`（BaseIO）→ `UserPars_NMR2D_Invresion_T2T1_SR` → `EchoList`（每组 TI 一个 `EchoPars`）/ `T1List` / `T2List`。
+- `MrtaT2DResultStore.Save`（BaseIO）→ `UserPars_NMR2D_Invresion_T2T1`（SR / IR）逐字段读取 → `MrtaExperimentData.EchoParameters.Extras`（`T2D.*`）。
 
 ## 1.4 尚未实现的功能
 
 | 位置 | 功能 | 源码依据 |
 | :--- | :--- | :--- |
 | `Mrta.BasePar` | 岩心标定、渗透率 / 流体划分解释模型类 | 源码未声明【待确认：具体类型与发布时间】 |
-| `Mrta.BasePar` | 二维谱反演参数类 | 源码未声明【待确认】 |
+| `Mrta.BasePar.Inversion.NMR2D` | T2-G / T2-R / T2-Pc 等专用参数子类 | 枚举 `Enum_NMR2D_InversionMethod` 已列取值，参数子类源码尚未声明【待确认】 |
 
 
 <div style="page-break-after: always;"></div>
@@ -192,6 +220,7 @@ graph LR
 | `EchoCPMG` | CPMG 自旋回波串参数类，固定 `EchoType.CPMG` | 1 |
 | `EchoIR` | IR 反转恢复回波参数类，固定 `EchoType.IR` | 1 |
 | `EchoDE` | DE 双回波间隔参数类，补充长 TE 组采集参数 | 11 |
+| `EchoSR2D` | SR-CPMG 二维实验原始数据：T2 回波时间 × TI 幅度矩阵（sealed，继承 ObservableObject） | 14 |
 
 ### 2.1.2 类之间的调用关系
 
@@ -203,11 +232,12 @@ graph LR
     EB --> ECPMG["EchoCPMG"]
     EB --> EIR["EchoIR"]
     EB --> EDE["EchoDE"]
+    OCS["BaseCommon.ObservableObject"] --> ESR["EchoSR2D"]
 ```
 
 图 2：Echo 命名空间类型关系图
 
-`EchoBase` 是唯一的直接基类；四个派生类只固定 `EchoType`，`EchoDE` 另补充长 TE 组专有字段。
+`EchoBase` 是 FID / CPMG / IR / DE 四类回波参数的直接基类；四个派生类只固定 `EchoType`，`EchoDE` 另补充长 TE 组专有字段。`EchoSR2D` 不参与该继承链，独立继承 `ObservableObject`，用于承载纽迈 srcp 二维 T2-T1 原始矩阵。
 
 ### 2.1.3 各类使用说明
 
@@ -326,6 +356,42 @@ using Mrta.BasePar.Echo;
 var de = new EchoDE { TE_L = 0.6f, NoEL = 2 };
 de.EchoAmpCal_TES = new float[] { 100f, 80f };
 de.EchoAmpCal_TEL = new float[] { 90f, 72f };
+```
+
+**`EchoSR2D`（类，public sealed）**
+
+`public sealed class EchoSR2D : ObservableObject`，源码 `Echo/EchoSR2D.cs`。
+
+职责：承载饱和恢复法（SR-CPMG）二维核磁实验原始数据——T2 回波时间维 × T1 恢复时间（TI）维的幅度矩阵，对应纽迈 `.srcp` 文件（`Seq = SR-CPMG`，或旧谱仪 `T2T1`）。数据排布 `Amplitudes[i * TiCount + j]` 为第 i 个回波时间、第 j 个 TI 的幅度；空值统一 `-9999` / `-9999.9`。属性 setter 均用 `SetField` 触发通知。
+
+| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `SampleName` | `string` get/set | public | 样品名（源文件主干名） | 无 | `string` | 无 |
+| `SourceFile` / `ParFile` | `string` get/set | public | 源数据文件（.srcp） / 参数文件（.par）完整路径 | 无 | `string` | 无 |
+| `EchoCount` / `TiCount` | `int` get/set | public | T2 回波点数（N1 = NECH） / TI 点数（N2 = NTI） | 无 | `int` | 无 |
+| `Te` / `Tw` | `float` get/set | public | 回波间隔 / 等待时间（ms），缺省 `-9999` | 无 | `float` | 无 |
+| `Frequency` | `float` get/set | public | 仪器频率（MHz），缺省 `-9999` | 无 | `float` | 无 |
+| `Scan` | `int` get/set | public | 扫描叠加次数 NS，缺省 `-9999` | 无 | `int` | 无 |
+| `EchoTime` | `float[]` get/set | public | 回波时间轴（ms），长度 `EchoCount` | 无 | `float[]` | 无 |
+| `TiList` | `float[]` get/set | public | TI 列表（ms），长度 `TiCount` | 无 | `float[]` | 无 |
+| `Amplitudes` | `float[]` get/set | public | 二维幅度矩阵，长度 `EchoCount × TiCount` | 无 | `float[]` | 无 |
+| `Generator` | `string` get/set | public | 谱仪代际标识（新谱仪 / 旧谱仪 / 未知） | 无 | `string` | 无 |
+| `SequenceType` | `string` get/set | public | 序列类型：`SR-CPMG` / `IR-CPMG` / 未知，缺省 `"未知"` | 无 | `string` | 无 |
+
+```csharp
+using Mrta.BasePar.Echo;
+
+var sr = new EchoSR2D
+{
+    SampleName = "T2T1_sample",
+    EchoCount = 2,
+    TiCount = 3,
+    Te = 0.1f,
+    EchoTime = new float[] { 0.1f, 0.2f },
+    TiList = new float[] { 10f, 100f, 1000f },
+    Amplitudes = new float[] { 100f, 90f, 80f, 60f, 55f, 50f } // 2 行 × 3 列
+};
+Console.WriteLine($"{sr.EchoCount}×{sr.TiCount}, {sr.SequenceType}");
 ```
 
 ## 2.2 Mrta.BasePar.Inversion
@@ -932,6 +998,190 @@ Console.WriteLine(restored.FlowName); // COSL_EchoPro
 
 `EchoGroupSetting` 描述单个物理回波组的标准组号、名称、NoE、TE / TW / 频率、编组角色（`EchoRoleCOSL`）与乘法因子；同角色多组按各自因子加权合成一条标准回波，F 组由 A − B 派生。`EchoParaGroup` 是写入 `EchoPara` Flow 的编组参数项，供下游反演取组参数。
 
+## 2.7 Mrta.BasePar.Inversion.NMR2D
+
+本命名空间为自旧工程移植的**二维核磁实验反演参数模型**：回波组合参数类（`EchoPars` / `EchoPars_DE`）、参数基类（`UserPars`）、一维实验参数（`UserPars_NMR1D_Invresion`）、二维参数（`UserPars_NMR2D_Invresion`）及 T2-D / T2-T1 专用子类，另有 4 个枚举与流体线模型 `FluidLines`。类名带 `NMR2D` 后缀，部分旧命名成员保留源码原名。本命名空间类直接实现 `INotifyPropertyChanged`（不走 `BaseCommon.ObservableObject`），私有字段保持 `_PascalCase`，空值约定仍为 `-9999`。
+
+### 2.7.1 类列表
+
+| 类名 | 职责 | 公开成员数 |
+| :--- | :--- | :--- |
+| `Enum_EchoType` | 回波类型枚举（FID / T2_SR / T2_IR / T1_SR / T1_IR / T2_DE / T2T1_IR / T2T1_SR / T2T1_MTW / T2D_MTE / T2D_DE / T2G_MTE / Multi） | 13 |
+| `Enum_NMR1D_InversionMethod` | 一维反演方法枚举（T2 / T1 / FID） | 3 |
+| `Enum_NMR2D_InversionMethod` | 二维反演方法枚举（T2D_MTE / T2D_DE / T2T1_SR / T2T1_IR / T2G_MTE / T2R_SR / T2R_IR / T2Pc_MPc） | 8 |
+| `Enum_ParsSetMethod` | 参数设置方式枚举（PropertyList / VisualInterface） | 2 |
+| `EchoPars` | 回波组合参数：回波标识、采集参数、原始/拟合/反演数组 | 38 |
+| `EchoPars_DE` | 双回波间隔回波参数：长短 TE 两组反演数组与抽样参数（继承 `EchoPars`） | 11 |
+| `FluidLines` | 油 / 气 / 水 / 其他四条流体线的起止点（`PointF` 字段） | 8 |
+| `UserPars` | 二维参数基类：工作文件、处理深度段、SNR 档位与 Alfa、CHI | 13 |
+| `UserPars_NMR1D_Invresion` | 一维反演参数：回波引用、校正 / 抽样开关、X 轴布点与结果 | 32 |
+| `UserPars_NMR2D_Invresion` | 二维反演参数：反演类型、Y 轴布点、约束区域、二维谱与回波组列表 | 37 |
+| `UserPars_NMR2D_Invresion_T2D` | T2-D 参数：T2 轴（复用 X）与 D 轴布点与结果 | 16 |
+| `UserPars_NMR2D_Invresion_T2D_MTE` | 多 TE T2-D 参数（构造时写入回波列表） | 2 |
+| `UserPars_NMR2D_Invresion_T2T1` | T2-T1 参数：T2 轴（复用 X）与 T1 轴（复用 Y）、R 限制范围 | 19 |
+| `UserPars_NMR2D_Invresion_T2T1_SR` | 饱和恢复 T2-T1 参数（构造 + 参数复制 `CopyPars`） | 3 |
+| `UserPars_NMR2D_Invresion_T2T1_IR` | 反转恢复 T2-T1 参数（构造） | 2 |
+
+成员数按源码 `public` 声明统计，含事件与常量。
+
+### 2.7.2 类之间的调用关系
+
+```mermaid
+graph LR
+    EP["EchoPars"] --> EET["Enum_EchoType"]
+    EPDE["EchoPars_DE"] --> EP
+    NUP["UserPars"] --> EET
+    UP1D["UserPars_NMR1D_Invresion"] --> NUP
+    UP1D --> EP
+    UP1D --> EPDE
+    UP2D["UserPars_NMR2D_Invresion"] --> UP1D
+    UP2D --> FL["FluidLines"]
+    UP2D --> EP
+    UP2D --> EPDE
+    UP2D --> U2D["Enum_NMR2D_InversionMethod"]
+    UP2DT2D["..._T2D"] --> UP2D
+    UP2DMTE["..._T2D_MTE"] --> UP2DT2D
+    UP2DT2T1["..._T2T1"] --> UP2D
+    UP2DSR["..._T2T1_SR"] --> UP2DT2T1
+    UP2DIR["..._T2T1_IR"] --> UP2DT2T1
+```
+
+图：Inversion.NMR2D 类型继承与引用关系图
+
+继承链：`UserPars ← UserPars_NMR1D_Invresion ← UserPars_NMR2D_Invresion ← {_T2D ← _T2D_MTE, _T2T1 ← {_T2T1_SR, _T2T1_IR}}`；`EchoPars ← EchoPars_DE`。所有参数类实现 `INotifyPropertyChanged`，各子类构造时固定对应的 `InversionMethodSelect`。
+
+### 2.7.3 各类使用说明
+
+**`EchoPars` / `EchoPars_DE`（类，public）**
+
+`EchoPars` 是回波组合阶段的数据容器（默认 `EchoType = T2_SR`），`EchoPars_DE` 继承并额外承载长短 TE 两组反演数组（构造时 `EchoType = T2_DE`）。
+
+| 成员（EchoPars） | 类型 / 签名 | 可见性 | 功能（默认值） |
+| :--- | :--- | :--- | :--- |
+| `EchoType` | `Enum_EchoType` | public | 回波类型（`T2_SR`） |
+| `Name` / `FileName` | `string` | public | 回波名称 / 所在文件路径 |
+| `Checked` | `bool` | public | 是否有效（`true`，公共字段 `_Checked`） |
+| `NoE` / `TE` / `TW` / `G` / `Fre` / `SCAN` / `GAIN` | `int` / `float` | public | 点数 500 / 回波间隔 0.2 ms / 等待时间 10000 ms / 梯度 25 G/cm / 频率 800 KHz / 叠加 1 / 总增益 1 |
+| `ToolName` / `Owner` | `string` | public | 设备名称 `"Default"` / 拥有者 `"MRT&A Lab"` |
+| `ReSampleNo` / `EchoStartNo` / `EchoStartTime` | `int` / `int` / `float` | public | 反演抽样点数 100 / 起始回波号 1 / 起始时间 0.01 ms |
+| `EchoTime` / `EchoAmp` / `EchoFit` / `EchoTimeCal` / `EchoAmpCal` | `float[]` | public | 采集时间序列 / 幅度 / 拟合幅度 / 反演时间 / 反演幅度 |
+| `RealAmp` / `ImageAmp` | `float[]` | public | 原始回波实部 / 虚部 |
+| `DRG` / `PRG` / `RG` | `int` | public | 增益分量：数字增益 3 / 前置放大 3 / 模拟增益 10 |
+| `SNR` | `float` | public | 信噪比（1） |
+| `Depth` / `No` | `float` / `int` | public | 测量深度 1000 m / 编号 0 |
+| `OtherInfo` | `object` | public | 备用参数 |
+| `Pc` | `float` | public | 0.001 |
+| `Vol` / `Weight` / `Signal` / `Factor` | `double` | public | 样品体积 / 重量 / 信号幅度 / 刻度系数（缺省 `-9999`；`Factor` 仅接受 > 1e-10 的值生效） |
+| `ToString()` | 重写 | public | 返回 `Name` |
+
+| 成员（EchoPars_DE） | 类型 | 可见性 | 功能（默认值） |
+| :--- | :--- | :--- | :--- |
+| `TE_L` / `NoEL` | `float` / `int` | public | 长回波间隔 0.6 ms / 长回波点数 2 |
+| `EchoAmpCal_TEL` / `EchoAmpCal_TES` | `float[]` | public | 长 / 短 TE 组反演幅度 |
+| `EchoTimeCal_TEL` / `EchoTimeCal_TES` | `float[]` | public | 长 / 短 TE 组反演时间 |
+| `EchoStart_TEL` / `EchoStart_TES` | `int` 字段 | public | 长 / 短 TE 组起始回波号（1） |
+| `ResampleNo_TEL` / `ResampleNo_TES` | `int` 字段 | public | 长 / 短 TE 组抽样点数（50 / 100） |
+
+```csharp
+using Mrta.BasePar.Inversion.NMR2D;
+
+var e = new EchoPars { Name = "TI_100", TE = 0.2f, TW = 100f, NoE = 500 };
+e.EchoTime = new float[] { 0.2f, 0.4f };
+e.EchoAmp = new float[] { 100f, 80f };
+var de = new EchoPars_DE { TE_L = 0.6f, NoEL = 2 }; // EchoType 自动为 T2_DE
+```
+
+**`UserPars`（类，public）**
+
+二维参数基类（`Mrta.BasePar.Inversion.NMR2D.UserPars`，注意与 `Mrta.BasePar.Inversion.UserPars` 同名不同命名空间）。
+
+| 成员 | 类型 | 可见性 | 功能（默认值） |
+| :--- | :--- | :--- | :--- |
+| `PropertyChanged` | `event PropertyChangedEventHandler` | public | 属性变更通知 |
+| `WorkFile` / `WorkFileNameShort` | `string` | public | 工作文件路径 / 文件名（只读 getter，异常返回 `"null"`） |
+| `ParameterSetMethod` | `Enum_ParsSetMethod` | public | 参数设置方式（`PropertyList`） |
+| `TopDep` / `BotDep` | `float` | public | 处理起始 / 终止深度（0） |
+| `SNRType` | `List<string>` | public | 七级 SNR 档位名称 |
+| `_SNRSelectNo` / `SNRSelectNo` | `int` | public | 档位序号 3；setter 联动 `Alfa`：0→0.04、1→0.1、2→0.3、3→0.5、4→0.7、5→0.9、6→2.0 |
+| `Alfa` | `float` | public | 正则化因子（0.5） |
+| `IsLimitAlfa` / `Checked` | `bool` | public | 是否限制平滑因子（`true`）/ 是否有效（`true`） |
+| `CHI` | `float` | public | 反演偏差（1） |
+
+**`UserPars_NMR1D_Invresion`（类，public）**
+
+| 成员 | 类型 | 可见性 | 功能（默认值） |
+| :--- | :--- | :--- | :--- |
+| `InversionMethodSelect` | `Enum_NMR1D_InversionMethod` | public | 一维反演类型（`T2`） |
+| `MagneticFieldGradient` / `Factor` | `float` | public | 磁场梯度 25 Gs/cm / 衰减调节因子 1 |
+| `IsFitEcho` / `IsEchoRecorve` / `EchoStandardID` | `bool` / `bool` / `int` | public | 是否滤波 / 是否校正 / 校正基准回波（2） |
+| `IsBoundaryConstraint` | `bool` | public | 边界约束（`false`） |
+| `IsPolarizationCor` / `TWFactor` | `bool` / `double` | public | 极化校正 / 极化校正因子（1） |
+| `StartEchoNo_ALL` / `StartEchoTime_ALL` | `int` / `double` | public | 统一起始回波号（1）/ 起始回波时间（0.01 ms） |
+| `IsReSample_ALL` / `ReSampleNo_ALL` | `bool` / `int` | public | 回波抽样（`true`）/ 抽样点数（200） |
+| `IsBaselineCorrection` / `Baseline` / `StartTime` / `EndTime` | `bool` / `float` / `float` / `float` | public | 基线校正 / 基线 10000 / 起止时间 0.01 ~ 10000 ms（`StartTime` 同步 `StartEchoTime_ALL`） |
+| `XMin` / `XMax` / `XNoCount` / `XNoC` | `float` / `float` / `int` / `int` | public | X 轴（T2）布点范围 0.01 ~ 10000 ms、布点数 64（`XNoC = 布点数 / 4`，兼容属性） |
+| `XScaleRaw` / `XAmpRaw` / `XScaleResult` / `XAmpResult` | 数组 | public | X 原始布点 / 原始幅度 / 结果布点 / 结果幅度 |
+| `Echo` / `_Echo` | `EchoPars` | public | 一维回波参数（`_Echo` 为公共字段） |
+| `DEEcho` / `_DEEcho` | `EchoPars_DE` | public | 双 TE 回波参数 |
+| `EchoTime替换` / `EchoAmp替换` | `List<double>` | public | 替换用回波时间 / 幅度（源码原名） |
+| `IsEchoExist` | `bool` | public | setter 依赖 `Echo.EchoAmp` 长度判断回波是否存在 |
+
+**`UserPars_NMR2D_Invresion`（类，public）**
+
+| 成员 | 类型 | 可见性 | 功能（默认值） |
+| :--- | :--- | :--- | :--- |
+| `InversionMethodSelect` | `Enum_NMR2D_InversionMethod` | public | 二维反演类型（缺省 `T2T1_IR`） |
+| `YMin` / `YMax` / `YNoCount` / `YNoC` | `float` / `float` / `int` / `int` | public | Y 轴布点范围 0.01 ~ 10000 ms、布点数 64（`YNoC = 16`） |
+| `YScaleRaw` / `YAmpRaw` / `YScaleResult` / `YAmpResult` | 数组 | public | Y 原始布点 / 原始幅度 / 结果布点 / 结果幅度（16 / 64 长度） |
+| `ConstraintAreaPointList` | `List<PointF>` | public | 约束区域多边形顶点 |
+| `Map2D_Data` / `Map2D_Raw` | `double[]` | public | 反演二维谱结果（第二维恒为 T2） / 原始矩阵 |
+| `EchoTimeList` / `EchoAmpList` / `TWList` / `TEList` | `List<double>` | public | 回波时间 / 幅度 / TW / TE 汇总列表 |
+| `T2List` / `T1List` / `DList` / `GList` / `RList` / `PcList` / `PList` / `TemList` | `List<double>` | public | 各维（T2 / T1 / D / G / R / Pc / P / Tem）轴列表 |
+| `EchoList` / `DEEchoList` | `List<EchoPars>` / `List<EchoPars_DE>` | public | 回波组列表（setter 触发通知） |
+| `limitlist` / `AMatrix` | `bool[]` / `double[]` | public | 限制标记 / 正演矩阵 |
+| `AeraList` / `AeralistName` | `List<List<PointF>>` / `List<string>` | public | 区域列表 / 区域名称（源码拼写 `Aera`） |
+| `FLine不该有` / `T2Curve不该有` | `FluidLines` / `string` | public | 流体线模型 / 一维谱检测曲线名（`"DISTA"`）；源码原名保留"不该有"后缀 |
+| `T2DIST不该有` / `T1DIST不该有` / `RDIST不该有` / `GDIST不该有` / `DDIST不该有` | `double[]` | public | 各维分布数组；源码原名 |
+
+**`UserPars_NMR2D_Invresion_T2D` / `_T2D_MTE`（类，public）**
+
+| 成员 | 类型 | 可见性 | 功能 |
+| :--- | :--- | :--- | :--- |
+| `T2Min` / `T2Max` / `T2NoCount` / `T2NoC` | `float` / `float` / `int` / `int` | public | T2 轴布点范围与点数（setter 转发到 `XMin` / `XMax` / `XNoCount` / `XNoC`） |
+| `T2ScaleRaw` / `T2AmpRaw` / `T2ScaleResult` / `T2AmpResult` | 数组 | public | T2 轴原始 / 结果布点与幅度（转发 X 组） |
+| `DMin` / `DMax` / `DNoCount` / `DNoC` | `float` / `float` / `int` / `int` | public | D 轴布点范围与点数（转发 Y 组） |
+| `DScaleRaw` / `DAmpRaw` / `DScaleResult` / `DAmpResult` | 数组 | public | D 轴原始 / 结果布点与幅度（转发 Y 组） |
+| `_T2D_MTE()` / `_T2D_MTE(EchoPars[])` | 构造 | public | 构造时写 `EchoList`；`InversionMethodSelect` 当前源码设为 `T2D_DE`（调用方如 `NiumagT2DIO` 读出后改为 `T2D_MTE`） |
+
+**`UserPars_NMR2D_Invresion_T2T1` / `_T2T1_SR` / `_T2T1_IR`（类，public）**
+
+| 成员 | 类型 | 可见性 | 功能（默认值） |
+| :--- | :--- | :--- | :--- |
+| `T2Min` / `T2Max` / `T2NoCount` / `T2NoC` | `float` / `float` / `int` / `int` | public | T2 轴布点（转发 X 组） |
+| `T2ScaleRaw` / `T2AmpRaw` / `T2ScaleResult` / `T2AmpResult` | 数组 | public | T2 轴原始 / 结果布点与幅度（转发 X 组） |
+| `T1Min` / `T1Max` / `T1NoCount` / `T1NoC` | `float` / `float` / `int` / `int` | public | T1 轴布点（转发 Y 组） |
+| `T1ScaleRaw` / `T1AmpRaw` / `T1ScaleResult` / `T1AmpResult` | 数组 | public | T1 轴原始 / 结果布点与幅度（转发 Y 组） |
+| `LimitRMin` / `LimitRMax` / `isRLimit` | `float` / `float` / `bool` | public | R 比值限制范围 0.0001 ~ 10000 / 是否启用限制（`false`） |
+| `_T2T1_SR()` / `_T2T1_SR(List<EchoPars>)` | 构造 | public | 设置 `InversionMethodSelect = T2T1_SR`，可同时写 `EchoList` |
+| `CopyPars(RawPars, NowPars)` | `static void` | public | 把 `NowPars` 的 25 项参数（Alfa、约束、校正开关、抽样、T1/T2 布点、R 限制等）复制到 `RawPars` |
+| `_T2T1_IR()` / `_T2T1_IR(List<EchoPars>)` | 构造 | public | 设置 `InversionMethodSelect = T2T1_IR`，可同时写 `EchoList` |
+
+```csharp
+using Mrta.BasePar.Inversion.NMR2D;
+
+var list = new List<EchoPars>
+{
+    new EchoPars { Name = "TI_10",  TW = 10f,  TE = 0.1f, NoE = 2, EchoTime = new float[] { 0.1f, 0.2f }, EchoAmp = new float[] { 100f, 90f } },
+    new EchoPars { Name = "TI_100", TW = 100f, TE = 0.1f, NoE = 2, EchoTime = new float[] { 0.1f, 0.2f }, EchoAmp = new float[] { 90f, 80f } }
+};
+var pars = new UserPars_NMR2D_Invresion_T2T1_SR(list);
+pars.T2Min = 0.1f; pars.T2Max = 1000f; pars.T2NoCount = 32;
+pars.T1Min = 1f;   pars.T1Max = 5000f; pars.T1NoCount = 32;
+pars.Alfa = 0.5f;
+// 把调参结果复制给旧参数对象
+UserPars_NMR2D_Invresion_T2T1_SR.CopyPars(oldPars, pars);
+```
+
 <div style="page-break-after: always;"></div>
 
 # 3. 使用规范和示例
@@ -959,6 +1209,8 @@ Console.WriteLine(restored.FlowName); // COSL_EchoPro
 - 测井数据空值统一用 `-9999` / `-9999.9`，不使用 `float.NaN`；数组默认为空数组，避免 `null`。
 - 为兼容历史工程，`UserPars_NMR1D_Invresion` 类名保留 `Invresion` 拼写；`XNoC` 为兼容属性，实际布点用 `XNoCount`。
 - 每组的 TE / TW / NoE 以回波生成阶段写入的 `SLB_EchoPro` Flow 为准，不从 NWT 重复解析。
+- `Inversion.NMR2D` 参数类自旧工程移植，直接实现 `INotifyPropertyChanged`（不继承 `ObservableObject`），类名带 `NMR2D` 后缀且部分成员保留源码原名（如 `FLine不该有`、`T2Curve不该有`、`EchoTime替换`），调用方按原名访问。
+- 二维回波组统一放入 `UserPars_NMR2D_Invresion.EchoList`（每组 TI / TE 一个 `EchoPars`）；T2-T1 的 T2 轴复用 X 字段、T1 轴复用 Y 字段，T2-D 的 T2 轴复用 X 字段、D 轴复用 Y 字段。
 - 类的注释第一行保留版权信息「MRT&A Lab 磁共振技术与应用实验室」。
 
 <div style="page-break-after: always;"></div>
@@ -973,6 +1225,7 @@ Console.WriteLine(restored.FlowName); // COSL_EchoPro
 | 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 13 个源文件 / 18 个类型重建 2.1 章节，框架与依赖按 csproj 更新 |
 | 2026-12-13 | 按 BaseIO 文档结构重写 | 通过 | 2 章按 Echo / Inversion / Log.SLB 三命名空间分组；成员表补齐参数 / 返回值 / 异常列 |
 | 2026-12-13 | CFF 参数类与配置流 | 通过 | `COSL_CFFParse` JSON 往返 24 组回波完整恢复，首尾组号 1 / 24；MRTA / DLIS / WIS 三格式写配置流并回读成功 |
+| 2026-12-16 | 依据当前代码复核说明文档 | 通过 | 源码范围 18 → 34 文件 / 6 → 7 命名空间 / 32 → 48 类型；补 2.1 `EchoSR2D` 与 2.7 `Inversion.NMR2D`（15 类型）章节；调用图、调用链、注意事项同步更新 |
 
 测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
 
@@ -987,3 +1240,4 @@ Console.WriteLine(restored.FlowName); // COSL_EchoPro
 | 2026-12-13 | 目录 / 2.1 / 2.2 / 2.3 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格；2 章按三个命名空间分节，每节含类列表 / 调用关系图 / 使用说明；成员表统一为七列并逐类型配可独立运行示例 | `Readme-Mrta.BasePar-2026.12.05.md` |
 | 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.4 / 2.5 / 2.6 / 4 | 新增 Analysis / Log / Log.COSL 三命名空间说明：封面源码数更新为 17 文件 / 6 命名空间 / 27 类型；项目清单、调用图、调用链补对应节点；新增 2.4（T2 分析参数 + 3 枚举）、2.5（T2InversionPro / T2AnalysisPro / 工厂）、2.6（COSL_CFFParse 配置类）三章；测试记录补 CFF 参数类项 | `Analysis/T2AnalysisPars.cs`、`Log/T2InversionPro.cs`、`Log/T2AnalysisPro.cs`、`Log/COSL/COSL_CFFParse.cs` |
 | 2026-12-15 | 封面 / 2.2 / 2.6 | 全量核对 md 与源码：封面源码数更正为 18 文件 / 6 命名空间 / 32 类型；2.2 更新 `UserPars_NMR1D_Invresion_log` 默认口径（Alfa=0.6、按组 AlfaA/P/F、AlfaManualMode=true、自由边界）并补 4 个属性成员；2.6 新增 `COSL_EchoPro` 回波生成参数类及 `EchoParaGroup` / `EchoRoleCOSL` / `EchoGroupSetting` 三个辅助类型说明，命名空间概述与调用图同步更新 | `Inversion/UserPars_NMR1D_Invresion_log.cs`、`Log/COSL/COSL_EchoPro.cs` |
+| 2026-12-16 | 封面 / 目录 / 1.1 / 1.2 / 1.3 / 1.4 / 2.1 / 2.7 / 3.3 / 4 | 源码范围更新为 34 个源文件 / 7 个命名空间 / 48 个类型；2.1 新增 `EchoSR2D`（二维 T2-T1 原始数据）；新增 2.7 `Mrta.BasePar.Inversion.NMR2D` 章节（4 枚举 + 11 类，成员表与示例）；调用图补 EchoSR2D 与 NMR2D 继承链；1.4 二维参数已实现、改列专用子类缺口 | `Echo/EchoSR2D.cs`、`Inversion/NMR2D/*.cs` |

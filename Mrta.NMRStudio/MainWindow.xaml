@@ -287,6 +287,9 @@
                                 <Button Style="{StaticResource CardButtonStyle}"
                                         Tag="C" Content="CFF 只读解析测试" ToolTip="COSL CFF 固定偏移解析、回波组参数与转 MRTA 校验"
                                         Click="Button_CFFOperatorTest_Click" />
+                                <Button Style="{StaticResource CardButtonStyle}"
+                                        Tag="P" Content="CIFP 读写测试" ToolTip="CIFPlus 曲线/波形读写、写副本回读校验与转 MRTA"
+                                        Click="Button_CIFPOperatorTest_Click" />
                             </WrapPanel>
 
                             <!-- 核磁实验数据格式解析 -->
@@ -296,6 +299,9 @@
                                 <Button Style="{StaticResource CardButtonStyle}"
                                         Tag="N" Content="纽迈 pea 一维数据解析测试" ToolTip="pea + par 全部采集参数读取、回波曲线图形显示（Amplitude / Real / Imag）"
                                         Click="Button_NiumagPeaTest_Click" />
+                                <Button Style="{StaticResource CardButtonStyle}"
+                                        Tag="2D" Content="纽迈二维核磁数据解析测试" ToolTip="SR-CPMG / IR-CPMG / T2-D 三类二维原始数据解析，二维热力图 + T1/T2 投影显示"
+                                        Click="Button_Niumag2DParseTest_Click" />
                             </WrapPanel>
                         </StackPanel>
                     </ScrollViewer>
@@ -320,7 +326,7 @@
                     <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel>
                             <!-- SLB · 斯伦贝谢 CMR 处理链 -->
-                            <TextBlock Text="SLB · 斯伦贝谢 CMR 处理链" Style="{StaticResource GroupHeaderStyle}" />
+                            <TextBlock Text="SLB · 斯伦贝谢 CMR 处理链" Style="{StaticResource GroupHeaderStyle}" Margin="10,18,10,0" />
                             <Border Height="1" Background="#DDE3EB" Margin="10,6,10,4" />
                             <WrapPanel>
                                 <Button Style="{StaticResource CardButtonStyle}"
@@ -375,13 +381,18 @@
                         <Border Height="2" Width="44" Background="#2E9E5B" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="1" />
                     </StackPanel>
                     <ScrollViewer Margin="22,96,22,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <Border Style="{StaticResource EmptyPanelStyle}">
-                            <StackPanel>
-                                <TextBlock Text="实验室数据处理模块测试" FontSize="16" FontWeight="SemiBold" Foreground="#1B3A6B" />
-                                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#718096"
-                                           Text="该分类的测试模块待补充。" />
-                            </StackPanel>
-                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="一维核磁实验数据处理" Style="{StaticResource GroupHeaderStyle}" Margin="10,2,10,0" />
+                            <Border Height="1" Background="#DDE3EB" Margin="10,6,10,4" />
+                            <WrapPanel>
+                                <Button Style="{StaticResource CardButtonStyle}"
+                                        Tag="T" Content="一维 T2 谱反演" ToolTip="pea 自动转 MRTA 工区；原始回波回放与 T2 谱反演均基于 MRTA 文件"
+                                        Click="Button_LabT2Inversion_Click" />
+                                <Button Style="{StaticResource CardButtonStyle}"
+                                        Tag="2D" Content="二维 T2-T1 谱反演" ToolTip="加载 SR/IR 二维数据，执行二维反演并以热力图 + T1/T2 投影显示结果"
+                                        Click="Button_LabT2DProcess_Click" />
+                            </WrapPanel>
+                        </StackPanel>
                     </ScrollViewer>
                 </Grid>
             </TabItem>
