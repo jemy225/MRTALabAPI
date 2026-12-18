@@ -108,8 +108,8 @@ namespace Mrta.NMRStudio.ApplyModules.Lab
                 // 新加载的原始数据：统一默认布点 64（反演布点 16）、边界 0.01~10000、起始时间 0.1ms
                 _model.T2Min = 0.01f; _model.T2Max = 10000f;
                 _model.T1Min = 0.01f; _model.T1Max = 10000f;
-                _model.T2NoCount = 64; _model.T2NoC = 16;
-                _model.T1NoCount = 64; _model.T1NoC = 16;
+                _model.T2NoCount = 64;   // 实际反演布点由模型内部 /4 算出
+                _model.T1NoCount = 64;
                 if (_model.StartEchoTime_ALL <= 0) _model.StartEchoTime_ALL = 0.1;
                 foreach (EchoPars echo in _model.EchoList) echo.EchoStartTime = 0.1f;
                 SyncParamsFromModel();     // 模型参数 → 界面
@@ -165,8 +165,8 @@ namespace Mrta.NMRStudio.ApplyModules.Lab
             T2MinTextBox.Text = Num(_model.T2Min);
             T2MaxTextBox.Text = Num(_model.T2Max);
             // 布点数（用户可改）与反演布点（=布点数/4，自动）统一口径
-            int t2Bins = _model.T2NoCount > 0 ? _model.T2NoCount : Math.Max(4, _model.T2NoC * 4);
-            int t1Bins = _model.T1NoCount > 0 ? _model.T1NoCount : Math.Max(4, _model.T1NoC * 4);
+            int t2Bins = _model.T2NoCount > 0 ? _model.T2NoCount : 64;
+            int t1Bins = _model.T1NoCount > 0 ? _model.T1NoCount : 64;
             T2NoCountTextBox.Text = t2Bins.ToString(CultureInfo.InvariantCulture);
             T2NoCTextBox.Text = Math.Max(1, t2Bins / 4).ToString(CultureInfo.InvariantCulture);
             T1MinTextBox.Text = Num(_model.T1Min);
@@ -186,12 +186,10 @@ namespace Mrta.NMRStudio.ApplyModules.Lab
             if (_model == null) return;
             _model.T2Min = PF(T2MinTextBox.Text, _model.T2Min);
             _model.T2Max = PF(T2MaxTextBox.Text, _model.T2Max);
-            _model.T2NoCount = PI(T2NoCountTextBox.Text, _model.T2NoCount);
-            _model.T2NoC = Math.Max(1, _model.T2NoCount / 4);   // 反演布点自动 = 布点数/4
+            _model.T2NoCount = PI(T2NoCountTextBox.Text, _model.T2NoCount);   // 实际反演布点由模型内部 /4
             _model.T1Min = PF(T1MinTextBox.Text, _model.T1Min);
             _model.T1Max = PF(T1MaxTextBox.Text, _model.T1Max);
             _model.T1NoCount = PI(T1NoCountTextBox.Text, _model.T1NoCount);
-            _model.T1NoC = Math.Max(1, _model.T1NoCount / 4);
             _model.Alfa = PF(AlfaTextBox.Text, _model.Alfa);
             _model.IsReSample_ALL = IsReSampleCheckBox.IsChecked == true;
             _model.ReSampleNo_ALL = PI(ReSampleNoTextBox.Text, _model.ReSampleNo_ALL);

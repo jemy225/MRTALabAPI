@@ -282,7 +282,7 @@ namespace Mrta.NMRStudio.DataTests
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("序列：T2-D 多 TE（纽迈旧谱仪 SFG-CPMG）");
             sb.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                "回波组数：{0}　TE 维点数：{1}", model.EchoList.Count, model.DNoC));
+                "回波组数：{0}　TE 维点数：{1}", model.EchoList.Count, model.DNoCount / 4));
             sb.AppendLine(string.Format(CultureInfo.InvariantCulture,
                 "频率：{0:F3} MHz　NS：{1}", model.EchoList[0].Fre, model.EchoList[0].SCAN));
             for (int i = 0; i < model.EchoList.Count; i++)

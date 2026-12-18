@@ -2,9 +2,9 @@
 
 ## BaseAL 算法程序集
 
-文档版本：2026.12.05
+文档版本：2026.12.18
 
-日期：2026-12-05
+日期：2026-12-18
 
 作者：MRT&A Lab 磁共振技术与应用实验室
 
@@ -25,23 +25,20 @@
 
 <!-- TOC_START -->
 <table class="doc-toc" style="width: 100%; border-collapse: collapse; font-size: 10pt;">
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">4</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#14-尚未实现的功能" style="color: inherit; text-decoration: none;">1.4 尚未实现的功能</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">4</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabasealcommon" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseAL.Common</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabasealcorelab" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseAL.CoreLab</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">9</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseallogging" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseAL.Logging</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">13</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabasealloggingslb" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseAL.Logging.SLB</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">19</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabasealloggingcosl" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseAL.Logging.COSL</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">25</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">26</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">26</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">26</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">27</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">28</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#更新日志" style="color: inherit; text-decoration: none;">更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">29</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabasealcommon" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseAL.Common</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabasealcorelab" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseAL.CoreLab</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseallogging" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseAL.Logging</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabasealloggingslb" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseAL.Logging.SLB</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabasealloggingcosl" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseAL.Logging.COSL</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
 </table>
 <!-- TOC_END -->
 
@@ -60,7 +57,7 @@
 | `BaseAL` | `net10.0` | 算法内核与工具：Common 通用工具、CoreLab 一维 / 二维反演内核、Logging 一维反演求解器 / T2 谱分析 / SLB 与 COSL 回波处理与模式识别 |
 | `BasePar` | `net10.0` | 回波 / 反演 / 二维 NMR 参数模型与 SLB / COSL 模块可序列化配置模型 |
 
-`BaseAL.csproj` 通过 `ProjectReference` 引用 `BaseCommon` 与 `BasePar`，并通过 `PackageReference` 引用 `MathNet.Numerics 5.0.0`（`Common` 的插值方法使用）。算法直接消费 `EchoBase` 与 `UserPars_NMR1D_Invresion`，不定义独立结果类，也不接收独立噪声回波。`CoreLab` 目录为旧工程移植代码，按移植约定关闭可空检查（`Nullable=disable`）。
+`BaseAL.csproj` 通过 `ProjectReference` 引用 `BaseCommon` 与 `BasePar`，并通过 `PackageReference` 引用 `MathNet.Numerics 5.0.0`（`Common` 的插值方法使用）。算法直接消费 `EchoBase` 与 `UserPars_NMR1D_Invresion`，不定义独立结果类，也不接收独立噪声回波。`CoreLab` 目录关闭可空检查（`Nullable=disable`）。
 
 ## 1.2 调用关系图
 
@@ -189,22 +186,11 @@ graph LR
 - COSL 回波成形：`COSL_NewToolPrePro.Build`（新仪器 P/N 交错合并）→ `COSL_EchoProAlgorithm.Process`（相位 / 刻度 / PAPS 叠加）→ `EchoFormResult.Es`（时间域标准回波）。
 - COSL 时深转换：`COSL_EchoDepthBuilder.Build` → `PrepareDepthCurve` → `BuildEqualSpaceIndex`（按原始深度点数取层）→ `ConvertEchoToDepth` → `EchoDepthPlan.Curves`（深度域 ECHO01.. + 编组）。
 
-## 1.4 尚未实现的功能
-
-| 位置 | 功能 | 源码依据 |
-| :--- | :--- | :--- |
-| `Logging.IInversionSolver1D` | SVD / NNLS / SIRT 等其他 `IInversionSolver1D` 实现 | 源码未声明【待确认】 |
-| `CoreLab` | 二维 T2-D（多 TE 联合）反演内核与 `T2G` / `T2R` / `T2P` 等其余二维反演路径 | 当前仅实现 `T2T1Inversion`（SR / IR）【待确认】 |
-| `Mrta.BaseAL` | 井场扫描（WellSite）场景处理器 | 源码目录 `WellSite/` 为空（仅 csproj 占位） |
-| `CoreLab` | 一维 T1 / T2 反演结果的统一结果类 | 结果仍写回 `BasePar.Inversion` 参数对象 |
-
-<div style="page-break-after: always;"></div>
-
 # 2. 详细内容
 
 ## 2.1 Mrta.BaseAL.Common
 
-本命名空间是算法通用工具层，移植自 NMROS/Common（AL_Lab + MathAL），全部为无状态静态工具方法（`CurveMatching` 需注入空值标记）。供 `CoreLab` 反演内核与本工程其余模块复用。
+本命名空间是算法通用工具层，全部为无状态静态工具方法（`CurveMatching` 需注入空值标记），供 `CoreLab` 反演内核与本工程其余模块复用。
 
 ### 2.1.1 类列表
 
@@ -239,13 +225,13 @@ graph LR
 
 ### 2.1.3 各类使用说明
 
-各成员表格的「可见性」列按源码标注，覆盖 public / internal / private；私有方法不逐行展开，仅在说明段中指出。
+各成员表格列出对外可调用的 public / internal 成员。
 
 **`ArrayConvertor`（类，public，方法均为 static）**
 
 `public class ArrayConvertor`，命名空间 `Mrta.BaseAL.Common`，源码 `Common/ArrayConvertor.cs`。
 
-职责：单精度 / 双精度数组互转、一维数组与二维矩阵互转、交错数组与二维矩阵互转及深拷贝。移植自 NMROS/Common。
+职责：单精度 / 双精度数组互转、一维数组与二维矩阵互转、交错数组与二维矩阵互转及深拷贝。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -344,7 +330,7 @@ double v = Interpolater.getDEMiddleData(1.0, 2.0, 0.5, 1e-6);
 
 `public static class Map2DResample`，源码 `Common/Map2DResample.cs`。
 
-职责：把二维谱数据矩阵从 (ylength × xlength) 双线性插值到 (ynew × xnew)。复刻 NMROS `Map2DAL.ReSampleDIST2D` 的数值效果，纯计算替代原 GDI+ Bitmap 实现（去绘图依赖）。数据排布为扁平数组行优先 `[i * width + j]`。
+职责：把二维谱数据矩阵从 (ylength × xlength) 双线性插值到 (ynew × xnew)。采用纯计算实现，不依赖绘图组件。数据排布为扁平数组行优先 `[i * width + j]`。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -416,7 +402,7 @@ float perm = T2Util.CaculatePermSDR(pore, t2gm, 4f, 4f, 2f);
 
 ## 2.2 Mrta.BaseAL.CoreLab
 
-本命名空间是核磁实验（CoreLab）一维 / 二维反演内核，移植自 NMROS/Common 的 `AL_Lab`（T2 / T1 反演、核函数、方程组求解与权重分配），并新增二维 T2-T1 反演。均为 `double` 为主、附带单精度重载（单精度走双精度转换）。移植代码按原样保留（`Nullable` 关闭），参数类统一使用 `Mrta.BasePar.Inversion` / `Mrta.BasePar.Inversion.NMR2D`。
+本命名空间是核磁实验（CoreLab）一维 / 二维反演内核，包含 T2 / T1 反演、二维 T2-T1 反演、核函数、方程组求解与权重分配。计算以 `double` 为主，附带单精度重载（单精度走双精度转换）。该目录关闭可空检查（`Nullable=disable`），参数类统一使用 `Mrta.BasePar.Inversion` / `Mrta.BasePar.Inversion.NMR2D`。
 
 ### 2.2.1 类列表
 
@@ -466,7 +452,7 @@ graph LR
 
 `public class EquationsSolver`，源码 `CoreLab/EquationsSolver.cs`。
 
-职责：带非负约束的线性方程组求解器（移植自 NMROS `AL_Lab` 的 REVMAX 求解），`SolveA` 用于一维谱反演，`SolveA2D` 用于二维谱反演（带约束区 `limitlist`）。
+职责：带非负约束的线性方程组求解器，`SolveA` 用于一维谱反演，`SolveA2D` 用于二维谱反演（带约束区 `limitlist`）。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -582,7 +568,7 @@ double[] dist = T2Inversion.Inversion(echo, time, t2axis, 0.1, 1);
 
 `public static class T2T1Inversion`，源码 `CoreLab/T2T1Inversion.cs`。
 
-职责：二维 T2-T1 谱反演（饱和恢复 SR / 反转恢复 IR）。复刻自 NMROS/Common/NMRAL/AL_Lab 的 `NMRXDInversion.T2T1Inversion` + `NMR2DKernels` 核心方法；只迁移 SR / IR T2T1 路径，参数类使用 `Mrta.BasePar.Inversion.NMR2D` 的 `UserPars_NMR2D_Invresion_T2T1_SR` / `_IR`。
+职责：二维 T2-T1 谱反演（饱和恢复 SR / 反转恢复 IR）。提供 SR / IR 两条处理路径，参数类使用 `Mrta.BasePar.Inversion.NMR2D` 的 `UserPars_NMR2D_Invresion_T2T1_SR` / `_IR`。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -625,7 +611,7 @@ double[] w = WeightDistributor.WeightLineAssignment(100, 1.0);
 
 ## 2.3 Mrta.BaseAL.Logging
 
-本命名空间提供一维反演策略接口与求解器（`IInversionSolver1D` / `FastSpectSolver1D` / `EchoSnrCalculator`，原 `Common.Inversion` 已迁入此处）、T2 谱分析算法（孔隙度 / 渗透率 / 束缚水饱和度）以及回波成形通用工具与编组元数据提供者。算法参考历史 `ParanAL.cs` 等，输入为展平谱数组与 `BasePar` 参数类，结果为纯内存对象，不直接落盘。
+本命名空间提供一维反演策略接口与求解器（`IInversionSolver1D` / `FastSpectSolver1D` / `EchoSnrCalculator`）、T2 谱分析算法（孔隙度 / 渗透率 / 束缚水饱和度）以及回波成形通用工具与编组元数据提供者。输入为展平谱数组与 `BasePar` 参数类，结果为纯内存对象，不直接落盘。
 
 ### 2.3.1 类列表
 
@@ -668,7 +654,7 @@ graph LR
 
 ### 2.3.3 各类使用说明
 
-各成员表格的「可见性」列按源码标注，覆盖 public / protected / private；私有方法不逐行展开，仅在说明段中指出。
+各成员表格列出对外可调用的 public / protected 成员。
 
 **`IInversionSolver1D`（接口，public）**
 
@@ -695,7 +681,7 @@ bool ok = solver.Solve(new EchoCPMG(), new UserPars_NMR1D_Invresion());
 
 `public class FastSpectSolver1D : IInversionSolver1D`，源码 `Logging/FastSpectSolver1D.cs`。
 
-职责：移植自 HERS2.5 的 `SpectAL.FastSpect`（非负约束 + Tikhonov 正则的 BRD 求解）。私有方法 `SWP`（Gauss-Jordan 选主元消去）与 `REVMAX`（非负最小二乘）一并移植。相对原版做了四点稳健性修正：矩阵按 `NoE` / `NoC` 动态分配；CHI 只累计参与反演的有效回波；`SWP` 增加主元接近零保护；不再需要独立噪声回波。当 `pars.IsLimitAlfa = true` 时执行旧版二次自适应反演：首次求解后用 `GetSNRFromSpect`（私有，`CHI` / 拟合回波 / 有效点数）估计 SNR，再经 `GetLimitAlfa`（私有，截断 `[0.01, 50]`）重算正则因子并二次 `FastSpect`，覆盖谱与拟合回波，对齐旧版 SpectAL 口径。
+职责：采用非负约束 + Tikhonov 正则的 BRD 求解。矩阵按 `NoE` / `NoC` 动态分配，CHI 只累计参与反演的有效回波，消元过程包含主元接近零保护，不依赖独立噪声回波。当 `pars.IsLimitAlfa = true` 时执行二次自适应反演：首次求解后根据拟合残差与有效点数估计 SNR，再重算正则因子并二次求解，同时更新谱与拟合回波。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -870,7 +856,7 @@ graph LR
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Pai` | `const double = 3.1415926` | public | 圆周率常量，与历史算法一致 | 无 | `double` | 无 |
+| `Pai` | `const double = 3.1415926` | public | 圆周率常量 | 无 | `double` | 无 |
 | `TryResolveAcquisitionParameters` | `static bool TryResolveAcquisitionParameters(IReadOnlyDictionary<string,string>, out AcquisitionParams?)` | public | 从工区参数流解析采集参数 | 参数名到 Flow 文本的映射（大小写不敏感）、输出参数 | 成功返回 true | 无 |
 | `Process` | `static EchoFormResult Process(float[], float[], float[], int, int, FaceParams)` | public | 单组回波相位计算、叠加旋转与刻度 | 同相 / 正交 / 刻度曲线，深度点数，采样点数，界面参数 | 结果对象 | 无 |
 | `ProcessGroups` | `static EchoProcessResult ProcessGroups(float[], float[], float[], int, int, EchoGroupSpec[], bool, FaceParams)` | public | 多组回波处理并按角色编组 | 同上，另加组规格数组与共用相位开关 | 结果对象 | 无 |
@@ -1028,7 +1014,7 @@ graph LR
 
 ### 2.5.3 各类使用说明
 
-各成员表格的「可见性」列按源码标注，覆盖 public / internal / private。
+各成员表格列出对外可调用的 public / internal 成员。
 
 **`COSL_ParseMode`（静态类，public）**
 
@@ -1095,7 +1081,7 @@ string title = COSL_ParseMode.GetTitle(mode); // PP+Oil模式
 
 `public static class COSL_NewToolPrePro`，源码 `Logging/COSL/COSL_NewToolPrePro.cs`。
 
-职责：新仪器（T2D 等二维仪器）P/N 相位预处理。把 `ECHOXAnP/N`、`ECHOYAnP/N` 四路原始波形按 N→P 交错合并为标准 `ECHOX01/ECHOY01`，深度点数翻倍、NoE 不变；同时记录每组的原始深度轴供标准化波形还原虚拟深度。移植自旧版 `EMRT2DNewToolCurveSet.PrePro()`（默认 `MergeEchoNP` 交错合并）。纯内存计算，波形 IO 由调用方以委托注入。
+职责：新仪器（T2D 等二维仪器）P/N 相位预处理。把 `ECHOXAnP/N`、`ECHOYAnP/N` 四路原始波形按 N→P 交错合并为标准 `ECHOX01/ECHOY01`，深度点数翻倍、NoE 不变；同时记录各组的原始深度轴供标准化波形还原虚拟深度。默认采用 `MergeEchoNP` 交错合并，纯内存计算，波形 IO 由调用方以委托注入。
 
 关键口径：P/N 是同一深度点的正负相位两次采集（PAPS 相位交替对），并非两个深度点；合并后 26 层是 13 个深度点各采两次，虚拟深度轴间距保持不变（老版本 spacing=1.0），不是间距减半。成形算法按层号奇偶定相位极性（偶层 −1 / 奇层 +1），故输入必须为 N/P 交错结构。
 
@@ -1170,7 +1156,7 @@ foreach (var curve in plan.Curves)
 在消费工程中引用 `BaseAL.csproj`，或通过 NuGet 聚合包 `MRTALabAPI` 引用。本工程依赖 `BaseCommon` 与 `BasePar`，另通过 NuGet 引用 `MathNet.Numerics 5.0.0`，包内已包含相应依赖。
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.8" />
+<PackageReference Include="MRTALabAPI" Version="x.y.z" />
 ```
 
 ## 3.2 典型工作流
@@ -1185,50 +1171,10 @@ foreach (var curve in plan.Curves)
 
 - 反演内核只用 `double` 与 `float`；本方案禁止 `float.NaN`，空值统一 `-9999` / `-9999.9`。
 - 求解器不接收独立噪声回波：SNR 由 `EchoSnrCalculator` 从信号回波本身稳健估计；`Alfa` 取上层按组写入的值（测井默认 A/F=0.6、P=0.5，B/C/D 跟随 A），`IsLimitAlfa=true` 时改由二次自适应 `GetLimitAlfa` 重算，不直接用档位值。
-- 边界约束：`IsBoundaryConstraint = true` 对应谱两端强制为 0，否则为自由解；测井场景默认 `false`（旧版 SpectAL 口径）。
+- 边界约束：`IsBoundaryConstraint = true` 对应谱两端强制为 0，否则为自由解；测井场景默认 `false`。
 - 反演结果不单独定义结果类，直接写回参数对象；求解器为策略接口（`Mrta.BaseAL.Logging.IInversionSolver1D`），当前实现为 `FastSpectSolver1D`（测井，BRD）与 `CoreLab.LabMatrixSolver1D`（实验，矩阵求解）。
-- `Common` 与 `CoreLab` 为移植代码（`CoreLab` 关闭可空检查，`Common` 部分文件保留旧版写法）；`Common.EchoUtil` / `Common.T2Util` 内部调用 `CoreLab.T2Inversion` / `CoreLab.NMR1DKernels`，修改任一侧需同步检查另一侧。
+- `CoreLab` 关闭可空检查；`Common.EchoUtil` / `Common.T2Util` 内部调用 `CoreLab.T2Inversion` / `CoreLab.NMR1DKernels`，修改任一侧需同步检查另一侧。
 - 每组的 TE / TW / NoE 以回波生成阶段写入的 `SLB_EchoPro` Flow 为准，不从 NWT 重复解析。
 - COSL 新仪器：P/N 是同一深度点的正负相位对，必须按 N→P 交错合并后再成形；合并后深度点数翻倍但虚拟深度轴间距不变（spacing 保持 1.0），时间域波形深度须按 `DepthAxisOfGroup` 还原，不得用 NoE 当深度上限。
 - COSL 时深：即便新仪器回波合并为 26 层，取层仍用原始 13 点深度的索引（不做 DoubleDepth），否则深度域 ECHO 逐层错位。
 - 类的注释第一行保留版权信息「MRT&A Lab 磁共振技术与应用实验室」。
-
-<div style="page-break-after: always;"></div>
-
-# 4. 测试记录
-
-| 日期 | 测试项 | 结果 | 备注 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-05 | 公开副本文档与源码一致性核对 | 通过 | 依据 `Class1.cs` 逐成员核对（历史占位状态） |
-| 2026-12-05 | 主工作区 Release 重新生成 | 通过 | 0 错误 / 43 个既有警告（全解决方案） |
-| 2026-12-13 | FastSpect 合成谱反演探针 | 通过 | 合成 T2 谱峰约 9.87 ms；多组写回 DISTA / DISTB / FECHOA / FECHOB |
-| 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 5 个源文件 / 13 个类型重建 2.1 章节；框架与依赖按 csproj 更新 |
-| 2026-12-13 | 按 BaseIO 文档结构重写 | 通过 | 2 章按 Common.Inversion / Logging.SLB 两命名空间分组；成员表补齐参数 / 返回值 / 异常列 |
-| 2026-12-13 | T2 谱分析算法探针 | 通过 | 四方式全通过：PMT=PMB+PMF 守恒、三渗透率、7 组多截止值、29 条输出；全无效谱 Success=false |
-| 2026-12-14 | COSL 观测模式识别探针 | 通过 | PPOIL_rpt.cff 命中 PPOIL（13 组 / 3 频 / TE 0.4,0.6,1.5,2.1 / TW 20~5247.7）；CFF测试文件.cff 因 TW 上限 15095.5 超表列上界列候选；新仪器 T2D1F 样例参数曲线命名不同、全空值无法识别 |
-| 2026-12-14 | COSL 观测模式判据修正后复验 | 通过 | TW 上限改作加分项后：PPOIL_rpt.cff 仍命中 PPOIL；CFF测试文件.cff（TW 上限 15095.5 超报告示例上界）命中 PPGAS，候选 PP / PPOIL，摘要标注 TW 超界；新仪器 T2D1F 样例仍无法识别（参数曲线命名不同） |
-| 2026-12-15 | COSL 新仪器 P/N 相位原理核对 | 通过 | 实测 A1 组 P 均值 +23.36 / N 均值 −88.57、相关 −0.92（相位翻转 180°）；交错合并 vs 旧版 ECHOX01 逐点 26052/26052 全同（corr=1.000000），相邻平均 corr=0.944786 且提前抵消信号 |
-| 2026-12-15 | COSL 回波新旧一致性终检（T2D） | 通过 | 时间域 ES01-08 corr 0.9987–0.99998；深度域 ECHO01-08 corr 0.9959–0.99998（修复时深 13 点取层前为 0.03）；编组 ECHOA/B/P/F corr 0.9945–0.9999；T2 谱 DISTA/B/P/F corr 0.99983–0.99998 |
-| 2026-12-15 | COSL 深度采样间隔核对 | 通过 | ES01 spacing 由错误 40.08 恢复为 1.0（top=0.01141 / bot=25.01141），与老版本 WIS 一致；8 组虚拟深度轴全部对齐 |
-| 2026-12-15 | Three-mode 回归（PPGAS / PPOIL / T2D） | 通过 | PPGAS / PPOIL 非新仪器走 depthRaw0 分支、改动零影响，重算 vs 旧 MRTA corr=1.00000；T2D 深度域 ECHO 修复后对齐 WIS |
-| 2026-12-16 | 命名空间归位与 CoreLab 移植后编译 | 通过 | 解决方案编译 0 错误（75 个既有警告）；BaseAL 当前 28 个源文件 / 5 个命名空间 / 54 个类型 |
-| 2026-12-16 | 依据当前代码复核说明文档 | 通过 | 按 28 个源文件 / 5 个命名空间 / 54 个类型重建第 2 章（Common / CoreLab / Logging / Logging.SLB / Logging.COSL） |
-
-测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
-
-<div style="page-break-after: always;"></div>
-
-# 更新日志
-
-| 日期 | 变更章节 | 内容摘要 | 对应代码文件 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-05 | 全文 | 公开副本首次生成，依据 `Class1.cs` | `Class1.cs` |
-| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.1 / 3 / 4 | 工程由占位改为实际实现：新增 Common.Inversion 与 Logging.SLB 两个命名空间的全部类型与成员说明；目标框架更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `BasePar`；测试记录追加反演探针项 | `Common/Inversion/*.cs`、`Logging/SLB/*.cs`、`BaseAL.csproj` |
-| 2026-12-13 | 目录 / 2.1 / 2.2 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格；2 章按两个命名空间分节，每节含类列表 / 调用关系图 / 使用说明；成员表统一为七列并逐类型配可独立运行示例 | `Readme-Mrta.BaseAL-2026.12.05.md` |
-| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.3 / 4 | 新增 Logging 命名空间的 T2 谱分析算法说明：封面源码数更新为 8 文件 / 3 命名空间 / 16 类型；项目清单、调用图、调用链补 T2 分析节点；新增 2.3 章（T2AnalysisAlgorithm / T2AnalysisResult / T2CutoffFinder）；测试记录补 T2 分析探针项 | `Logging/T2AnalysisAlgorithm.cs`、`Logging/T2AnalysisResult.cs`、`Logging/T2CutoffFinder.cs` |
-| 2026-12-14 | 封面 / 目录 / 1.1 / 1.2 / 1.3 / 2.4 / 4 / 更新日志 | 新增 Logging.COSL 命名空间的观测模式识别说明：封面源码数更新为 9 文件 / 4 命名空间 / 19 类型；目录加 2.4 条目；项目清单、调用图、调用链补 COSL 节点；新增 2.4 章（COSL_ParseMode / EchoGroupPars / DetectResult，含 13 模式表与两级判定口径）；测试记录补模式识别探针项 | `Logging/COSL/COSL_ParseMode.cs` |
-| 2026-12-14 | 1.3 / 2.4 / 4 | 观测模式判据修正：TW 上限由硬判据改为加分项（报告表 TW 为采集示例值，仪器自适应），硬判据保留频率数 + TE 集合 + TW 下限；通过者按贴合度打分（TE 覆盖 / TW 范围 / 频率精确匹配）排序，最高分命中；同步修订调用链、类职责、验证样例与测试记录 | `Logging/COSL/COSL_ParseMode.cs` |
-| 2026-12-15 | 封面 / 1.1 / 1.2 / 1.3 / 2.4 / 3.3 / 4 | 补充 COSL 回波处理链路信息：2.4 节新增 `COSL_NewToolPrePro`（P/N 交错合并 + `DepthAxisOfGroup` 深度轴还原）、`COSL_EchoProAlgorithm`（相位 / PAPS / 刻度 / 时深）、`COSL_EchoDepthBuilder`（时深编组）三类说明；封面源码数更新为 11 文件 / 4 命名空间 / 22 类型；调用图与调用链补回波成形 / 时深链；注意事项补 P/N 交错、间距不变、时深 13 点取层口径；测试记录补原理核对、新旧终检、间隔核对与三模式回归 | `Logging/COSL/COSL_NewToolPrePro.cs`、`Logging/COSL/COSL_EchoProAlgorithm.cs`、`Logging/COSL/COSL_EchoDepthBuilder.cs` |
-| 2026-12-15 | 封面 / 2.1 / 2.3 / 2.4 / 3.3 | 全量核对 md 与源码：封面源码数更正为 14 文件 / 4 命名空间 / 27 类型；2.1 补 `FastSpectSolver1D` 二次自适应反演（`GetSNRFromSpect` / `GetLimitAlfa`）口径；2.3 新增 `EchoProcessingHelper` 与编组元数据提供者系列共 7 类说明；2.4 类列表补 `EchoTimeInput` / `EchoDepthCurve` / `EchoDepthPlan` / COSL `EchoGroupSpec` / `EchoWeightItem` 五个辅助类型；3.3 更正 Alfa 按组手动值与 `IsLimitAlfa` 二次重算、测井默认自由边界口径 | `Common/Inversion/FastSpectSolver1D.cs`、`Logging/EchoProcessingHelper.cs`、`Logging/EchoGroupMetaProvider.cs`、`Logging/COSL/*.cs` |
-| 2026-12-16 | 2.1 | `EchoSnrCalculator` 方法表补 `EstimateSnrCurve`（逐深度 SNR 曲线，供回波处理输出 SNR* 曲线），并补可独立运行示例 | `Common/Inversion/EchoSnrCalculator.cs` |
-| 2026-12-16 | 全文 / 封面 / 目录 / 1.1 / 1.2 / 1.3 / 1.4 / 2.1 / 2.2 / 2.3 / 2.4 / 2.5 / 3.1 / 3.2 / 3.3 / 4 | 命名空间重组并按当前源码重建说明文档：原 `Common.Inversion` 撤销，`IInversionSolver1D` / `FastSpectSolver1D` / `EchoSnrCalculator` 迁入 `Logging`；新增 `Common`（7 类：ArrayConvertor / CurveMatching / EchoUtil / Interpolater / Map2DResample / PolygonArea / T2Util）与 `CoreLab`（7 类：EquationsSolver / LabMatrixSolver1D / NMR1DKernels / T1Inversion / T2Inversion / T2T1Inversion / WeightDistributor）两章；封面源码数更新为 28 文件 / 5 命名空间 / 54 类型；依赖补 `MathNet.Numerics 5.0.0` 与 CoreLab 关闭可空检查；2 章重排为 Common / CoreLab / Logging / Logging.SLB / Logging.COSL；3.2 补实验一维与二维 T2-T1 工作流；测试记录补编译与复核项 | `Common/*.cs`、`CoreLab/*.cs`、`Logging/IInversionSolver1D.cs`、`Logging/FastSpectSolver1D.cs`、`Logging/EchoSnrCalculator.cs`、`BaseAL.csproj` |

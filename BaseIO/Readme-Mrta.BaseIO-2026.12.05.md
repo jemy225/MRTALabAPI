@@ -1,10 +1,10 @@
-﻿<!-- 封面：不显示"封面"字样，仅呈现标题、版本、日期、作者。Cover: no "封面" caption; title/version/date/author only. -->
+<!-- 封面：不显示"封面"字样，仅呈现标题、版本、日期、作者。Cover: no "封面" caption; title/version/date/author only. -->
 
 ## BaseIO 基础数据读写层
 
-文档版本：2026.12.05
+文档版本：2026.12.18
 
-日期：2026-12-05
+日期：2026-12-18
 
 作者：MRT&A Lab 磁共振技术与应用实验室
 
@@ -17,7 +17,7 @@
 | 文档性质 | 项目说明 |
 | 源码范围 | 53 个源文件 / 10 个命名空间 |
 
-本文档只描述 `BaseIO` 工程源码中可确认的类型与成员。`Format_ADI`（ADI 只读格式）独立说明见 `ADI_完成说明.md`；`MRTAIO`（通用核磁格式与多实验读写）独立说明见 `MRTAIO/Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md`；`Lab.NIUMAG`（纽迈 pea 一维、srcp T2-T1、多 TE pea T2-D 实验数据）独立说明见 `Lab/NIUMAG/Readme-Mrta.BaseIO.Lab.NIUMAG-2026.12.16.md`。`Format_CFF`（中海油服 CFF 只读格式）在本文 2.6 节说明；`Format_CIFP`（CIFLog CIFPlus 读写格式）在本文 2.7 节说明，格式细节另见 `Log/Format_CIFP/Readme-Mrta.BaseIO.Log.Format_CIFP-2026.12.16.md`。
+本文档说明 `BaseIO` 程序集的公开类型与使用方法。程序集提供测井数据契约与格式读写、MRTA 通用格式及多实验场景存储，并支持纽迈一维与二维实验原始数据解析。ADI 与 MRTA 格式按只读或通用读写边界使用；CFF 只读格式见本文 2.6 节，CIFP 读写格式见本文 2.7 节。
 
 <div style="page-break-after: always;"></div>
 
@@ -25,25 +25,22 @@
 
 <!-- TOC_START -->
 <table class="doc-toc" style="width: 100%; border-collapse: collapse; font-size: 10pt;">
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#14-尚未实现的功能" style="color: inherit; text-decoration: none;">1.4 尚未实现的功能</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">7</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseiobase" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseIO.Base</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">7</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseiotools" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseIO.Tools</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">15</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseiologformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Log.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">16</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseiologformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Log.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseiologformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Log.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseiologformat_cff" style="color: inherit; text-decoration: none;">2.6 Mrta.BaseIO.Log.Format_CFF</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">38</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#27-mrtabaseiologformat_cifp" style="color: inherit; text-decoration: none;">2.7 Mrta.BaseIO.Log.Format_CIFP</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">40</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">41</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">43</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#更新日志" style="color: inherit; text-decoration: none;">更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">44</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseiobase" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseIO.Base</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseiotools" style="color: inherit; text-decoration: none;">2.2 Mrta.BaseIO.Tools</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseiologformat_wis" style="color: inherit; text-decoration: none;">2.3 Mrta.BaseIO.Log.Format_WIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseiologformat_las" style="color: inherit; text-decoration: none;">2.4 Mrta.BaseIO.Log.Format_LAS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseiologformat_dlis" style="color: inherit; text-decoration: none;">2.5 Mrta.BaseIO.Log.Format_DLIS</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseiologformat_cff" style="color: inherit; text-decoration: none;">2.6 Mrta.BaseIO.Log.Format_CFF</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#27-mrtabaseiologformat_cifp" style="color: inherit; text-decoration: none;">2.7 Mrta.BaseIO.Log.Format_CIFP</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
 </table>
 <!-- TOC_END -->
 
@@ -225,21 +222,6 @@ graph LR
 - CIFP 读文件：`OpenFile` → `CifpReader.Open` 4096 字节块全盘扫描（`0x8C` 表名 + `NULL TEMPLE` 排除数据块假阳性）→ 解析定义表 / CURVE / DEPTH 行 → 按曲线 `DataBlock` 读 BE float32 数据体；写文件：`CreateFile` → 模板（同源 `.cifp` 或内嵌 `CifpHeaderTemplate.bin`）定位定义表 → `WriteCurveValue` / `WriteWaveValue` → `CloseFile` 按「索引块 + 数据块×N + 定义表块」逐曲线落块。
 - 二维 T2-T1 存取：`MrtaT2DResultStore.Save` → 组回波扁平 / 拟合回波 / 二维谱 + `T2D.*` Extras → `MrtaExperimentStore.CreateFile`（`LabNmMeasurement`）→ `WriteExperiment`；`Load` → `OpenFile` → `ListExperiments` → `ReadExperiment` → 按 `T2D.Sequence` 还原为 `UserPars_NMR2D_Invresion_T2T1_SR` / `_IR`。
 
-## 1.4 尚未实现的功能
-
-| 位置 | 功能 | 源码依据 |
-| :--- | :--- | :--- |
-| `WISOperator` | `ReadArray` 等 6 个方法 | 直接返回 `null` 或失败结果 |
-| `Las20Operator` | Wave、Array、Table 与 Stream 系列方法 | 抛 `NotImplementedException`；`GetAllCurvesNullValues*` 已实现，返回不含采样值的框架 |
-| `CurveUtil` | `GetCurveDes` 配置加载 | 注释标注 TODO，返回输入名 |
-| `WISOperator` | 解释表 `title` 字段 | 写死为枚举名，【待确认】 |
-| `DLISOperator` | 原生 RP66 表对象读写 | 表数据经内部 Flow 元数据按表名聚合，不生成 RP66 Table 对象 |
-| `CIFPOperater` | Array / Table 读写 | `ReadArray` / `ReadTable` 返回 `null`，`WriteArray*` / `WriteTable` 返回失败结果（只支持 Curve / Wave 与 Flow 表格信息） |
-| `NiumagT2DIO` | par 的 `NTI` / `NECH2S` 校验 | 当前仅读取，不参与组数 / 回波数校验【待确认】 |
-
-
-<div style="page-break-after: always;"></div>
-
 # 2. 详细内容
 
 ## 2.1 Mrta.BaseIO.Base
@@ -283,7 +265,7 @@ graph LR
 
 ### 2.1.3 各类使用说明
 
-各成员表格的「可见性」列按源码标注，覆盖 public / internal / protected / private；私有后备字段统一采用 `_PascalCase` 命名，除下表特别列出者外不逐行展开。
+各成员表格列出对外可调用的 public / internal / protected 成员。
 
 **`ICurve`（接口，public）**
 
@@ -390,7 +372,7 @@ ITable? table = null;
 string tip = "列名与数值列按同一下标配对";
 ```
 
-源码未提供 `ITable` 的实现类，实例获取方式【待确认】。
+可通过 `DlisTable` 或 `MrtaTable` 创建列式数值表实例，具体读取能力取决于所选格式操作器。
 
 **`BaseCurve`（类，public）**
 
@@ -419,9 +401,6 @@ string tip = "列名与数值列按同一下标配对";
 | `IsSelected` | `bool` get/set | public | UI 选中状态 | 无 | `bool` | 无 |
 | `IsSelectedChanged` | `EventHandler<bool>?` | public | 选中变更事件 | 订阅者 | 无 | 无 |
 | `ValidateConsistency` | `ValidateConsistency()` | public | 一致性校验 | 无 | 结果对象 | 无 |
-| `SampleCountTolerance` | `const double` | private | 采样点数校验容差 | 无 | `double` | 无 |
-| `OnIsSelectedChanged` | `(bool)` | private | 触发选中状态变更事件 | 新值 | `void` | 无 |
-| `_Name` 等后备字段 | `_PascalCase` | private | 各属性的后备存储，经 `SetField<T>` 赋值 | 无 | 字段 | 无 |
 
 `Values` 的 `null` 被归一为空数组。校验公式：Wave 为深度点数乘时间点数；Array 再乘探头数；Curve 为深度点数；Table 与 Flow 跳过长度校验。
 
@@ -607,7 +586,7 @@ graph LR
 
 **`CurveUtil`（类，public）**
 
-纯内存曲线加工工具，不读写文件。两个私有字段记录最近一次截取的实际起止深度。
+纯内存曲线加工工具，不读写文件。最近一次截取的实际起止深度可通过公开只读属性获取。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1217,9 +1196,8 @@ curve.Unit = "GAPI";
 | `DlisStorageUnitLabel` | 80 字节 SUL | 8 |
 | `DlisLogicalRecord` | 单条逻辑记录（类型 / 属性 / 体） | 9 |
 | `DlisLogicalRecords` | VR 封装、多段拼接、EFLR 解析与生成 | 11 |
-| `TemplateEntry` | private 嵌套类，EFLR Template 的一列 | 5 |
 
-成员数按源码中的声明数统计（含重载与枚举值），与 2.1～2.4 各章口径一致。`TemplateEntry` 是 `DlisLogicalRecords` 内的 private 嵌套类，仅在解析标准 EFLR 时使用。
+成员数按公开声明统计（含重载与枚举值），与 2.1～2.4 各章口径一致。
 
 ### 2.5.2 类之间的调用关系
 
@@ -1238,7 +1216,6 @@ graph LR
     LR --> SUL["DlisStorageUnitLabel"]
     LR --> Rec["DlisLogicalRecord"]
     LR --> Obj["DlisEflrObject"]
-    LR --> Tpl["TemplateEntry"]
     Obj --> Attr["DlisAttribute"]
     Obj --> Name["DlisObjectName"]
     Attr --> RepCode["DlisRepresentationCode"]
@@ -1287,7 +1264,6 @@ DLIS 文件读写总类。打开时按 SUL → VR → LRSH → EFLR / FFLR 顺�
 | `ReadFlow` | `(string)` | public | 读命名字符串流 | 流名 | `string?` | 无 |
 | `WriteFlow` | `(string, string?)` | public | 写命名字符串流 | 流名、内容 | `LoggingDataOperationResult` | 无 |
 | `GetFlowNameList` | `()` | public | 全部流名 | 无 | `List<string>` | 无 |
-| `IndexChannelPlaceholder` | `const string` | private | 索引占位通道名 `__DLIS_INDEX__` | 无 | `string` | 无 |
 
 调用规则：
 
@@ -1500,19 +1476,7 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 | `BuildFileHeader` | `(string)` | public | 生成 FILE-HEADER EFLR | 标识 | `DlisLogicalRecord` | 无 |
 | `BuildOrigin` | `(string)` | public | 生成 ORIGIN EFLR | 标识 | `DlisLogicalRecord` | 无 |
 
-标准 RP66 V1 记录以 SET 组件描述符（高 3 位 `111`）开始，使用 Template 定义列、其后为多个 OBJECT；本库早期写入的简化记录以 IDENT 长度开始，`ParseEflr` 按首字节自动分流。
-
-**`TemplateEntry`（类，private，嵌套于 `DlisLogicalRecords`）**
-
-标准 EFLR Template 的一列，仅用于解析期，不对外暴露。
-
-| 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Label` | `string` 字段 | public（所在类 private） | 列标签 | 无 | `string` | 无 |
-| `Count` | `int` 字段 | public（所在类 private） | 重复次数 | 无 | `int` | 无 |
-| `Code` | `DlisRepresentationCode` 字段 | public（所在类 private） | 列表示码 | 无 | 枚举 | 无 |
-| `Units` | `string` 字段 | public（所在类 private） | 列单位 | 无 | `string` | 无 |
-| `Values` | `List<object>?` 字段 | public（所在类 private） | 列默认值 | 无 | 列表 | 无 |
+标准 RP66 V1 记录以 SET 组件描述符（高 3 位 `111`）开始，使用 Template 定义列、其后为多个 OBJECT；简化记录以 IDENT 长度开始，`ParseEflr` 按首字节自动分流。
 
 ## 2.6 Mrta.BaseIO.Log.Format_CFF
 
@@ -1524,11 +1488,11 @@ VR 封装、多段逻辑记录拼接、段尾（Trailing Length / Checksum / Pad
 | :--- | :--- | :--- |
 | `CffHeader` | 固定偏移常量、全局信息与解析日志 | 8 |
 | `CffCurve` | 曲线头模型与深度换算结果 | 24 |
-| `CffEchoInfo` | 从 ECHOX 曲线提取的回波组信息（含历史别名） | 11 |
+| `CffEchoInfo` | 从 ECHOX 曲线提取的回波组信息 | 11 |
 | `CffReader` | 底层只读解析：打开文件、扫描曲线、读值、提取回波组 | 11 |
 | `CFFOperator` | 实现 `ILoggingDataBaseOperator` 的只读格式操作器 | 31 |
 
-成员数按源码声明统计，含常量与只读派生属性。`CffEchoInfo` 保留 `NameNo` / `EchoName` / `EchoCount` / `Suffix` 等历史别名以兼容下游。
+成员数按公开声明统计，含常量与只读派生属性。`CffEchoInfo` 提供 `NameNo` / `EchoName` / `EchoCount` / `Suffix` 等兼容别名。
 
 ### 2.6.2 类之间的调用关系
 
@@ -1558,7 +1522,7 @@ graph LR
 | `CurveCountOffset` | `const int` | public | 曲线数固定偏移 4288 | 无 | `int` | 无 |
 | `DataBlockOffsetAddress` | `const int` | public | 数据块起点固定偏移 8192 | 无 | `int` | 无 |
 | `CurveHeaderSize` | `const int` | public | 每条曲线头长度 1024 | 无 | `int` | 无 |
-| `MaxEchoGroupCount` | `const int` | public | 历史最大回波组数 30 | 无 | `int` | 无 |
+| `MaxEchoGroupCount` | `const int` | public | 最大回波组数 30 | 无 | `int` | 无 |
 | `CurveCount` | `int` get/set | public | 文件曲线总数 | 无 | `int` | 无 |
 | `DataBlockOffset` | `int` get/set | public | 数据块起始字节偏移 | 无 | `int` | 无 |
 | `FileLength` | `long` get/set | public | 文件总字节数 | 无 | `long` | 无 |
@@ -1586,7 +1550,7 @@ graph LR
 
 **`CffEchoInfo`（类，public）**
 
-一组回波采集参数，字段口径沿用历史 CffIO；`Suffix` / `EchoName` / `EchoCount` 为兼容别名。
+一组回波采集参数；`Suffix` / `EchoName` / `EchoCount` 为兼容别名。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1603,7 +1567,7 @@ graph LR
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CurveCount` / `DataOffset` | `int` get/private set | public | 曲线数 / 数据块偏移 | 无 | `int` | 无 |
+| `CurveCount` / `DataOffset` | `int` get | public | 曲线数 / 数据块偏移 | 无 | `int` | 无 |
 | `Curves` | `List<CffCurve>` get | public | 已扫描曲线集合 | 无 | 列表 | 无 |
 | `EchoGroups` | `List<CffEchoInfo>` get | public | 已提取回波组集合 | 无 | 列表 | 无 |
 | `Log` | `List<string>` get | public | 解析日志 | 无 | 列表 | 无 |
@@ -1653,7 +1617,7 @@ if (!opened.IsFailure)
 
 ## 2.7 Mrta.BaseIO.Log.Format_CIFP
 
-本命名空间实现 CIFLog 平台 CIFPlus 格式（`.cifp`）的**独立读写**，不依赖 CIFLog 平台或 CDLL.dll。文件由 4096 字节记录块组成，字符串为 UTF-16 Big-Endian，数值为 Big-Endian float32 / double；曲线定义表与数据体分块存放，读取需全盘扫描定义表，写出按「索引块 + 数据块×N + 定义表块」排列。支持一维曲线与二维波形的读写及 Flow（表格信息），Array / Table 不支持。格式要点与样例验证详见 `Log/Format_CIFP/Readme-Mrta.BaseIO.Log.Format_CIFP-2026.12.16.md`。
+本命名空间实现 CIFLog 平台 CIFPlus 格式（`.cifp`）的**独立读写**，不依赖 CIFLog 平台或 CDLL.dll。文件由 4096 字节记录块组成，字符串为 UTF-16 Big-Endian，数值为 Big-Endian float32 / double；曲线定义表与数据体分块存放，读取需全盘扫描定义表，写出按「索引块 + 数据块×N + 定义表块」排列。支持一维曲线与二维波形的读写及 Flow（表格信息），Array / Table 不支持。写出时优先使用源文件同目录同名 `.cifp` 模板，也可使用内嵌标准模板。
 
 ### 2.7.1 类列表
 
@@ -1805,55 +1769,3 @@ if (opened.IsSuccess)
 - Flow 是命名 UTF-8 文本流，不是 .NET 字节流，也不是曲线采样数组。
 - **DLIS 同名 CHANNEL 合并**：RP66 文件常把同一通道在标准 `CHANNEL` SET 与厂商扩展 SET（如 `440-CHANNEL`）中重复定义；带 `DIMENSION` 的标准对象拥有元数据优先级，扩展对象只补齐空字段，避免维度、单位、表示码被覆盖而把波形曲线误判为一维曲线。`DIMENSION` 乘积即每个深度点的数值个数，波形/阵列的 `DepthSampleCount = Values.Length / SampleValueCount`。
 - 仅在 `CHANNEL` SET 中声明、不属于任何 FRAME 的派生/解释曲线没有 FFLR 采样值；曲线扫描会列出它们（返回空框架），但其 `Values` 为空，不能据此判定读取失败。
-
-<div style="page-break-after: always;"></div>
-
-# 4. 测试记录
-
-| 日期 | 测试项 | 结果 | 备注 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-04 | WIS 真实文件全量读取 | 32 项通过 | 43,330,564 字节文件 |
-| 2026-12-04 | WIS 写回闭环 | 5 项通过 | Flow 读写后重开一致 |
-| 2026-12-04 | LAS 合成闭环 | 34 项通过 | WRAP 与描述保持 |
-| 2026-12-04 | LAS 真实样例闭环 | 183 项通过 | 5 个 2.0 样例文件 |
-| 2026-12-04 | LAS 数值精度修复 | 通过 | 2692.7075 写回一致 |
-| 2026-12-04 | 解决方案编译 | 0 错误 | 43 警告 |
-| 2026-12-04 | 测试程序启动 | 无异常 | 窗口正常创建 |
-| 2026-12-05 | 深度单位统一回归 | 通过 | 真实 DLIS `0.1 in` 换算为米；写测试.dlis 索引通道标注 `m`；三格式读出 `DepthUnit = m` |
-| 2026-12-05 | 深度单位溯源字段回归 | 通过 | 真实 DLIS 保留 `0.1 in` / `0.00254`；写测试.dlis 为 `m` / `1`；LAS 英尺样例与 WIS 样例溯源字段实测一致 |
-| 2026-12-05 | DLIS 同名 CHANNEL 合并与波形恢复 | 通过 | 3 个 SWOGC 真实样例由「381 条全 Curve」恢复为「363 Curve + 18 Wave」；IFLR 记录长度与 `DIMENSION` 展开字节数精确吻合；Main pass 读出 28,123,601 个采样点（约 107 MB）；自动化测试 187 项全通过、0 错误编译 |
-| 2026-12-05 | 说明文档全面重建与同源 PDF | 通过 | 按源码核对 32 个源文件 / 44 个类型；补齐 2.5 DLIS 章节与成员表格可见性列；md 与 PDF 由同一份 md 生成；全量 Rebuild 0 错误 / 43 警告 |
-| 2026-12-11 | ADI 格式只读解析 | 通过 | 4/4 真实样例两轮读取一致；异常输入受控；0 错误编译 |
-| 2026-12-11 | MRTA 自有格式读写 | 通过 | 五类场景写入回读一致；CRC / 截断 / 损坏受控；0 错误编译 |
-| 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 40 个源文件 / 7 个命名空间更新封面、项目清单、调用图与调用链；框架与依赖按 csproj 更新 |
-| 2026-12-13 | CFF 只读格式解析与转换 | 通过 | 真实样例 653 曲线 / 24 回波组，组号 1~24；CFF→MRTA 653 条曲线全部写入、回读一致 |
-| 2026-12-14 | CFF 新仪器参数曲线命名兼容 | 通过 | 标准样例（PPOIL_rpt / CFF测试文件）回波组参数与识别结果不变；新仪器 T2D1F 样例由 `ECHOXA1P/N` 推导 `A1` 后缀读到 `TEA1/TWA1/FREQA1`（16 组 / 1 频 / TE 0.4,0.5），观测模式命中 T2D |
-| 2026-12-16 | CIFP 独立读写 | 通过 | 示例1（659×3000 点）与示例2（5 条曲线含 12 点波形）均通过「读 → 写工作副本 → 回读 → 逐点比对」；MRILP 76 条曲线 75 条与 WIS 逐点一致（TDEP 为深度道语义差异） |
-| 2026-12-16 | 说明文档按当前源码复核更新 | 通过 | 源码范围 48 → 53 文件 / 9 → 10 命名空间；补 2.7 `Format_CIFP` 章节、调用图与调用链补 CIFP / NIUMAG / 场景存储节点 |
-
-测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
-
-<div style="page-break-after: always;"></div>
-
-# 更新日志
-
-| 日期 | 变更章节 | 内容摘要 | 对应代码文件 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-04 | 全部 | 按新规则重写结构与内容 | `BaseIO/**/*.cs` |
-| 2026-12-04 | 2.4 | LAS 章节改为当前实现 | `Format_LAS/*.cs` |
-| 2026-12-04 | 1.1 | 项目清单排除测试工程 | `MRTALabAPI.slnx` |
-| 2026-12-05 | 2.1 / 3.3 | 新增 `ICurve.DepthUnit` 与 `DepthUnitConverter`；三种格式读出统一换算为米、写入统一标注米；LAS 补框架查询 | `Base/*.cs`、`Format_WIS/*.cs`、`Format_LAS/*.cs`、`Format_DLIS/*.cs` |
-| 2026-12-05 | 2.1 / 3.3 / 4 | 新增 `ICurve.SourceDepthUnit` 与 `ICurve.DepthUnitFactor`；三种格式读出保留原始单位字符串与到米系数；可视化表格增两列、自动化测试增断言 | `Base/ICurve.cs`、`Base/BaseCurve.cs`、`Base/ILoggingDataBaseOperator.cs`、`Format_WIS/*.cs`、`Format_LAS/*.cs`、`Format_DLIS/*.cs`、`APITest/*` |
-| 2026-12-05 | 1.2 / 2.1 / 2.2 / 3.3 | `DepthUnitConverter` 由 `Mrta.BaseIO.Base` 迁入 `Mrta.BaseIO.Tools`（与 `CurveUtil` 同属工具层），6 处引用补 `using Mrta.BaseIO.Tools;`；2.2.3 表格补可见性列 | `Tools/DepthUnitConverter.cs`、`Base/BaseCurve.cs`、`Format_WIS/WISOperator.cs`、`Format_LAS/Las20Operator.cs`、`Format_DLIS/DLISOperator.cs`、`APITest/DLISReadWriteTests.cs`、`APITest/DLISOperatorTestWindow.xaml.cs` |
-| 2026-12-05 | 3.3 / 4 | 修复 DLIS 同名 CHANNEL 对象按名整体覆盖导致 `DIMENSION` / `UNITS` / `REPRESENTATION-CODE` 丢失、波形被误判为一维曲线；改为属性级合并（标准对象优先），修正波形 `DepthSampleCount`，框架查询覆盖无 FRAME 的元数据通道；自动化测试增波形断言与可配置写测试目标 | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisCurve.cs`、`APITest/DLISReadWriteTests.cs` |
-| 2026-12-05 | 全部 | 以当前源码为准全面重建说明文档：新增 2.5 `Mrta.BaseIO.Log.Format_DLIS` 章节、为全部属性 / 方法表格补「可见性」列、同步目录 / 项目清单 / 调用关系图 / 调用链 / 核心规范 / 测试记录；重建 PDF 生成链使 md 与 PDF 同源（文档更名为 `Readme-Mrta.BaseIO-2026.12.05.md`） | `Readme-Mrta.BaseIO-2026.12.05.md`、`Readme-Mrta.BaseIO-2026.12.05.pdf`、`DocGen/*` |
-| 2026-12-05 | 1.3 / 2.5 | DLIS 写出端全面改为标准 RP66 v1 编码（CHANNEL=3 / FRAME=4、OBNAME 引用、帧号从 1 递增、偶数段长填充、SUL 最大记录长度 8192）；读取端支持多帧同名曲线（复合键 `origin/copy/name` 分离 + 重名追加 `_帧号` 后缀）、跳过帧号 < 1 的残缺行、采样值空值统一 `-9999.9` | `Format_DLIS/DLISOperator.cs`、`Format_DLIS/DlisChannelInfo.cs`、`Format_DLIS/DlisLogicalRecord.cs` |
-| 2026-12-11 | 封面 / 1.1 / 1.2 / 1.3 / 4 | 新增 `Format_ADI` 与 `Format_MRTA` 命名空间说明（调用图节点、调用链与测试记录）；框架由 `net10.0-windows8.0` 更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `BasePar` | `Format_ADI/*.cs`、`Format_MRTA/*.cs`、`BaseIO.csproj` |
-| 2026-12-13 | 封面 / 1.1 | 源码范围按当前 csproj 与目录更新为 40 个源文件 / 7 个命名空间，并指向 ADI、MRTA 独立说明文档 | `BaseIO.csproj` |
-| 2026-12-13 | 目录 / 更新日志 | 按新正文重新生成 PDF 并实测回填目录页码（更新日志条目由 `#5-更新日志` 修正为 `#更新日志`）；PDF 共 45 页 | `Readme-Mrta.BaseIO-2026.12.05.md` |
-| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.6 / 4 | 新增 `Format_CFF` 只读格式说明：封面源码数更新为 45 文件 / 8 命名空间；项目清单、调用图、调用链补 CFF 节点；新增 2.6 章（5 类成员表 + 示例）；测试记录补 CFF 真实样例项 | `Format_CFF/*.cs`（`CffReader.cs`、`CFFOperator.cs`、`CffCurve.cs`、`CffHeader.cs`、`CffEchoInfo.cs`） |
-| 2026-12-14 | 2.6 / 4 | CffReader 回波组参数曲线命名兼容：标准 `TW01/TE01/FREQ01` 优先，未命中回退从 `ECHOXA1P/N` 推导的 `A1` 后缀（`TWA1/TEA1/FREQA1`）；同步修订类职责与测试记录 | `Format_CFF/CffReader.cs` |
-| 2026-12-15 | 封面 / 1.1 / 目录 / 2.3-2.6 | 6 个测井格式模块由 `BaseIO/Format_*` 迁入 `BaseIO/Log/Format_*`，命名空间统一改为 `Mrta.BaseIO.Log.Format_*`；目录锚点同步更新，MRTA 独立说明文档更名为 `Readme-Mrta.BaseIO.Log.Format_MRTA-2026.12.15.md` | `Log/Format_*.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
-| 2026-12-16 | 封面 / 1.1 | MRTA 覆盖测井、实验与井场扫描三类数据，不再是测井格式分支：由 `BaseIO/Log/Format_MRTA` 提升为 `BaseIO/MRTAIO`，命名空间改为 `Mrta.BaseIO.MRTAIO`；独立说明文档更名为 `Readme-Mrta.BaseIO.MRTAIO-2026.12.16.md` | `MRTAIO/*.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
-| 2026-12-16 | 封面 | 源码范围按当前目录更新为 48 个源文件 / 9 个命名空间；补充 `Lab.NIUMAG`（纽迈 pea 实验数据）独立说明文档引用 | `Lab/NIUMAG/NiumagPeaIO.cs`、`Readme-Mrta.BaseIO-2026.12.05.md` |
-| 2026-12-16 | 封面 / 目录 / 1.1 / 1.2 / 1.3 / 1.4 / 2.7 / 3.1 / 4 | 源码范围更新为 53 个源文件 / 10 个命名空间；新增 2.7 `Mrta.BaseIO.Log.Format_CIFP` 章节（3 类成员表 + 示例）；调用图与调用链补 CIFP、`MrtaExperimentStore` / `MrtaT2DResultStore` 与 NIUMAG 三个读取器节点；NIUMAG 说明扩为 pea 一维 + srcp T2-T1 + 多 TE pea T2-D；MRTAIO 独立文档补 9.2 二维 T2-T1 结果存取与深度 1..N 口径 | `Log/Format_CIFP/*.cs`、`Lab/NIUMAG/NiumagT2DIO.cs`、`Lab/NIUMAG/NiumagT2T1IO.cs`、`MRTAIO/MrtaT2DResultStore.cs`、`MRTAIO/MrtaExperimentStore.cs` |

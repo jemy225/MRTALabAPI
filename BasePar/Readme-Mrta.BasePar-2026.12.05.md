@@ -2,9 +2,9 @@
 
 ## BasePar 参数与模型程序集
 
-文档版本：2026.12.05
+文档版本：2026.12.18
 
-日期：2026-12-05
+日期：2026-12-18
 
 作者：MRT&A Lab 磁共振技术与应用实验室
 
@@ -25,25 +25,22 @@
 
 <!-- TOC_START -->
 <table class="doc-toc" style="width: 100%; border-collapse: collapse; font-size: 10pt;">
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">4</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#14-尚未实现的功能" style="color: inherit; text-decoration: none;">1.4 尚未实现的功能</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">4</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseparecho" style="color: inherit; text-decoration: none;">2.1 Mrta.BasePar.Echo</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseparinversion" style="color: inherit; text-decoration: none;">2.2 Mrta.BasePar.Inversion</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">11</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseparlogslb" style="color: inherit; text-decoration: none;">2.3 Mrta.BasePar.Log.SLB</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">17</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseparanalysis" style="color: inherit; text-decoration: none;">2.4 Mrta.BasePar.Analysis</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseparlog" style="color: inherit; text-decoration: none;">2.5 Mrta.BasePar.Log</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">25</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseparlogcosl" style="color: inherit; text-decoration: none;">2.6 Mrta.BasePar.Log.COSL</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">26</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#27-mrtabaseparinversionnmr2d" style="color: inherit; text-decoration: none;">2.7 Mrta.BasePar.Inversion.NMR2D</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">30</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">23</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">24</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">24</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#更新日志" style="color: inherit; text-decoration: none;">更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">25</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabaseparecho" style="color: inherit; text-decoration: none;">2.1 Mrta.BasePar.Echo</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#22-mrtabaseparinversion" style="color: inherit; text-decoration: none;">2.2 Mrta.BasePar.Inversion</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#23-mrtabaseparlogslb" style="color: inherit; text-decoration: none;">2.3 Mrta.BasePar.Log.SLB</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#24-mrtabaseparanalysis" style="color: inherit; text-decoration: none;">2.4 Mrta.BasePar.Analysis</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#25-mrtabaseparlog" style="color: inherit; text-decoration: none;">2.5 Mrta.BasePar.Log</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#26-mrtabaseparlogcosl" style="color: inherit; text-decoration: none;">2.6 Mrta.BasePar.Log.COSL</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#27-mrtabaseparinversionnmr2d" style="color: inherit; text-decoration: none;">2.7 Mrta.BasePar.Inversion.NMR2D</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
 </table>
 <!-- TOC_END -->
 
@@ -181,7 +178,7 @@ graph LR
 
 图 1：BasePar 内部组成与继承关系图
 
-图中只绘制 `BasePar` 工程内的类型及其对 `BaseCommon.ObservableObject` 的继承边。`Echo`、`Inversion`、`Log` 系列参数类通过继承 `ObservableObject` 获得属性变更通知；`Inversion.NMR2D`（自旧工程移植）的类直接实现 `INotifyPropertyChanged`，未继承 `ObservableObject`。
+图中只绘制 `BasePar` 工程内的类型及其对 `BaseCommon.ObservableObject` 的继承边。`Echo`、`Inversion`、`Log` 系列参数类通过继承 `ObservableObject` 获得属性变更通知；`Inversion.NMR2D` 的类直接实现 `INotifyPropertyChanged`，未继承 `ObservableObject`。
 
 ## 1.3 内部调用链
 
@@ -195,16 +192,6 @@ graph LR
 - `COSL_CFFParse.LoadFromJson` / `Save` → `Newtonsoft.Json` ↔ MRTA Flow（`COSL_CFFParse`，保存源文件、输出格式、曲线 / 参数选择与回波分组）。
 - `NiumagT2T1IO.ReadAsSr2D`（BaseIO）→ `UserPars_NMR2D_Invresion_T2T1_SR` → `EchoList`（每组 TI 一个 `EchoPars`）/ `T1List` / `T2List`。
 - `MrtaT2DResultStore.Save`（BaseIO）→ `UserPars_NMR2D_Invresion_T2T1`（SR / IR）逐字段读取 → `MrtaExperimentData.EchoParameters.Extras`（`T2D.*`）。
-
-## 1.4 尚未实现的功能
-
-| 位置 | 功能 | 源码依据 |
-| :--- | :--- | :--- |
-| `Mrta.BasePar` | 岩心标定、渗透率 / 流体划分解释模型类 | 源码未声明【待确认：具体类型与发布时间】 |
-| `Mrta.BasePar.Inversion.NMR2D` | T2-G / T2-R / T2-Pc 等专用参数子类 | 枚举 `Enum_NMR2D_InversionMethod` 已列取值，参数子类源码尚未声明【待确认】 |
-
-
-<div style="page-break-after: always;"></div>
 
 # 2. 详细内容
 
@@ -241,7 +228,7 @@ graph LR
 
 ### 2.1.3 各类使用说明
 
-各成员表格的「可见性」列按源码标注，覆盖 public；私有后备字段统一采用 `_PascalCase` 命名，除下表特别列出者外不逐行展开。
+各成员表格的「可见性」列按源码标注，覆盖 public。
 
 **`EchoType`（枚举，public）**
 
@@ -478,7 +465,7 @@ System.Console.WriteLine(p.SNRType.Count); // 7
 
 `public class UserPars_NMR1D_Invresion : UserPars`，源码 `Inversion/UserPars_NMR1D_Invresion.cs`。
 
-职责：单点一维谱反演参数。在基类上加入回波引用、回波校正、布点与结果容器；求解器不另建结果类，直接写回本类。沿用历史拼写 `Invresion`。
+职责：单点一维谱反演参数。在基类上加入回波引用、回波校正、布点与结果容器；求解器不另建结果类，直接写回本类。类名使用 `Invresion` 拼写。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -523,7 +510,7 @@ var p = new UserPars_NMR1D_Invresion
 
 `public class UserPars_NMR1D_Invresion_log : UserPars_NMR1D_Invresion`，源码 `Inversion/UserPars_NMR1D_Invresion_log.cs`。
 
-职责：测井场景一维反演参数。构造函数设 `XMin=0.3`、`XMax=3000`、`XNoCount=30`、`Alfa=0.6`、按组基准 `AlfaA/F=0.6`、`AlfaP=0.5`、`AlfaManualMode=true`（按组手动输入）、`IsBoundaryConstraint=false`（自由边界，对齐旧版 SpectAL）、起始回波 1。配置以 JSON 作为 Flow 写入 MRTA 文件。
+职责：测井场景一维反演参数。构造函数设 `XMin=0.3`、`XMax=3000`、`XNoCount=30`、`Alfa=0.6`、按组基准 `AlfaA/F=0.6`、`AlfaP=0.5`、`AlfaManualMode=true`（按组手动输入）、`IsBoundaryConstraint=false`（自由边界）、起始回波 1。配置以 JSON 作为 Flow 写入 MRTA 文件。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1000,7 +987,7 @@ Console.WriteLine(restored.FlowName); // COSL_EchoPro
 
 ## 2.7 Mrta.BasePar.Inversion.NMR2D
 
-本命名空间为自旧工程移植的**二维核磁实验反演参数模型**：回波组合参数类（`EchoPars` / `EchoPars_DE`）、参数基类（`UserPars`）、一维实验参数（`UserPars_NMR1D_Invresion`）、二维参数（`UserPars_NMR2D_Invresion`）及 T2-D / T2-T1 专用子类，另有 4 个枚举与流体线模型 `FluidLines`。类名带 `NMR2D` 后缀，部分旧命名成员保留源码原名。本命名空间类直接实现 `INotifyPropertyChanged`（不走 `BaseCommon.ObservableObject`），私有字段保持 `_PascalCase`，空值约定仍为 `-9999`。
+本命名空间为**二维核磁实验反演参数模型**：回波组合参数类（`EchoPars` / `EchoPars_DE`）、参数基类（`UserPars`）、一维实验参数（`UserPars_NMR1D_Invresion`）、二维参数（`UserPars_NMR2D_Invresion`）及 T2-D / T2-T1 专用子类，另有 4 个枚举与流体线模型 `FluidLines`。类名带 `NMR2D` 后缀。本命名空间类直接实现 `INotifyPropertyChanged`（不走 `BaseCommon.ObservableObject`），空值约定仍为 `-9999`。
 
 ### 2.7.1 类列表
 
@@ -1191,7 +1178,7 @@ UserPars_NMR2D_Invresion_T2T1_SR.CopyPars(oldPars, pars);
 在消费工程中引用 `BasePar.csproj`，或通过 NuGet 聚合包 `MRTALabAPI` 引用。本工程依赖 `BaseCommon` 与 `Newtonsoft.Json` 13.0.3，包内已包含相应依赖。
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.8" />
+<PackageReference Include="MRTALabAPI" Version="x.y.z" />
 ```
 
 ## 3.2 典型工作流
@@ -1204,40 +1191,11 @@ UserPars_NMR2D_Invresion_T2T1_SR.CopyPars(oldPars, pars);
 
 ## 3.3 注意事项
 
-- 所有参数类继承 `ObservableObject`，属性 setter 用 `SetField<T>` 触发通知；私有字段保持 `_PascalCase` 风格。
+- 所有参数类继承 `ObservableObject`，属性 setter 用 `SetField<T>` 触发通知。
 - SLB 配置序列化统一用 `Newtonsoft.Json`；`System.Text.Json` 因速度不满足要求不再使用。
 - 测井数据空值统一用 `-9999` / `-9999.9`，不使用 `float.NaN`；数组默认为空数组，避免 `null`。
-- 为兼容历史工程，`UserPars_NMR1D_Invresion` 类名保留 `Invresion` 拼写；`XNoC` 为兼容属性，实际布点用 `XNoCount`。
+- `UserPars_NMR1D_Invresion` 类名使用 `Invresion` 拼写；`XNoC` 为兼容属性，实际布点使用 `XNoCount`。
 - 每组的 TE / TW / NoE 以回波生成阶段写入的 `SLB_EchoPro` Flow 为准，不从 NWT 重复解析。
-- `Inversion.NMR2D` 参数类自旧工程移植，直接实现 `INotifyPropertyChanged`（不继承 `ObservableObject`），类名带 `NMR2D` 后缀且部分成员保留源码原名（如 `FLine不该有`、`T2Curve不该有`、`EchoTime替换`），调用方按原名访问。
+- `Inversion.NMR2D` 参数类直接实现 `INotifyPropertyChanged`（不继承 `ObservableObject`），类名带 `NMR2D` 后缀，调用方按文档所列成员名访问。
 - 二维回波组统一放入 `UserPars_NMR2D_Invresion.EchoList`（每组 TI / TE 一个 `EchoPars`）；T2-T1 的 T2 轴复用 X 字段、T1 轴复用 Y 字段，T2-D 的 T2 轴复用 X 字段、D 轴复用 Y 字段。
 - 类的注释第一行保留版权信息「MRT&A Lab 磁共振技术与应用实验室」。
-
-<div style="page-break-after: always;"></div>
-
-# 4. 测试记录
-
-| 日期 | 测试项 | 结果 | 备注 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-05 | 公开副本文档与源码一致性核对 | 通过 | 依据 `Class1.cs` 逐成员核对（历史占位状态） |
-| 2026-12-05 | 主工作区 Release 重新生成 | 通过 | 0 错误 / 43 个既有警告（全解决方案） |
-| 2026-12-13 | 反演参数类与回波类编译及运行探针 | 通过 | 七级 Alfa 映射、SNR、无噪声输入、结果写回均通过 |
-| 2026-12-13 | 依据当前代码复核说明文档 | 通过 | 按 13 个源文件 / 18 个类型重建 2.1 章节，框架与依赖按 csproj 更新 |
-| 2026-12-13 | 按 BaseIO 文档结构重写 | 通过 | 2 章按 Echo / Inversion / Log.SLB 三命名空间分组；成员表补齐参数 / 返回值 / 异常列 |
-| 2026-12-13 | CFF 参数类与配置流 | 通过 | `COSL_CFFParse` JSON 往返 24 组回波完整恢复，首尾组号 1 / 24；MRTA / DLIS / WIS 三格式写配置流并回读成功 |
-| 2026-12-16 | 依据当前代码复核说明文档 | 通过 | 源码范围 18 → 34 文件 / 6 → 7 命名空间 / 32 → 48 类型；补 2.1 `EchoSR2D` 与 2.7 `Inversion.NMR2D`（15 类型）章节；调用图、调用链、注意事项同步更新 |
-
-测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
-
-<div style="page-break-after: always;"></div>
-
-# 更新日志
-
-| 日期 | 变更章节 | 内容摘要 | 对应代码文件 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-05 | 全文 | 公开副本首次生成，依据 `Class1.cs` | `Class1.cs` |
-| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.1 / 3 / 4 | 工程由占位改为实际实现：新增 Echo / Inversion / Log.SLB 三个命名空间的全部类型与成员说明；目标框架更正为 `net10.0`；依赖更新为引用 `BaseCommon` + `Newtonsoft.Json`；测试记录追加反演探针项 | `Echo/*.cs`、`Inversion/*.cs`、`Log/SLB/*.cs`、`BasePar.csproj` |
-| 2026-12-13 | 目录 / 2.1 / 2.2 / 2.3 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格；2 章按三个命名空间分节，每节含类列表 / 调用关系图 / 使用说明；成员表统一为七列并逐类型配可独立运行示例 | `Readme-Mrta.BasePar-2026.12.05.md` |
-| 2026-12-13 | 封面 / 1.1 / 1.2 / 1.3 / 2.4 / 2.5 / 2.6 / 4 | 新增 Analysis / Log / Log.COSL 三命名空间说明：封面源码数更新为 17 文件 / 6 命名空间 / 27 类型；项目清单、调用图、调用链补对应节点；新增 2.4（T2 分析参数 + 3 枚举）、2.5（T2InversionPro / T2AnalysisPro / 工厂）、2.6（COSL_CFFParse 配置类）三章；测试记录补 CFF 参数类项 | `Analysis/T2AnalysisPars.cs`、`Log/T2InversionPro.cs`、`Log/T2AnalysisPro.cs`、`Log/COSL/COSL_CFFParse.cs` |
-| 2026-12-15 | 封面 / 2.2 / 2.6 | 全量核对 md 与源码：封面源码数更正为 18 文件 / 6 命名空间 / 32 类型；2.2 更新 `UserPars_NMR1D_Invresion_log` 默认口径（Alfa=0.6、按组 AlfaA/P/F、AlfaManualMode=true、自由边界）并补 4 个属性成员；2.6 新增 `COSL_EchoPro` 回波生成参数类及 `EchoParaGroup` / `EchoRoleCOSL` / `EchoGroupSetting` 三个辅助类型说明，命名空间概述与调用图同步更新 | `Inversion/UserPars_NMR1D_Invresion_log.cs`、`Log/COSL/COSL_EchoPro.cs` |
-| 2026-12-16 | 封面 / 目录 / 1.1 / 1.2 / 1.3 / 1.4 / 2.1 / 2.7 / 3.3 / 4 | 源码范围更新为 34 个源文件 / 7 个命名空间 / 48 个类型；2.1 新增 `EchoSR2D`（二维 T2-T1 原始数据）；新增 2.7 `Mrta.BasePar.Inversion.NMR2D` 章节（4 枚举 + 11 类，成员表与示例）；调用图补 EchoSR2D 与 NMR2D 继承链；1.4 二维参数已实现、改列专用子类缺口 | `Echo/EchoSR2D.cs`、`Inversion/NMR2D/*.cs` |

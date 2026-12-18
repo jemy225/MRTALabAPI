@@ -1,4 +1,4 @@
-﻿# Mrta.NMRStudio —— MRT&A Lab 低场核磁共振数据处理与分析平台
+# Mrta.NMRStudio —— MRT&A Lab 低场核磁共振数据处理与分析平台
 
 **许可**：Apache License 2.0
 
@@ -20,10 +20,10 @@ Mrta.NMRStudio 是 MRT&A Lab 面向**低场核磁共振**（Low-Field NMR）相�
 
 1. **数据层**（已实现）：测井数据格式读写与转换，支持 DLIS、WIS、LAS 2.0、ADI（只读）、CFF（只读）与 CIFP（CIFLog CIFPlus，曲线 / 波形读写）；MRTA 通用核磁格式（测井 / 实验 / 井场扫描，多 Experiment 场景化存储，含二维 T2-T1 反演结果存取）；纽迈（NIUMAG）pea 一维、srcp 二维 T2-T1（SR / IR）与多 TE pea 二维 T2-D 实验原始数据解析。
 2. **核磁测井数据处理分析**（部分实现）：斯伦贝谢（SLB）CMR 数据解析、回波预处理、一维 T2 谱反演与 T2 谱参数分析模块已落地；中海油服（COSL）CFF 原始数据解析、EMRT 回波生成与一维 T2 谱反演模块已落地。
-3. **核磁实验数据处理分析**（部分实现）：纽迈 pea + par 全参数读取、回波图形显示（幅度 / 实部 / 虚部、线性 / 对数轴）与转 MRTA 已落地；实验一维 T2 谱反演（pea 转 MRTA 工区为输入）与二维 T2-T1 谱反演（SR / IR，二维热力图 + T1/T2 投影）已落地；实验数据处理与解释待补充【待确认】。
+3. **核磁实验数据处理分析**（部分实现）：纽迈 pea + par 全参数读取、回波图形显示（幅度 / 实部 / 虚部、线性 / 对数轴）与转 MRTA 已落地；实验一维 T2 谱反演（pea 转 MRTA 工区为输入）与二维 T2-T1 谱反演（SR / IR，二维热力图 + T1/T2 投影）已落地；实验数据处理与解释功能持续完善。
 4. **其他低场核磁共振相关工作**（规划中）：
 
-本仓库只公开 Mrta.NMRStudio 的源码。底层实现（`BaseCommon`、`BaseAL`、`BaseIO`、`BasePar`）以通过 NuGet 分发，不包含在本仓库中，其使用受各自许可条款约束。
+本仓库只公开 Mrta.NMRStudio 的源码。底层实现（`BaseCommon`、`BaseAL`、`BaseIO`、`BasePar`）仅通过 NuGet 分发，不包含在本仓库中，其使用受各自许可条款约束。
 
 > 本仓库不包含任何真实测井样例数据。请自行准备合法授权的 `.dlis` / `.wis` / `.las` 文件。
 
@@ -95,15 +95,15 @@ Mrta.NMRStudio/
 | BaseIO | 闭源 NuGet 包 | 数据契约与各测井格式 / MRTA / 纽迈实验数据读写器 |
 | BasePar | 闭源 NuGet 包 | 参数与模型类型 |
 
-> 四个闭源包已发布到 NuGet，在 NuGet 包管理器中搜索 **MRTALabAPI** 即可找到。在 `Mrta.NMRStudio.csproj` 中以 `PackageReference` 引用对应包，不要使用本地 DLL 路径或 `ProjectReference`。
+> 四个底层程序集通过 NuGet 聚合包 **MRTALabAPI** 分发，在 NuGet 包管理器中搜索 **MRTALabAPI** 即可找到。在 `Mrta.NMRStudio.csproj` 中以 `PackageReference` 引用该聚合包，不要使用本地 DLL 路径或 `ProjectReference`。
 
 ---
 
 ## 6. 快速开始
 
 1. 克隆本仓库到本地。
-2. 在 NuGet 中搜索 **MRTALabAPI**，确认四个闭源包可见（公共源无需额外配置）。
-3. 测试程序中已内置文件操作密钥 `mrtalab2020`（见 `DataTests/DLISReadWriteTests.cs`），用于读取本地样例文件。若使用自有授权数据，请按实际情况修改该常量与各测试窗口中的样例目录。 
+2. 在 NuGet 中搜索 **MRTALabAPI** 并引用聚合包（公共源无需额外配置）。
+3. 测试程序中已内置文件操作密钥 `mrtalab2020`（见 `DataTests/DLISReadWriteTests.cs`），用于读取本地样例文件。若使用自有授权数据，请按实际情况修改该常量与各测试窗口中的样例目录。
 
 4. 还原并生成：
 
@@ -145,7 +145,7 @@ LAS 2.0 的目标深度轴为等间距，整个文件共用一条深度轴，以
 ## 9. 已知问题
 
 - `BinaryOperator.ParseDateTime` 按 `MMDDYYYY` 解析，`FormatDateTime` 按 `DDMMYYYY` 写出，两者不互逆。
-- `ITable` 与 `ILoggingDataBaseOperator` 当前仅作接口契约引用，部分测试只做编译期检查。
+- 不同格式对 `ITable` 的支持范围不同：DLIS 与 MRTA 提供实现，LAS 当前不实现表格读写，WIS 的表格接口尚未完整对接。
 
 ---
 
@@ -160,7 +160,7 @@ Mrta.NMRStudio 源码采用 **Apache License 2.0**，可自由使用、修改与
 - 试用期 3 个月，长期使用需申请绑定硬件的正式许可证；
 - 商业使用需另行获得 MRT&A Lab 授权。
 
-第三方依赖的许可信息见各依赖官方文档；如`OxyPlot.Wpf` 采用 MIT 许可。
+第三方依赖的许可信息见各依赖官方文档；如 `OxyPlot.Wpf` 采用 MIT 许可。
 
 ---
 [返回仓库首页](../Readme.md)

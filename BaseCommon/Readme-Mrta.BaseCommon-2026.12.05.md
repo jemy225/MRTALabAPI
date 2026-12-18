@@ -2,9 +2,9 @@
 
 ## BaseCommon 通用基础类型
 
-文档版本：2026.12.05
+文档版本：2026.12.18
 
-日期：2026-12-05
+日期：2026-12-18
 
 作者：MRT&A Lab 磁共振技术与应用实验室
 
@@ -25,19 +25,16 @@
 
 <!-- TOC_START -->
 <table class="doc-toc" style="width: 100%; border-collapse: collapse; font-size: 10pt;">
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">3</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">4</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#14-尚未实现的功能" style="color: inherit; text-decoration: none;">1.4 尚未实现的功能</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">4</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabasecommon" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseCommon</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">5</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">8</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">8</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">8</td></tr>
-<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">9</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#4-测试记录" style="color: inherit; text-decoration: none;">4. 测试记录</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">9</td></tr>
-<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#更新日志" style="color: inherit; text-decoration: none;">更新日志</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td><td style="text-align: right; padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;">10</td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#1-项目结构与依赖关系" style="color: inherit; text-decoration: none;">1. 项目结构与依赖关系</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#11-项目清单" style="color: inherit; text-decoration: none;">1.1 项目清单</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#12-调用关系图" style="color: inherit; text-decoration: none;">1.2 调用关系图</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#13-内部调用链" style="color: inherit; text-decoration: none;">1.3 内部调用链</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#2-详细内容" style="color: inherit; text-decoration: none;">2. 详细内容</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#21-mrtabasecommon" style="color: inherit; text-decoration: none;">2.1 Mrta.BaseCommon</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="font-weight: bold;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#3-使用规范和示例" style="color: inherit; text-decoration: none;">3. 使用规范和示例</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#31-安装与引用" style="color: inherit; text-decoration: none;">3.1 安装与引用</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#32-典型工作流" style="color: inherit; text-decoration: none;">3.2 典型工作流</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
+<tr><td style="padding-left: 14pt;padding-top: 2pt; padding-bottom: 2pt; white-space: nowrap;"><a href="#33-注意事项" style="color: inherit; text-decoration: none;">3.3 注意事项</a></td><td style="width: 100%; border-bottom: 1px dotted #999; padding: 0 6pt 3pt 6pt;"></td></tr>
 </table>
 <!-- TOC_END -->
 
@@ -88,15 +85,6 @@ graph LR
 - 属性更新：`调用方属性 setter` → `ObservableObject.SetField<T>` → `ObservableObject.OnPropertyChanged` → `PropertyChanged 事件`。
 - 主动通知：`调用方` → `ObservableObject.OnPropertyChanged` → `PropertyChanged 事件`。
 
-## 1.4 尚未实现的功能
-
-| 位置 | 功能 | 源码依据 |
-| :--- | :--- | :--- |
-| `BaseCommon` | 其他通用基类与工具类 | 源码范围内未声明其他类型【待确认：后续是否扩展】 |
-
-
-<div style="page-break-after: always;"></div>
-
 # 2. 详细内容
 
 ## 2.1 Mrta.BaseCommon
@@ -123,13 +111,13 @@ graph LR
 
 ### 2.1.3 各类使用说明
 
-各成员表格的「可见性」列按源码标注，覆盖 public / protected；私有后备字段统一采用 `_PascalCase` 命名，除下表特别列出者外不逐行展开。
+各成员表格的「可见性」列按源码标注，覆盖 public / protected。
 
 **`ObservableObject`（抽象类，public）**
 
 `public abstract class ObservableObject : INotifyPropertyChanged`。命名空间 `Mrta.BaseCommon`，源码 `ObservableObject.cs`。
 
-职责：作为需要属性变更通知的类型的基类。`PropertyChanged`、`OnPropertyChanged` 与 `SetField<T>` 于 2026-12-03 从 `BaseCurve` 抽离至此，行为不变。
+职责：作为需要属性变更通知的类型的基类。
 
 | 成员 | 签名 | 可见性 | 功能 | 参数 | 返回值 | 异常 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -195,13 +183,13 @@ public sealed class Sample : ObservableObject
 在消费工程中引用 `BaseCommon.csproj`，或通过 NuGet 聚合包 `MRTALabAPI` 引用。本工程无外部依赖，可独立使用。
 
 ```xml
-<PackageReference Include="MRTALabAPI" Version="1.1.8" />
+<PackageReference Include="MRTALabAPI" Version="x.y.z" />
 ```
 
 ## 3.2 典型工作流
 
 1. 让视图模型或参数类继承 `ObservableObject`。
-2. 用私有字段保存状态，公开属性通过 `SetField<T>` 赋值。
+2. 用公开属性承载状态，通过 `SetField<T>` 赋值并触发变更通知。
 3. 需要在非 setter 场景强制刷新时调用 `OnPropertyChanged()`。
 4. WPF 页面直接绑定公开属性，基类事件负责通知 UI 更新。
 
@@ -224,29 +212,5 @@ public sealed class CurveViewModel : ObservableObject
 
 - `ObservableObject` 为 `abstract`，不能直接实例化。
 - `OnPropertyChanged` 与 `SetField<T>` 均为 `protected`，只能在派生类内部调用。
-- 私有字段保持 `_PascalCase` 命名风格（如 `_Name`），与实验室既有代码一致。
 - `SetField<T>` 使用 `EqualityComparer<T>.Default` 比较，引用类型按 `Equals` 判定。
 - 类的注释第一行保留版权信息「MRT&A Lab 磁共振技术与应用实验室」。
-
-<div style="page-break-after: always;"></div>
-
-# 4. 测试记录
-
-| 日期 | 测试项 | 结果 | 备注 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-05 | 公开副本文档与源码一致性核对 | 通过 | 依据 `ObservableObject.cs` 逐成员核对 |
-| 2026-12-05 | 主工作区 Release 重新生成 | 通过 | 0 错误 / 43 个既有警告（全解决方案） |
-| 2026-12-13 | 依据当前代码复核说明文档 | 通过 | `ObservableObject.cs` 未变更，成员 3 项一致；项目框架与依赖清单按 csproj 更新 |
-| 2026-12-13 | 按 BaseIO 文档结构重写 | 通过 | 目录改为带页码的自动表格；2.1 成员表补齐参数 / 返回值 / 异常列 |
-
-测试记录来自本轮开发中的临时测试程序与可视化窗口，临时测试代码未纳入工程。
-
-<div style="page-break-after: always;"></div>
-
-# 更新日志
-
-| 日期 | 变更章节 | 内容摘要 | 对应代码文件 |
-| :--- | :--- | :--- | :--- |
-| 2026-12-05 | 全文 | 公开副本首次生成，依据 `ObservableObject.cs` | `ObservableObject.cs` |
-| 2026-12-13 | 封面 / 1.1 / 1.2 / 4 | 目标框架由 `net10.0-windows8.0` 更正为 `net10.0`；项目清单更新为四个库的实际职责与框架；调用图补充参数类继承关系；测试记录追加复核项 | `BaseCommon.csproj`、`ObservableObject.cs` |
-| 2026-12-13 | 目录 / 2.1 / 3 / 4 | 参照 `Readme-Mrta.BaseIO-2026.12.05.md` 结构重写：目录改为带页码点线的自动表格，章节标题改为「详细内容」，2.1 按类列表 / 调用关系 / 使用说明三节组织，成员表统一为七列并逐成员配可独立运行示例 | `Readme-Mrta.BaseCommon-2026.12.05.md` |
