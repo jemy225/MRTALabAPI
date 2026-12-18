@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MRTALabAPI" Version="1.1.6" />
+    <PackageReference Include="MRTALabAPI" Version="1.2.1" />
   </ItemGroup>
 
 </Project>
